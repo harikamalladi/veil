@@ -70,7 +70,7 @@ add a new entry that says it replaces the old one.
 
 ## D-005: Label set (15 labels)
 - **Date:** 2026-12-08
-- **Status:** accepted
+- **Status:** accepted, then extended by D-007 (adds OTHER_ID)
 - **Context:** We need one fixed list of sensitive types for training, rules and evaluation.
 - **Options considered:** the user's original 15 types; whether to keep IFSC; whether to add IP_ADDRESS; whether ORG is always masked; whether to mask all dates.
 - **Decision:**
@@ -104,3 +104,27 @@ add a new entry that says it replaces the old one.
   - Credit NVIDIA / Nemotron-PII (CC BY 4.0) in the README and the model card.
   - Map its 55+ labels to our 15.
   - **Lesson: always read the dataset card itself, not just the metadata.**
+
+## D-007: Add a 16th label, OTHER_ID, and fix how Nemotron labels are mapped
+- **Date:** 2026-12-08
+- **Status:** accepted
+- **Context:** Nemotron-PII has about 120k ID numbers that fit none of our 15 labels: SSN, national ID, tax ID, medical record and health-plan numbers, licences, customer and employee IDs, device IDs, VINs and usernames.
+- **Options considered:**
+  - **Add one catch-all OTHER_ID label.**
+  - **Ignore them in training.** The model's behaviour on them would be unpredictable.
+  - **Treat them as not sensitive.** This would teach the model to leak them.
+- **Decision:**
+  - **Labels:** PERSON, ORG, ADDRESS, PHONE, EMAIL, DOB, BANK_ACCOUNT, CARD_NUMBER, AADHAAR, PAN, UPI_ID, PASSPORT, IP_ADDRESS, API_KEY, PASSWORD, OTHER_ID.
+  - The full mapping is in `data/label_map.md`. Main choices:
+    - Adjacent first and last names merge into one PERSON.
+    - City, state, county and postcode are ADDRESS only when they sit next to a street address (or postcode); otherwise they are not sensitive.
+    - Coordinates are ADDRESS.
+    - PIN and CVV are PASSWORD.
+    - URLs and cookies are *ignored* in training (the model is taught neither way), because they are a mix of public websites and private tokens.
+    - Bank routing codes and SWIFT codes are not sensitive, consistent with dropping IFSC.
+    - Demographic labels (age, gender, religion and so on) and ordinary dates are not sensitive. They are not identifiers, and masking them would hurt answers.
+- **Why:** In practice, leaking an ID number is the failure a privacy gateway can't afford. LLMs almost never need the real digits, so `Id_1` costs very little answer quality. One combined label keeps the model simple and gives it lots of training examples.
+- **Consequences:**
+  - The gateway masks OTHER_ID as `Id_N`.
+  - Demographic data (religion, health conditions) is not masked. The README lists this as a limitation.
+  - Any Nemotron label not listed in the mapping makes the conversion fail loudly; it is never silently dropped.

@@ -1,4 +1,4 @@
-"""The label set: every type of sensitive data Veil detects (decision D-005).
+"""The label set: every type of sensitive data Veil detects (decisions D-005 and D-007).
 
 This file is the single source of truth. Rules, training and evaluation all import from here.
 All example values below are fake.
@@ -29,7 +29,8 @@ LABELS: tuple[Label, ...] = (
     Label("PASSPORT", "A passport number.", "K1234567"),
     Label("IP_ADDRESS", "An IPv4 or IPv6 address.", "203.0.113.42"),
     Label("API_KEY", "An API key, access token or similar machine credential.", "sk-test-FAKE0000000000000000"),
-    Label("PASSWORD", "A password, PIN, OTP or other human secret.", "Monsoon@2024"),
+    Label("PASSWORD", "A password, PIN, OTP, CVV or other human secret.", "Monsoon@2024"),
+    Label("OTHER_ID", "Any other ID tied to a person: SSN, national/tax ID, medical record, licence, customer/employee ID, username, device ID, vehicle number.", "CUST-00482913"),
 )
 
 LABEL_NAMES: tuple[str, ...] = tuple(label.name for label in LABELS)
