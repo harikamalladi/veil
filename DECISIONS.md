@@ -68,16 +68,18 @@ add a new entry that says it replaces the old one.
 - **Why:** This keeps the test set independent of the training data while still fitting into Day 1–2.
 - **Consequences:** We record the test file's hash to freeze it, and a script checks it has no overlap with the training data.
 
-## D-005: Label set (PROPOSED: confirm at the walkthrough)
+## D-005: Label set (15 labels)
 - **Date:** 2026-12-08
-- **Status:** proposed
+- **Status:** accepted
 - **Context:** We need one fixed list of sensitive types for training, rules and evaluation.
-- **Proposed labels (15):**
-  - PERSON, ORG, ADDRESS, PHONE, EMAIL, DOB
-  - BANK_ACCOUNT, CARD_NUMBER, AADHAAR, PAN, UPI_ID, IFSC, PASSPORT
-  - API_KEY, PASSWORD
-- **Open questions:**
-  - Should ORG be masked? It's optional and can hurt answer quality.
-  - Should we keep IFSC? It identifies a bank branch, not a person.
-  - Should we add IP_ADDRESS?
-- **DOB rule:** a date is labelled DOB only when birth words appear nearby. Other dates are not sensitive, so tasks like "extract the dates" still work.
+- **Options considered:** the user's original 15 types; whether to keep IFSC; whether to add IP_ADDRESS; whether ORG is always masked; whether to mask all dates.
+- **Decision:**
+  - **Labels:** PERSON, ORG, ADDRESS, PHONE, EMAIL, DOB, BANK_ACCOUNT, CARD_NUMBER, AADHAAR, PAN, UPI_ID, PASSPORT, IP_ADDRESS, API_KEY, PASSWORD.
+  - **IFSC dropped.** It identifies a bank branch, not a person, so it isn't personal data.
+  - **IP_ADDRESS added.** It can identify a user, and it's cheap to catch with a rule.
+  - **ORG** is detected and scored like any other label, but masking it is a gateway setting (`mask_org`, on by default). We report answer quality with it on and off.
+  - **DOB:** a date is labelled DOB only when birth words appear nearby ("born", "DOB", "date of birth", "D.O.B"). All other dates count as not sensitive.
+- **Why:** These labels cover personal and secret data without destroying useful context. Masking every date or bank code would break tasks like "extract the dates" and add little privacy.
+- **Consequences:**
+  - ai4privacy DATE spans are relabelled using the nearby-words rule.
+  - IFSC codes are left as plain text, and the test set must not label them.
