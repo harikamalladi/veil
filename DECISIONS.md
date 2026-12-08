@@ -21,7 +21,7 @@ add a new entry that says it replaces the old one.
 
 ## D-001: Training dataset: ai4privacy open-pii-masking-500k (English only)
 - **Date:** 2026-12-08
-- **Status:** accepted
+- **Status:** replaced by D-006 (its licence was misread; see D-006)
 - **Context:** We need labelled PII training data that we're allowed to use and to publish a model from.
 - **Options considered:**
   - `ai4privacy/pii-masking-400k`: custom license, academic and non-commercial use only. Derivative works need written permission.
@@ -83,3 +83,24 @@ add a new entry that says it replaces the old one.
 - **Consequences:**
   - ai4privacy DATE spans are relabelled using the nearby-words rule.
   - IFSC codes are left as plain text, and the test set must not label them.
+
+## D-006: Training dataset: nvidia/Nemotron-PII (replaces D-001)
+- **Date:** 2026-12-08
+- **Status:** accepted
+- **Context:** D-001 relied on Hugging Face metadata, which said "cc-by-4.0". Reading the actual card showed that ai4privacy 500k was generated with Llama 3.1/3.3, so it carries Llama Community Licence terms:
+  - any model trained on it must be named "Llama-..."
+  - "Built with Llama" must be shown on every related page
+  - the Llama licence files must be included
+  - a disclaimer says commercial use may need written permission
+
+  That is a poor fit for a gateway aimed at companies.
+- **Options considered:**
+  - **ai4privacy 500k** under the Llama terms: awkward naming, and commercial use is unclear.
+  - **nvidia/Nemotron-PII**: CC BY 4.0. The card says "ready for commercial use". It has 100k synthetic documents (50k train / 50k test) across finance, healthcare and legal, 55+ entity types, and character spans.
+  - **gretelai/synthetic_pii_finance_multilingual**: Apache 2.0, generated with Mistral models that have no usage restrictions. Its labels come from an automatic tool, so some items may be missed.
+- **Decision:** Train on Nemotron-PII (English) plus our Gemini-generated Indian examples. Gretel finance is a backup, added only if some label is short of examples.
+- **Why:** Its licence is clean for commercial use and the attribution is simple. It covers the domains we target, and its span format matches ours.
+- **Consequences:**
+  - Credit NVIDIA / Nemotron-PII (CC BY 4.0) in the README and the model card.
+  - Map its 55+ labels to our 15.
+  - **Lesson: always read the dataset card itself, not just the metadata.**
