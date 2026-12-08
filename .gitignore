@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+
+# Secrets: never commit
+.env
+
+# Large / downloaded data and model files
+data/raw/
+data/cache/
+models/checkpoints/
+*.safetensors
+*.bin
+*.onnx
+
+# OS
+.DS_Store
