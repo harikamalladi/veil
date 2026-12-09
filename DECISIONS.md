@@ -128,3 +128,27 @@ add a new entry that says it replaces the old one.
   - The gateway masks OTHER_ID as `Id_N`.
   - Demographic data (religion, health conditions) is not masked. The README lists this as a limitation.
   - Any Nemotron label not listed in the mapping makes the conversion fail loudly; it is never silently dropped.
+
+## D-008: How the rule detector decides
+- **Date:** 2026-12-09
+- **Status:** accepted
+- **Context:** Rules must catch fixed-format data with very few false alarms, because a false alarm masks useful text.
+- **Options considered:**
+  - **Pure regex:** fast, but every 12-digit number looks like an Aadhaar.
+  - **Regex plus checksums:** better. Random numbers still pass Verhoeff about 1 time in 10.
+  - **Regex plus checksums plus context words:** the most precise.
+- **Decision:**
+  - **Checksums:** Luhn for cards and Verhoeff for Aadhaar.
+  - **Aadhaar context:** a neatly grouped Aadhaar (4-4-4 with the same separator) needs no context; 12 plain digits need "Aadhaar"/"UID" nearby.
+  - **Context words for other types:** passport, bank account and DOB need a context word just before them. Bank account is skipped next to "routing", "SWIFT" or "IFSC".
+  - **Passwords:**
+    - After ":" or "=", any value counts.
+    - Otherwise, the value must contain a digit or symbol.
+    - A trailing ".", "*" or ")" is trimmed.
+  - **API keys:**
+    - The pattern must end where the token ends, so we never mask only part of a key.
+  - **Overlaps:** the longer match wins. On a tie, the priority order in `DETECTORS` decides (checksum-backed rules first).
+- **Why:** On 3,000 Nemotron documents, these changes cut false hits a lot (bank account 180 → 2, Aadhaar 3 → 0, password 151 → 91) without losing real hits. Most of the remaining "false hits" are real items that Nemotron didn't label.
+- **Consequences:**
+  - Rules have low recall on Nemotron's synthetic cards and keys, which often fail Luhn or are generic strings. The model has to cover those.
+  - Plain 12-digit Aadhaar numbers with no context are missed by rules.

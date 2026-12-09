@@ -9,6 +9,7 @@ import re
 from dataclasses import dataclass, field
 
 from veil.labels import LABEL_NAMES
+from veil.spans import Span
 
 # 1) Nemotron label -> our label.
 TO_OURS: dict[str, str] = {
@@ -65,13 +66,6 @@ KNOWN: frozenset[str] = frozenset(TO_OURS) | ADDRESS_PARTS | IGNORE | NOT_SENSIT
 # Gaps allowed between two spans that get merged into one.
 _PERSON_GAP = re.compile(r"^[ \t]{1,2}$")              # "Jason Smith"
 _ADDRESS_GAP = re.compile(r"^[ \t]*[,\n]?[ \t]*$")     # "47 Main St, Springfield"
-
-
-@dataclass
-class Span:
-    start: int
-    end: int
-    label: str
 
 
 @dataclass
