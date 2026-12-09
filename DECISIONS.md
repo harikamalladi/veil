@@ -152,3 +152,20 @@ add a new entry that says it replaces the old one.
 - **Consequences:**
   - Rules have low recall on Nemotron's synthetic cards and keys, which often fail Luhn or are generic strings. The model has to cover those.
   - Plain 12-digit Aadhaar numbers with no context are missed by rules.
+
+## D-009: How we score detectors
+- **Date:** 2026-12-09
+- **Status:** accepted
+- **Context:** Detectors must be compared fairly, and the main score must reflect privacy, not just label accuracy.
+- **Options considered:**
+  - Precision, recall and F1 only: the standard, but they punish a name masked as ORG just as hard as a name left visible.
+  - Adding leak rates that ignore the label.
+- **Decision:** Report both, per label and overall:
+  - exact precision, recall and F1 (same start, end and label), plus partial-match versions (overlap with the same label)
+  - **char_leak**: the share of sensitive non-space characters not covered by any predicted span
+  - **item_leak**: the share of sensitive items with any character left visible
+  - **doc_leak**: the share of documents where at least one item leaks. This is our headline privacy number.
+  - **over_mask**: the share of normal characters that were masked, a proxy for lost usefulness
+  - A metric with nothing to measure (for example, precision when there are no predictions) is shown as "-", never as 0.
+- **Why:** The LLM sees only the masked text, so "was it hidden?" matters more than "was the label right?". A half-masked name still counts as leaked.
+- **Consequences:** A detector that masks everything gets zero leaks, so leak rates must always be read next to precision and over_mask.
