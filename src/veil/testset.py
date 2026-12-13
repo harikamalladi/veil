@@ -6,6 +6,7 @@ The saved file is JSON Lines: one document per line.
 
 import ipaddress
 import json
+import os
 import re
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -181,7 +182,11 @@ def save(docs: list[Doc], path: Path) -> None:
     problems = validate_all(docs)
     if problems:
         raise InvalidTestSet("refusing to save, problems found:\n" + "\n".join(problems))
-    path.write_text("".join(to_json(d) + "\n" for d in docs), encoding="utf-8")
+    # Write to a temporary file first, then swap it in: if the program dies halfway,
+    # the old file is still whole.
+    tmp = path.with_suffix(path.suffix + ".tmp")
+    tmp.write_text("".join(to_json(d) + "\n" for d in docs), encoding="utf-8")
+    os.replace(tmp, path)
 
 
 def load(path: Path) -> list[Doc]:
