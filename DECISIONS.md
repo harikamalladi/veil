@@ -96,7 +96,7 @@ add a new entry that says it replaces the old one.
   That is a poor fit for a gateway aimed at companies.
 - **Options considered:**
   - **ai4privacy 500k** under the Llama terms: awkward naming, and commercial use is unclear.
-  - **nvidia/Nemotron-PII**: CC BY 4.0. The card says "ready for commercial use". It has 100k synthetic documents (50k train / 50k test) across finance, healthcare and legal, 55+ entity types, and character spans.
+  - **nvidia/Nemotron-PII**: CC BY 4.0. The card says "ready for commercial use". It has 200k synthetic documents (100k train / 100k test; an earlier version of this note said 100k, corrected after counting the files) across finance, healthcare and legal, 55+ entity types, and character spans.
   - **gretelai/synthetic_pii_finance_multilingual**: Apache 2.0, generated with Mistral models that have no usage restrictions. Its labels come from an automatic tool, so some items may be missed.
 - **Decision:** Train on Nemotron-PII (English) plus our Gemini-generated Indian examples. Gretel finance is a backup, added only if some label is short of examples.
 - **Why:** Its licence is clean for commercial use and the attribution is simple. It covers the domains we target, and its span format matches ours.
