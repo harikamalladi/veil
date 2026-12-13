@@ -169,3 +169,29 @@ add a new entry that says it replaces the old one.
   - A metric with nothing to measure (for example, precision when there are no predictions) is shown as "-", never as 0.
 - **Why:** The LLM sees only the masked text, so "was it hidden?" matters more than "was the label right?". A half-masked name still counts as leaked.
 - **Consequences:** A detector that masks everything gets zero leaks, so leak rates must always be read next to precision and over_mask.
+
+## D-010: How the test set is written, labelled and frozen
+- **Date:** 2026-12-13
+- **Status:** accepted
+- **Context:** The 150-document test set (D-004) is the exam every detector is scored on. Its labels must be consistent, its character positions exact, and it must never change after it is checked.
+- **Options considered:**
+  - *How Claude writes the labels:*
+    - typing character positions by hand: easy to get wrong by one character
+    - inline tags in the text, turned into positions by a script: exact every time
+  - *Which ID numbers count as OTHER_ID:*
+    - every ID-like number (orders, invoices, tickets too): safest, but masks numbers the LLM often needs ("summarise ticket 48213")
+    - only IDs that point to a person or their account (customer ID, policy number, employee ID…)
+  - *How the user checks the labels:*
+    - a browser page: point and click, but more to build
+    - a terminal review tool with short commands: simple, and the plan already includes it
+- **Decision:**
+  - Claude drafts documents with inline tags written as `⟦LABEL|value⟧`. These brackets never appear in normal text or code, so they can't be confused with real content. A script turns them into plain text plus spans.
+  - OTHER_ID covers IDs that point to a person or their account. IDs of an event or a document (order, invoice, ticket, transaction numbers) are not sensitive. This follows the same reasoning as IFSC in D-005.
+  - Labelling rules are written down in `data/testset/GUIDELINES.md`.
+  - A validator checks every document before it is saved: labels are real, spans are inside the text and don't overlap, values have no stray spaces or quotes, and fixed-format values are valid (Aadhaar passes Verhoeff, cards pass Luhn, and so on). Problems are reported, never skipped.
+  - The user checks every document in a terminal review tool. Progress is saved after each document, so checking can stop and resume.
+  - Once all 150 are checked, the file is committed and its SHA-256 hash is recorded. A test fails if the file ever changes.
+- **Why:** Exact positions and written rules make the exam trustworthy. Freezing it makes every later score comparable.
+- **Consequences:**
+  - Order and ticket numbers that the rules or the model mask will count as over-masking.
+  - Bias risk: Claude wrote the rules detector and also drafts the test set, so the drafts could favour formats the rules already know. To reduce this, drafts deliberately use varied formats, typos, odd spacing and look-alikes, and the user checks them.
