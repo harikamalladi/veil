@@ -20,7 +20,7 @@ Decision: D-010. Every value in the test set is fake.
 | ADDRESS | a street address with whatever city/state/PIN sits right next to it, as one span | a city, state or country on its own ("I moved to Pune") |
 | PHONE | any phone or fax number, with its `+91` / brackets, including toll-free numbers | short codes that aren't full numbers ("dial 100") |
 | EMAIL | email addresses | |
-| DOB | a date with birth words nearby ("born", "DOB", "date of birth") | any other date: meetings, deadlines, expiry dates |
+| DOB | a date of birth: shown by birth words ("born", "DOB", "date of birth") or a DOB field or column | any other date: meetings, deadlines, expiry dates |
 | BANK_ACCOUNT | account numbers, IBANs | IFSC, SWIFT, routing and sort codes (they identify a branch, not a person) |
 | CARD_NUMBER | the full card number | expiry date (not sensitive); CVV is PASSWORD |
 | AADHAAR | 12-digit Aadhaar numbers | masked forms like `XXXX XXXX 0124` (already hidden) |

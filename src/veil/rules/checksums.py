@@ -49,3 +49,28 @@ def verhoeff_valid(number: str) -> bool:
     for i, ch in enumerate(reversed(digits)):
         c = _D[c][_P[i % 8][int(ch)]]
     return c == 0
+
+
+# ---------- making valid fake numbers (for test data and, later, format-keeping stand-ins) ----------
+
+_INV = [0, 4, 3, 2, 1, 5, 6, 7, 8, 9]   # Verhoeff inverse table
+
+
+def verhoeff_check_digit(payload: str) -> str:
+    """The digit to append to `payload` so the whole number passes verhoeff_valid."""
+    c = 0
+    for i, ch in enumerate(reversed(digits_only(payload))):
+        c = _D[c][_P[(i + 1) % 8][int(ch)]]    # i + 1: the check digit will take position 0
+    return str(_INV[c])
+
+
+def luhn_check_digit(payload: str) -> str:
+    """The digit to append to `payload` so the whole number passes luhn_valid."""
+    total = 0
+    for i, d in enumerate(reversed([int(x) for x in digits_only(payload)])):
+        if i % 2 == 0:                          # these get doubled once the check digit is added
+            d *= 2
+            if d > 9:
+                d -= 9
+        total += d
+    return str((10 - total % 10) % 10)

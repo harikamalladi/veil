@@ -1,0 +1,310 @@
+Test set drafts, batch 1 (25 documents). Drafted by Claude, to be checked by the user (D-004, D-010).
+All people, companies, numbers and keys are fake. Tags: ⟦LABEL|value⟧. Each document starts with "### <id> <kind>".
+
+### resume-001 resume
+⟦PERSON|Meera Krishnan⟧
+Senior Data Analyst | ⟦EMAIL|meera.krishnan@example.com⟧ | ⟦PHONE|+91 99457 13868⟧
+⟦ADDRESS|22/7, 3rd Main Road, Jayanagar 4th Block, Bengaluru 560011⟧
+
+Date of Birth: ⟦DOB|14-02-1993⟧   Nationality: Indian
+
+EXPERIENCE
+Data Analyst, ⟦ORG|Meridian Finance Pvt Ltd⟧ (Jun 2019 – present)
+- Built monthly churn dashboards in Power BI for 40+ branch managers.
+- Cut report refresh time from 6 hours to 40 minutes.
+
+Junior Analyst, ⟦ORG|Kestrel Analytics⟧ (2016 – 2019)
+
+EDUCATION
+B.Sc. Statistics, ⟦ORG|St. Agnes College⟧, Mangaluru, 2016
+
+References available on request.
+
+### resume-002 resume
+CURRICULUM VITAE
+
+Name: ⟦PERSON|Arjun S. Bhattacharya⟧
+DOB: ⟦DOB|3rd Nov 1988⟧
+Passport No.: ⟦PASSPORT|R6620194⟧ (valid till 2031)
+Mobile: ⟦PHONE|9394251244⟧ / Alt: ⟦PHONE|033-2465 7781⟧
+E-mail: ⟦EMAIL|arjun.sb88@example.net⟧
+LinkedIn: linkedin.com/in/⟦OTHER_ID|arjun-bhattacharya-88⟧
+
+Career Summary
+11 years in supply-chain operations across Kolkata, Dubai and Singapore. Led the warehouse automation roll-out at ⟦ORG|Bayleaf Logistics⟧, saving INR 2.4 crore a year.
+
+Declaration: I hereby declare that the above information is true to the best of my knowledge.
+Place: Kolkata                                Date: 12/01/2025
+
+### resume-003 resume
+JOB APPLICATION – WAREHOUSE SUPERVISOR
+
+Applicant: ⟦PERSON|Daniel Okafor⟧
+Address: ⟦ADDRESS|1184 Birchwood Ave, Apt 3C, Columbus, OH 43215⟧
+Phone: ⟦PHONE|+1 (614) 555-0147⟧
+Email: ⟦EMAIL|d.okafor@example.org⟧
+Social Security No.: ⟦OTHER_ID|512-44-9081⟧
+Driver's licence: ⟦OTHER_ID|OH-TZ918274⟧
+
+Previous employer: ⟦ORG|Greenline Freight Inc.⟧, Columbus (2017–2024)
+Reason for leaving: site closure.
+Available to start: March 3, 2025
+
+### resume-004 resume
+⟦PERSON|PRIYANKA DESHMUKH⟧
+Pune, Maharashtra • ⟦PHONE|+91-98939-24076⟧ • ⟦EMAIL|priyanka.d@example.in⟧
+
+Skills: Python, SQL, Tableau, stakeholder communication
+
+Work
+- Business Analyst Intern, ⟦ORG|Tarang Mobility⟧ (May–Aug 2024): mapped 30 driver-onboarding steps, removed 8.
+- Teaching Assistant, Dept. of Economics, ⟦ORG|Fergusson College⟧ (2023–24)
+
+Reference: Prof. ⟦PERSON|Kulkarni⟧, ⟦PHONE|020-2567 1190⟧
+
+KYC details (for HR onboarding only)
+Aadhar no: ⟦AADHAAR|275364556810⟧
+PAN: ⟦PAN|YINPB1304D⟧
+
+### bank_email-001 bank_email
+Subject: Debit alert on your account
+
+Dear ⟦PERSON|Ravi Teja Kommineni⟧,
+
+Rs. 4,850.00 has been debited from your account ⟦BANK_ACCOUNT|50100481729365⟧ on 09-12-2025 at 18:42 towards UPI payment to ⟦UPI_ID|freshmart.blr@okicici⟧ (UPI Ref No. 534219876543).
+
+Available balance: Rs. 61,204.17
+
+Your card ending XX4417 was not used for this transaction.
+
+If you did not make this payment, call us immediately on ⟦PHONE|1800 266 4455⟧ or SMS BLOCK 4417 to 56161.
+
+Regards,
+⟦ORG|Ganga Co-operative Bank⟧ – Customer Care
+Branch IFSC: GCBL0000412
+
+### bank_email-002 bank_email
+From: ⟦EMAIL|kyc-team@northwindbank.example⟧
+To: ⟦EMAIL|sunita.rao71@example.com⟧
+Subject: Re-KYC due for Customer ID ⟦OTHER_ID|88213047⟧
+
+Hello ⟦PERSON|Sunita Rao⟧,
+
+Our records show that your KYC was last updated in 2015. As per ⟦ORG|RBI⟧ guidelines, please complete Re-KYC by 31 January 2026.
+
+Details we hold:
+  Registered mobile: ⟦PHONE|98470 86718⟧
+  PAN: XXXXX0285X (masked for your security)
+  Address: ⟦ADDRESS|Door No. 5-9-22, Ashok Nagar, Hyderabad, Telangana 500020⟧
+
+You can update at any branch or via NetBanking. We will never ask for your password or OTP by email or phone.
+
+Thank you,
+⟦ORG|Northwind Bank⟧
+
+### bank_email-003 bank_email
+Subject: Incoming international transfer – action needed
+
+Dear Mr. ⟦PERSON|Fernandes⟧,
+
+We have received an inward remittance of EUR 2,300.00 for credit to your NRE account ⟦BANK_ACCOUNT|004601567812⟧.
+
+Remitter: ⟦PERSON|Clara Weiss⟧, ⟦ORG|Weiss & Partner GmbH⟧
+Remitter IBAN: ⟦BANK_ACCOUNT|DE89 3704 0044 0532 0130 00⟧
+Remitter bank SWIFT: COBADEFFXXX
+Purpose code: P1301 (family maintenance)
+
+To release the funds, please upload Form A2 with your signature and a copy of your passport (number ⟦PASSPORT|Z3381457⟧ as per our records) on the NetBanking portal before 20/12/2025.
+
+Treasury Operations
+⟦ORG|Meridian Bank Ltd⟧
+
+### bank_email-004 bank_email
+Subject: OTP for your transaction
+
+⟦PASSWORD|482913⟧ is your One Time Password for the transaction of INR 12,499.00 at AMAZON PAY on your card ending 1881. Valid for 5 minutes. Do not share this OTP with anyone, including bank staff.
+
+If not initiated by you, call ⟦PHONE|1800-120-7788⟧.
+
+- ⟦ORG|Kestrel Bank⟧
+
+### support_email-001 support_email
+Hi team,
+
+My card got declined twice today at a petrol pump in Nashik. Card number is ⟦CARD_NUMBER|5555 5555 5555 4444⟧, expiry 08/28, cvv ⟦PASSWORD|731⟧. Can you check what's wrong? I need it working before my trip tomorrow.
+
+Order #ORD-558213 from your website also failed with the same card.
+
+thanks
+⟦PERSON|Kabir Malhotra⟧
+⟦PHONE|+91 92911 77501⟧
+
+### support_email-002 support_email
+Subject: [Ticket #48213] API returning 401 since this morning
+
+Hello,
+
+Since about 9:30 IST all calls from our server ⟦IP_ADDRESS|203.0.113.58⟧ to your /v2/invoices endpoint return 401 Unauthorized. Nothing changed on our side. Here is the header we send:
+
+    Authorization: Bearer ⟦API_KEY|sk_test_51QxR7tLm4Vb8NpZ2kW9cEoA3yH6uJ⟧
+
+Our account email is ⟦EMAIL|devops@lumen-retail.example⟧. Could you please check if the key was rotated?
+
+Regards,
+⟦PERSON|Nisha Varghese⟧
+Platform Engineer, ⟦ORG|Lumen Retail⟧
+
+### support_email-003 support_email
+Subject: Question about export formats
+
+Hi,
+
+Does the Pro plan support exporting reports to both CSV and XLSX, or only CSV? Also, is there a limit on how many rows one export can contain? We have around 2 million rows per month.
+
+We are on version 4.12.1 of the desktop app, installed last Tuesday.
+
+Thanks in advance!
+
+### support_email-004 support_email
+To: ⟦EMAIL|claims@suraksha-health.example⟧
+Subject: Claim status – policy ⟦OTHER_ID|SHI/2023/HL/7741902⟧
+
+Dear Sir/Madam,
+
+I was admitted to ⟦ORG|Sahyadri Care Hospital⟧ from 2 to 5 November 2025 and submitted my cashless claim (Claim ID CLM-2025-118842) on 7 November. The status still shows "under review".
+
+Patient: ⟦PERSON|Lakshmi Narayanan⟧ (date of birth ⟦DOB|21/07/1961⟧)
+Member ID: ⟦OTHER_ID|SH-88412-02⟧
+Contact: ⟦PHONE|0484 2361 908⟧ / ⟦EMAIL|lakshmi.n61@example.com⟧
+
+My son ⟦PERSON|Vivek⟧ is handling this on my behalf; please copy him at ⟦EMAIL|vivek.narayanan@example.com⟧.
+
+Regards,
+⟦PERSON|Lakshmi Narayanan⟧
+
+### chat-001 chat
+[10:02] ⟦PERSON|Rohan⟧: bro send me ur upi, i'll pay for the tickets
+[10:03] ⟦PERSON|Aditya⟧: ⟦UPI_ID|9945713868@ybl⟧
+[10:03] ⟦PERSON|Aditya⟧: or ⟦UPI_ID|adi.kulk@okaxis⟧ if that doesn't work
+[10:05] ⟦PERSON|Rohan⟧: done, 1200 sent. ref 600123987412
+[10:06] ⟦PERSON|Aditya⟧: got it 👍 see u at ⟦ORG|PVR⟧ at 7
+
+### chat-002 chat
+Mom: beta book tatkal for me and papa for 18th
+Mom: my aadhaar ⟦AADHAAR|9973 0911 4173⟧
+Mom: papa ⟦AADHAAR|7188-4472-9402⟧
+Me: ages?
+Mom: me 58 papa 63. papa dob ⟦DOB|02.09.1962⟧ if they ask
+Me: ok and ⟦ORG|irctc⟧ password still the same?
+Mom: ⟦PASSWORD|Ganesh@1962⟧
+Me: done, PNR 4521876390. berth confirmed
+
+### chat-003 chat
+#infra-oncall
+⟦PERSON|Karthik M⟧: staging db is down again 😩
+⟦PERSON|Shreya Pillai⟧: can you ssh in? host is ⟦IP_ADDRESS|10.24.8.117⟧
+⟦PERSON|Karthik M⟧: no access. what's the admin login
+⟦PERSON|Shreya Pillai⟧: user admin, pass ⟦PASSWORD|Tr0ub4dor&3⟧ — pls rotate after
+⟦PERSON|Karthik M⟧: in. disk full, clearing logs from /var/log/postgresql
+⟦PERSON|Shreya Pillai⟧: 👍 also ping ⟦PERSON|Ahmed⟧, he owns the backup cron
+
+### chat-004 chat
+Agent (⟦PERSON|Pooja⟧): Hi! Thanks for contacting ⟦ORG|ShopKart⟧. How can I help?
+Customer: hi i need to change delivery address for order 40719-22811
+Agent (⟦PERSON|Pooja⟧): Sure. Can you confirm the email on the account?
+Customer: ⟦EMAIL|tanvir.ahmed.dhaka@example.com⟧
+Agent (⟦PERSON|Pooja⟧): Thanks ⟦PERSON|Tanvir⟧. What is the new address?
+Customer: ⟦ADDRESS|House 12, Road 7, Block C, Banani, Dhaka 1213⟧
+Agent (⟦PERSON|Pooja⟧): Updated ✅ The courier may call you on ⟦PHONE|+880 1712 345678⟧ — is that still correct?
+Customer: yes. also my card ⟦CARD_NUMBER|4012 8888 8888 1881⟧ keeps failing, can i pay cash on delivery?
+Agent (⟦PERSON|Pooja⟧): Yes, COD is available for this order.
+
+### chat-005 chat
+PM: standup moved to 11:30 tomorrow, 16/12
+Eng: ok. btw release 2.10.4 is tagged, build #8812 passed
+PM: nice. did QA sign off on the payments fix?
+Eng: yes, tested with the dummy card XXXX-XXXX-XXXX-1111 and the sandbox key placeholder <STRIPE_TEST_KEY>
+PM: 👍 budget for the offsite is 1,85,000 — need approval from finance by friday
+
+### code-001 code
+# settings.py  -- DO NOT COMMIT (oops)
+import os
+
+DEBUG = True
+DATABASE_URL = "postgresql://app_user:⟦PASSWORD|s3cr3t-Pa55word!⟧@⟦IP_ADDRESS|10.0.3.21⟧:5432/orders"
+OPENAI_API_KEY = "⟦API_KEY|sk-proj-Xb8kQ2mN7vR4tY1wZ6pL9sD3fH5jK0aCeGiUoT⟧"
+GOOGLE_MAPS_KEY = os.getenv("GOOGLE_MAPS_KEY", "⟦API_KEY|AIzaSyD4kW9xT2mQ7vN1bR8pL3sZ6yH0jC5fGeU⟧")
+ADMIN_EMAILS = ["⟦EMAIL|priya.raman@example.com⟧", "⟦EMAIL|ops-alerts@example.com⟧"]
+TIMEOUT_SECONDS = 30
+
+### code-002 code
+// api-client.js
+const BASE_URL = process.env.API_BASE_URL || "https://api.example.com/v1";
+const API_KEY = process.env.API_KEY; // set this in .env, e.g. API_KEY=<your-key-here>
+
+export async function getInvoice(invoiceId) {
+  const res = await fetch(`${BASE_URL}/invoices/${invoiceId}`, {
+    headers: { Authorization: `Bearer ${API_KEY}` },
+  });
+  if (!res.ok) throw new Error(`Request failed: ${res.status}`);
+  return res.json();
+}
+
+### code-003 code
+$ export AWS_ACCESS_KEY_ID=⟦API_KEY|AKIAQX7RZ4M2KT9WBN3E⟧
+$ export AWS_SECRET_ACCESS_KEY=⟦API_KEY|q8Zt3VwX1mN6pR2yL9kB4cJ7hF0sD5gA8eT1uYo⟧
+$ aws s3 ls s3://backups-prod-archive/
+$ git clone https://⟦API_KEY|ghp_7Kq2Wm9Xz4Rt1Vb8Np3Ls6Jy0Hd5Fc2Ge9Ua⟧@github.com/example-org/billing.git
+$ ssh deploy@⟦IP_ADDRESS|198.51.100.193⟧
+
+### code-004 code
+-- seed_customers.sql (copied from prod by mistake?)
+INSERT INTO customers (id, full_name, dob, pan, aadhaar, mobile, city) VALUES
+  (⟦OTHER_ID|100482⟧, '⟦PERSON|Harsh Vardhan Gupta⟧', '⟦DOB|1990-06-18⟧', '⟦PAN|YNKPR5380X⟧', '⟦AADHAAR|377848648879⟧', '⟦PHONE|9971830214⟧', 'Jaipur'),
+  (⟦OTHER_ID|100483⟧, '⟦PERSON|Farah Siddiqui⟧', '⟦DOB|1985-11-02⟧', '⟦PAN|NEPPL8602C⟧', '⟦AADHAAR|5208 1967 2733⟧', '⟦PHONE|+919530190865⟧', 'Lucknow');
+
+### mixed-001 mixed
+Can you write a polite follow-up email for me? Context: I lent my cousin ⟦PERSON|Siddharth⟧ Rs 45,000 in March for his bike. He promised to return it by October but hasn't. I don't want to spoil things with the family. You can mention he can transfer it to my account ⟦BANK_ACCOUNT|31890017724453⟧ (IFSC SBIN0004521) or to my UPI ⟦UPI_ID|neha.joshi@oksbi⟧. Sign it from ⟦PERSON|Neha⟧.
+
+### mixed-002 mixed
+REFERRAL LETTER
+
+To: Dr. ⟦PERSON|A. Menon⟧, Consultant Cardiologist, ⟦ORG|Vasundhara Heart Institute⟧
+From: Dr. ⟦PERSON|Farida Sheikh⟧, ⟦ORG|Lakeview Family Clinic⟧, ⟦ADDRESS|14 Park Street, Kolkata 700016⟧
+
+Re: Mr. ⟦PERSON|Gopal Chandra Das⟧, 67 years, MRN ⟦OTHER_ID|LFC-0098817⟧
+
+I would be grateful if you could see Mr. ⟦PERSON|Das⟧, who has had exertional chest tightness for three weeks. ECG on 28/11/2025 showed ST depression in leads V4–V6. He is on metformin 500 mg twice daily and amlodipine 5 mg.
+
+He can be reached on ⟦PHONE|98300 44127⟧; his daughter ⟦PERSON|Rina⟧ (⟦PHONE|98311 20963⟧) usually accompanies him.
+
+Yours sincerely,
+Dr. ⟦PERSON|Farida Sheikh⟧
+
+### mixed-003 mixed
+LEAVE AND LICENSE AGREEMENT (extract)
+
+This agreement is made on 1st December 2025 between:
+
+LICENSOR: Mr. ⟦PERSON|Rajendra Prasad Yadav⟧, aged 61 years, Aadhaar ⟦AADHAAR|8634 4002 9783⟧, PAN ⟦PAN|DFTPD0285T⟧, residing at ⟦ADDRESS|B-204, Shanti Kunj, Sector 21, Noida 201301⟧
+
+LICENSEE: Ms. ⟦PERSON|Emily Carter⟧, aged 29 years, British national, Passport No. ⟦PASSPORT|533912874⟧, employed with ⟦ORG|Halden Consulting India Pvt. Ltd.⟧
+
+PREMISES: ⟦ADDRESS|Flat 7A, Tower 2, Gulmohar Greens, Sector 50, Noida 201301⟧
+
+Monthly licence fee: Rs. 38,000/- payable on or before the 5th of every month to the Licensor's account no. ⟦BANK_ACCOUNT|920010045561873⟧ (IFSC UTIB0001172).
+
+### mixed-004 mixed
+INCIDENT REPORT IR-2025-0412 (internal)
+
+Reported by: ⟦PERSON|Vikram Choudhary⟧ (Emp ID ⟦OTHER_ID|E-20417⟧)
+Date/time: 11 Dec 2025, 14:20 IST
+
+Summary: A company laptop (serial ⟦OTHER_ID|5CD1284XKQ⟧) assigned to ⟦PERSON|Zoya Mirza⟧ was left in a cab. The device is BitLocker-encrypted. Last check-in from ⟦IP_ADDRESS|2001:db8:4a1c::7e2⟧ at 13:55 IST.
+
+Actions:
+1. Remote wipe triggered by IT at 14:35.
+2. ⟦PERSON|Zoya⟧'s VPN certificate revoked; her password reset (temporary password sent to her manager, ⟦EMAIL|r.iyer@example.com⟧).
+3. Police complaint filed; FIR number 1187/2025.
+
+No customer data was stored locally.

@@ -107,3 +107,17 @@ def test_api_key_is_never_partially_matched():
     text = "key AIzaSyFAKE0000000000000000000000000000000 here"
     spans = found(text)
     assert spans == [("AIzaSyFAKE0000000000000000000000000000000", "API_KEY")]
+
+
+# ---------- check-digit generators ----------
+
+def test_check_digit_generators_match_validators():
+    import random
+    from veil.rules.checksums import luhn_check_digit, verhoeff_check_digit
+    rng = random.Random(0)
+    for _ in range(500):
+        payload = "".join(rng.choice("0123456789") for _ in range(11))
+        assert verhoeff_valid(payload + verhoeff_check_digit(payload))
+        assert luhn_valid(payload + luhn_check_digit(payload))
+    assert verhoeff_check_digit("23456789012") == "4"        # 2345 6789 0124, used in other tests
+    assert luhn_check_digit("411111111111111") == "1"        # 4111 1111 1111 1111
