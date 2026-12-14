@@ -1,0 +1,308 @@
+Test set drafts, batch 2 (25 documents). Drafted by Claude, to be checked by the user (D-004, D-010).
+All people, companies, numbers and keys are fake. Tags: ⟦LABEL|value⟧. Each document starts with "### <id> <kind>".
+
+### resume-005 resume
+⟦PERSON|Siddharth Rao⟧ — Backend Engineer
+⟦EMAIL|sid.rao.dev@example.com⟧ · ⟦PHONE|+91 97401 55823⟧ · github.com/⟦OTHER_ID|sidrao-dev⟧ · Hyderabad
+
+Experience
+⟦ORG|Quillpay⟧ — Senior Software Engineer (2021–now)
+  • Moved the payments ledger from MySQL to Postgres with zero downtime (40M rows).
+  • Cut p95 API latency from 380 ms to 120 ms by adding a Redis cache.
+⟦ORG|Brightloop Technologies⟧ — Software Engineer (2018–2021)
+  • Built the internal feature-flag service used by 60 engineers.
+
+Education
+B.Tech, Computer Science, ⟦ORG|JNTU Hyderabad⟧, 2018 (CGPA 8.4)
+
+### resume-006 resume
+CURRICULUM VITAE
+
+⟦PERSON|Grace Oyelaran⟧, RN
+⟦ADDRESS|Flat 9, Elmwood Court
+27 Harrow Road
+London W2 5DT⟧
+Tel: ⟦PHONE|+44 7700 900461⟧   Email: ⟦EMAIL|grace.oyelaran@example.co.uk⟧
+Date of birth: ⟦DOB|9 August 1990⟧
+NMC PIN: ⟦OTHER_ID|90H1234E⟧   National Insurance No: ⟦OTHER_ID|QQ 12 34 56 C⟧
+
+Profile
+Registered nurse with seven years on acute medical wards. Comfortable leading a team of six and mentoring students.
+
+Employment
+Staff Nurse, Ward 4B, ⟦ORG|St Aldric's Hospital⟧, 2019–present
+Healthcare Assistant, ⟦ORG|Riverside Care Homes⟧, 2015–2017
+
+### resume-007 resume
+BIODATA
+
+Name : ⟦PERSON|Ramesh Kumar Yadav⟧
+Father's Name : ⟦PERSON|Shiv Prasad Yadav⟧
+Date of Birth : ⟦DOB|12/05/1987⟧
+Address : ⟦ADDRESS|H.No. 45, Gali No. 3, Shastri Nagar, Ghaziabad (U.P.) 201002⟧
+Mobile : ⟦PHONE|8800 451 297⟧
+Driving Licence No. : ⟦OTHER_ID|UP14 20090045123⟧ (valid up to 2029, LMV + HMV)
+Aadhaar No. : ⟦AADHAAR|6533-3147-8936⟧
+
+Experience : 12 years driving for ⟦ORG|Shree Balaji Tours & Travels⟧ (Innova, Tempo Traveller). Accident-free record.
+Languages : Hindi, English (basic), Punjabi
+
+I declare that all the above information is correct.
+
+### resume-008 resume
+[Your Name]
+[City, State] | [Phone] | [Email]
+
+SUMMARY
+Two or three lines on what you do and the kind of role you want next.
+
+EXPERIENCE
+Job Title, Company Name (Month Year – Month Year)
+- Start each bullet with a verb: built, led, reduced, launched.
+- Add a number where you can: "reduced costs by 15%".
+
+EDUCATION
+Degree, Institution, Year
+
+### bank_email-005 bank_email
+Subject: EMI payment unsuccessful – Loan A/c ⟦BANK_ACCOUNT|LNBLR00419872563⟧
+
+Dear ⟦PERSON|Mohammed Irfan⟧,
+
+Your EMI of ₹18,742 due on 05-12-2025 for the above personal loan could not be collected as the NACH mandate on your savings account ⟦BANK_ACCOUNT|10293847561⟧ was returned unpaid (reason: insufficient funds). A bounce charge of ₹590 (incl. GST) has been levied.
+
+Please pay the overdue amount within 3 days through the app or at any branch to avoid reporting to credit bureaus. For help, call your relationship manager ⟦PERSON|Deepa⟧ on ⟦PHONE|+91 80 4718 2290⟧.
+
+⟦ORG|Kestrel Bank⟧ Retail Assets
+
+### bank_email-006 bank_email
+Subject: New login to your NetBanking
+
+Hi ⟦PERSON|Ishita⟧,
+
+We noticed a login to your NetBanking account (User ID: ⟦OTHER_ID|ishita_g1994⟧) on 13 Dec 2025 at 23:51.
+
+Device: Chrome on Windows 11
+IP address: ⟦IP_ADDRESS|198.51.100.46⟧
+Approximate location: Ludhiana, India
+
+If this was you, no action is needed. If not, reset your password immediately and call ⟦PHONE|1800 419 0090⟧. Never share your login password, MPIN or OTP with anyone.
+
+– Security Team, ⟦ORG|Northwind Bank⟧
+
+### bank_email-007 bank_email
+Subject: Your KYC documents could not be verified
+
+Dear Customer,
+
+We could not complete verification for application APP-77120931 because the PAN ⟦PAN|EFAPB0205Z⟧ you submitted is not linked with Aadhaar ⟦AADHAAR|4880 4072 3866⟧ as per the Income Tax portal.
+
+Please link them on the Income Tax e-filing website and re-upload your documents within 15 days. Your application will remain on hold until then.
+
+Regards,
+Onboarding Team
+⟦ORG|Meridian Bank Ltd⟧
+
+### bank_email-008 bank_email
+Subject: 5 ways to stay safe from UPI fraud this festive season
+
+Dear Customer,
+
+- You never need to enter your UPI PIN to receive money.
+- Do not scan QR codes sent by strangers claiming to "send" you a refund.
+- Check the receiver's name on the payment screen before you pay.
+- Bank staff will never ask for your OTP, PIN or password.
+- Report fraud at once on the national helpline 1930.
+
+Stay alert, stay safe.
+
+### support_email-005 support_email
+To: ⟦EMAIL|help@skyline-air.example⟧
+Subject: Name correction and passport update – PNR K7XQ2M
+
+Hello,
+
+I booked BLR–SIN–SYD for 22 Jan 2026 for myself and my wife. Her name is misspelt on the ticket as "⟦PERSON|Anjali Mehra⟧"; the correct spelling is ⟦PERSON|Anjali Mehrotra⟧, as on her passport ⟦PASSPORT|V4417820⟧ (DOB ⟦DOB|30-03-1992⟧).
+
+My own passport was renewed last month; the new number is ⟦PASSPORT|W1938274⟧. Please update both.
+
+Booking email: ⟦EMAIL|nikhil.mehrotra@example.com⟧
+Phone: ⟦PHONE|+91 99010 23847⟧
+
+Thanks,
+⟦PERSON|Nikhil Mehrotra⟧
+
+### support_email-006 support_email
+Subject: SIM lost – request block and replacement
+
+Dear ⟦ORG|Jiva Telecom⟧ team,
+
+My phone was stolen this morning at Dadar station. Please block my SIM ⟦PHONE|9820134578⟧ immediately. The connection is in my name, ⟦PERSON|Sneha Patwardhan⟧, Aadhaar ⟦AADHAAR|711971814784⟧, and I can visit your store with the original.
+
+You can reach me on my husband's number ⟦PHONE|9820 671 344⟧ until then.
+
+Regards,
+⟦PERSON|Sneha⟧
+
+### support_email-007 support_email
+Subject: Request to delete my account and data
+
+Hi,
+
+Under GDPR I would like you to delete my account and all data you hold about me.
+
+Account email: ⟦EMAIL|lena.fischer@example.de⟧
+Username: ⟦OTHER_ID|lenaf_photos⟧
+Last 4 digits of the card on file: 4242
+
+Please confirm by email once this is done.
+
+Kind regards,
+⟦PERSON|Lena Fischer⟧
+
+### support_email-008 support_email
+Subject: Booking guarantee for 19–21 Dec
+
+Dear Reservations,
+
+Please hold a deluxe room for two nights (19–21 Dec) for Mr. and Mrs. ⟦PERSON|Thomas Mathew⟧.
+
+You can guarantee it on my Amex ⟦CARD_NUMBER|3782 822463 10005⟧, expiry 11/27, security code ⟦PASSWORD|4821⟧. Billing address: ⟦ADDRESS|TC 15/1182, Vazhuthacaud, Thiruvananthapuram 695014⟧.
+
+We will arrive late, around 11 pm.
+
+Regards,
+⟦PERSON|Thomas Mathew⟧
+⟦PHONE|+91 471 272 9013⟧
+
+### chat-006 chat
+[Goa Trip 🌴]
+⟦PERSON|Nandini⟧: guys travel agent needs passport + dob for the Thailand add-on
+⟦PERSON|Varun⟧: ⟦PASSPORT|T8820145⟧, ⟦DOB|17 Feb 1996⟧
+⟦PERSON|Ayesha⟧: mine is ⟦PASSPORT|U2295038⟧ dob ⟦DOB|1997-09-03⟧
+⟦PERSON|Nandini⟧: ⟦PERSON|Kunal⟧??
+⟦PERSON|Kunal⟧: mine's expired lol, renewing. will send next week
+⟦PERSON|Nandini⟧: ok sending the rest to the agent now. pay ⟦UPI_ID|nandini.travels@okhdfcbank⟧ 18k each by friday
+
+### chat-007 chat
+Tenant: Uncle rent transfer kar diya hai, 22,000. screenshot bhej raha hu
+Landlord (⟦PERSON|Sharma⟧ ji): ok beta. agle mahine se naye account me bhejna. SBI wala band kar raha hu
+Landlord (⟦PERSON|Sharma⟧ ji): A/c ⟦BANK_ACCOUNT|3729 1045 8831⟧, IFSC ICIC0001934, name ⟦PERSON|Rakesh Sharma⟧
+Tenant: done uncle, save kar liya
+Landlord (⟦PERSON|Sharma⟧ ji): aur geyser wala ⟦PERSON|Pappu⟧ kal 11 baje aayega, ⟦PHONE|9871203344⟧
+
+### chat-008 chat
+A: is the build broken for you too?
+B: yeah, the lint step fails on line 212, unused import
+A: ugh. i'll fix it after lunch
+B: also the staging deploy is scheduled for 4:30, don't merge anything big before that
+A: 👍
+
+### chat-009 chat
+Delivery partner: Mam I am outside the gate, which tower?
+Customer: Tower B, 11th floor, left side. gate code is ⟦PASSWORD|4471#⟧
+Delivery partner: OK mam. please tell delivery OTP
+Customer: ⟦PASSWORD|8836⟧
+Delivery partner: Delivered. Please rate ⟦PERSON|Suresh⟧ 5 star 🙏
+
+### code-005 code
+# .env (local only)
+APP_ENV=development
+PORT=8080
+DATABASE_URL=mysql://root:⟦PASSWORD|Rootpass#2025⟧@localhost:3306/shop
+REDIS_URL=redis://localhost:6379/0
+JWT_SECRET=⟦API_KEY|f3c9a1d7e2b84f6a9c0d5e7b3a1f8c2d⟧
+SENDGRID_API_KEY=⟦API_KEY|SG.kT8mQ2vX9rL4wN7pZ1bC5d.Hj3Fy6Ua0Ge9Ks2Lp8Mn4Qr7St1Vw5Xz9Yb3Cd6Ef⟧
+SUPPORT_EMAIL=⟦EMAIL|support@shopnest.example⟧
+
+### code-006 code
+⟦IP_ADDRESS|203.0.113.169⟧ - - [13/Dec/2025:10:14:22 +0530] "GET /api/v1/orders?page=2 HTTP/1.1" 200 5123 "-" "Mozilla/5.0"
+⟦IP_ADDRESS|198.51.100.104⟧ - - [13/Dec/2025:10:14:25 +0530] "POST /login HTTP/1.1" 302 0 "-" "okhttp/4.12.0"
+⟦IP_ADDRESS|2001:db8:85a3::8a2e:370:7334⟧ - - [13/Dec/2025:10:14:31 +0530] "GET /reset-password?email=⟦EMAIL|pooja.v@example.com⟧&token=⟦API_KEY|7f2c91ab44e0d6c3b85a1e9f0d2c7b46⟧ HTTP/1.1" 200 812 "-" "Mozilla/5.0"
+⟦IP_ADDRESS|192.0.2.84⟧ - - [13/Dec/2025:10:15:02 +0530] "GET /health HTTP/1.1" 200 2 "-" "kube-probe/1.29"
+
+### code-007 code
+def luhn_ok(number: str) -> bool:
+    digits = [int(c) for c in number if c.isdigit()]
+    total = 0
+    for i, d in enumerate(reversed(digits)):
+        if i % 2 == 1:
+            d = d * 2 - 9 if d > 4 else d * 2
+        total += d
+    return total % 10 == 0
+
+
+assert luhn_ok("79927398713")
+assert not luhn_ok("79927398710")
+
+### code-008 code
+{
+  "user": {
+    "id": "⟦OTHER_ID|usr_8f2k1⟧",
+    "name": "⟦PERSON|Arun Venkatesh⟧",
+    "email": "⟦EMAIL|arun.venkatesh@example.com⟧",
+    "phone": "⟦PHONE|+919845012876⟧",
+    "dob": "⟦DOB|1983-01-27⟧",
+    "address": "⟦ADDRESS|No. 8, 2nd Street, Kasturba Nagar, Adyar, Chennai 600020⟧",
+    "pan": "⟦PAN|PIRPO8146R⟧",
+    "last_login_ip": "⟦IP_ADDRESS|192.168.1.37⟧",
+    "card": { "brand": "visa", "last4": "1111" }
+  }
+}
+
+### mixed-005 mixed
+Summarise this complaint in 3 bullet points and suggest a reply:
+
+"I am writing about my order 4402-118-7730. The mixer I received was damaged and your agent ⟦PERSON|Rahul⟧ promised a replacement on 2 December, but nothing came. I have called ⟦PHONE|1800 572 9000⟧ four times. My registered mobile is ⟦PHONE|9663 214 870⟧ and the order was paid with my card ⟦CARD_NUMBER|4242 4242 4242 4242⟧. If I don't hear back by Friday I will file a consumer court case. – ⟦PERSON|Kavitha Subramanian⟧, ⟦ADDRESS|17 Bharathi Street, Coimbatore 641012⟧"
+
+### mixed-006 mixed
+⟦ORG|Sunrise Community Hospital⟧
+DISCHARGE SUMMARY
+
+Patient: ⟦PERSON|Pradeep Nair⟧          UHID: ⟦OTHER_ID|SCH2025-004178⟧
+Age/Sex: 54/M                         DOB: ⟦DOB|04-10-1971⟧
+Admitted: 08/12/2025                  Discharged: 12/12/2025
+Consultant: Dr. ⟦PERSON|Meenakshi Iyer⟧, Department of Gastroenterology
+
+Diagnosis: Acute pancreatitis (gallstone-related)
+
+Course in hospital: Managed with IV fluids, analgesics and bowel rest. Ultrasound showed multiple gallstones. Planned for laparoscopic cholecystectomy after 6 weeks.
+
+Advice on discharge: Low-fat diet. Review in OPD on 26/12/2025. In case of severe pain or fever, contact ⟦PHONE|0484 667 2200⟧.
+
+### mixed-007 mixed
+LEAVE POLICY – SUMMARY (2026)
+
+- Employees get 18 days of paid leave per calendar year, credited on 1 January.
+- Up to 10 unused days can be carried into the next year.
+- Sick leave above 2 consecutive days needs a medical certificate.
+- Leave requests must be raised on the HR portal at least 7 days in advance, except emergencies.
+- Questions: contact your HR business partner.
+
+### mixed-008 mixed
+ITINERARY – Ms. ⟦PERSON|Fatima Khan⟧
+Passport: ⟦PASSPORT|N5521873⟧   Frequent flyer: ⟦OTHER_ID|SA 449 102 337⟧
+
+15 Jan  DEL → DXB   Flight EK 511   dep 04:35   PNR 6TQ9ZB
+15 Jan  Hotel: ⟦ORG|Al Noor Suites⟧, ⟦ADDRESS|Sheikh Zayed Road, Trade Centre 1, Dubai⟧ (2 nights, paid by card ending 0005)
+17 Jan  DXB → DEL   Flight EK 512   dep 21:40   PNR 6TQ9ZB
+
+Emergency contact: ⟦PERSON|Sameer Khan⟧ (brother) ⟦PHONE|+91 98101 66427⟧
+
+### mixed-009 mixed
+To,
+The Station House Officer,
+⟦ORG|Koramangala Police Station⟧, Bengaluru
+
+Subject: Complaint regarding theft of two-wheeler
+
+Sir,
+
+I, ⟦PERSON|Abhishek Hegde⟧, residing at ⟦ADDRESS|#56, 5th Cross, 8th Block, Koramangala, Bengaluru 560095⟧, wish to report that my Honda Activa, registration number ⟦OTHER_ID|KA 01 HQ 4471⟧, was stolen from outside my house between 11 pm on 12/12/2025 and 6 am on 13/12/2025.
+
+Engine number: ⟦OTHER_ID|JF50E80123456⟧. My Aadhaar number is ⟦AADHAAR|3580 6998 3391⟧ and I can be reached on ⟦PHONE|9741 220 586⟧.
+
+Kindly register an FIR and help trace the vehicle.
+
+Yours faithfully,
+⟦PERSON|Abhishek Hegde⟧
