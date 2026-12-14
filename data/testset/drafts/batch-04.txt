@@ -1,0 +1,264 @@
+Test set drafts, batch 4 (25 documents). Drafted by Claude, to be checked by the user (D-004, D-010).
+All people, companies, numbers and keys are fake. Tags: ⟦LABEL|value⟧. Each document starts with "### <id> <kind>".
+
+### resume-013 resume
+CURRICULUM VITAE — POST APPLIED FOR: COMMIS CHEF (GULF)
+
+Name            : ⟦PERSON|Shibu Varghese⟧
+Date of Birth   : ⟦DOB|22-06-1992⟧
+Passport No.    : ⟦PASSPORT|P7743150⟧
+Date of Expiry  : 14-03-2032
+Place of Issue  : Cochin
+Aadhaar No.     : ⟦AADHAAR|9626 0007 0564⟧
+Contact         : ⟦PHONE|+91 94471 20384⟧ (WhatsApp)
+Address         : ⟦ADDRESS|Puthenpurayil House, Kurichy P.O., Kottayam, Kerala 686549⟧
+
+Experience: 5 years as kitchen helper and commis at ⟦ORG|Hotel Malabar Pearl⟧, Kochi. South Indian, Chinese and continental.
+
+### resume-014 resume
+About me
+
+I'm ⟦PERSON|Zainab Qureshi⟧, a data engineer who enjoys turning messy pipelines into boring, reliable ones. At ⟦ORG|Hexacore Retail Analytics⟧ I own the nightly load that feeds 200+ dashboards, and I mentor two junior engineers.
+
+Outside work I write about Airflow and dbt at blog.example.com/⟦OTHER_ID|zqureshi⟧ and run the ⟦ORG|Pune Data Engineers⟧ meetup.
+
+Open to remote roles. Reach me at ⟦EMAIL|zainab.q@example.com⟧.
+
+### resume-015 resume
+How to write a strong resume summary
+
+Keep it to two or three lines. Say what you do, for whom, and one result you are proud of. For example: "Backend engineer with 6 years in fintech; led the move to event-driven payments that cut failed transactions by 30%." Avoid words like "hard-working" and "team player" unless you can show them with a number. Tailor the summary to each job: copy two or three key phrases from the job post.
+
+### resume-016 resume
+APPLICATION FOR THE POST OF PRT (ENGLISH)
+
+1. Name of the applicant : ⟦PERSON|SMITA BEHERA⟧
+2. Date of birth         : ⟦DOB|05/01/1989⟧ (age 36)
+3. Address               : ⟦ADDRESS|Qr. No. C/112, Unit-4, Bhubaneswar, Odisha 751001⟧
+4. Aadhaar / PAN         : ⟦AADHAAR|3489 7071 2486⟧ / ⟦PAN|HRIPV6120D⟧
+5. Qualifications        : M.A. (English), B.Ed., CTET qualified (2019)
+6. Experience            : 6 years at ⟦ORG|DAV Public School⟧, Cuttack
+7. Mobile / e-mail       : ⟦PHONE|7008 145 932⟧ / ⟦EMAIL|smita.behera89@example.com⟧
+
+I declare that the information above is true.
+Signature: ________
+
+### bank_email-013 bank_email
+Subject: Your credit card statement for November 2025
+
+Dear ⟦PERSON|Aakash Verma⟧,
+
+Your statement for the card ending 4444 is ready.
+
+Statement date      : 28 Nov 2025
+Total amount due    : ₹23,418.60
+Minimum amount due  : ₹1,171.00
+Payment due date    : 18 Dec 2025
+Reward points earned: 236
+
+Statement mailed to: ⟦ADDRESS|C-14, Green Park Extension, New Delhi 110016⟧
+
+To pay via UPI, use ⟦UPI_ID|ccpay.5555555555554444@kestrel⟧.
+
+⟦ORG|Kestrel Bank⟧ Cards
+
+### bank_email-014 bank_email
+Subject: SIP registration confirmed – Folio ⟦OTHER_ID|91827364/52⟧
+
+Dear Investor,
+
+Your SIP of ₹5,000 per month in the Bluepeak Flexi Cap Fund – Direct Growth has been registered.
+
+Investor name : ⟦PERSON|Neeraj Chauhan⟧
+PAN           : ⟦PAN|QSAPE4617I⟧
+Bank mandate  : ⟦BANK_ACCOUNT|919010073318264⟧
+SIP date      : 7th of every month, from January 2026
+Nominee       : ⟦PERSON|Pallavi Chauhan⟧ (spouse), born ⟦DOB|19 July 1991⟧
+
+For any change, write to ⟦EMAIL|service@bluepeak-mf.example⟧.
+
+⟦ORG|Bluepeak Mutual Fund⟧
+
+### bank_email-015 bank_email
+Subject: Action required: verify your account
+
+Dear ⟦PERSON|Sandeep⟧,
+
+Your NetBanking access will be suspended today. Verify your details here:
+https://secure-login.example.net/verify?user=⟦OTHER_ID|sandeep.k82⟧&session=⟦API_KEY|a91f3c7e⟧
+
+(This is an example of a phishing email used in our security training. Real bank emails never ask you to click such links.)
+
+### bank_email-016 bank_email
+Subject: Cheque returned unpaid
+
+Dear ⟦PERSON|Gurpreet Singh Bedi⟧,
+
+Cheque no. 004417 for ₹75,000 drawn on your current account ⟦BANK_ACCOUNT|02561100004417⟧ in favour of ⟦ORG|Malwa Agro Traders⟧ was returned on 11/12/2025 with the reason "Funds insufficient". A return charge of ₹500 + GST has been debited.
+
+Please arrange funds and inform the payee. Repeated returns may lead to action under Section 138 of the Negotiable Instruments Act.
+
+Branch Manager
+⟦ORG|Ganga Co-operative Bank⟧, Ludhiana Main
+
+### support_email-013 support_email
+Subject: Refund not received for returned order
+
+Hi,
+
+I returned the shoes from order OD42117893350 on 1 December and the pickup was confirmed. The refund of ₹3,299 was supposed to go to my UPI ID ⟦UPI_ID|kiran.reddy@ibl⟧ within 5 days, but I haven't received it.
+
+UTR shown in the app: 433512908871. My registered number is ⟦PHONE|+91 90003 41257⟧.
+
+Please check.
+⟦PERSON|Kiran Reddy⟧
+
+### support_email-014 support_email
+Subject: Documents for UK visitor visa – family of 3
+
+Dear Ms. ⟦PERSON|Patel⟧,
+
+As discussed on the phone, here are the details for our applications:
+
+1. ⟦PERSON|Rohit Bansal⟧ – passport ⟦PASSPORT|M3388172⟧, DOB ⟦DOB|14/09/1984⟧
+2. ⟦PERSON|Shalini Bansal⟧ – passport ⟦PASSPORT|M3388173⟧, DOB ⟦DOB|02/02/1987⟧
+3. ⟦PERSON|Ira Bansal⟧ (minor) – passport ⟦PASSPORT|S1027745⟧, DOB ⟦DOB|21/11/2016⟧
+
+Our salary slips and bank statements are attached. Please let me know if anything else is needed.
+
+Regards,
+⟦PERSON|Rohit Bansal⟧
+⟦PHONE|+91 98100 77612⟧
+
+### support_email-015 support_email
+Subject: Locked out of my account
+
+Hello,
+
+I have been locked out of my account after too many attempts. Username: ⟦OTHER_ID|meena_iyer_ca⟧. The last password I remember is ⟦PASSWORD|Chennai@2019⟧ but I may have changed it since.
+
+For verification: my date of birth is ⟦DOB|7 March 1975⟧ and my mother's maiden name is ⟦PERSON|Raman⟧.
+
+Please unlock it or send a reset link to ⟦EMAIL|meena.iyer.ca@example.com⟧.
+
+Thanks,
+⟦PERSON|Meena Iyer⟧
+
+### support_email-016 support_email
+Subject: Annual vs monthly pricing
+
+Hello,
+
+If we switch from the monthly plan to the annual plan halfway through the month, is the unused part of the month credited? And is GST charged on the full annual amount up front?
+
+Thanks
+
+### chat-014 chat
+⟦PERSON|Arjun⟧: total dinner bill 6,840. per head 1,710
+⟦PERSON|Sana⟧: sending now. ur gpay is ⟦UPI_ID|arjun.nair94@okicici⟧ right
+⟦PERSON|Arjun⟧: ya. or phonepe ⟦UPI_ID|9895012734@ybl⟧
+⟦PERSON|Rhea⟧: paid ✅
+⟦PERSON|Dev⟧: will pay tmrw, salary day 😅
+
+### chat-015 chat
+Support: Please install AnyDesk and share the ID shown on the screen.
+User: ok it says ⟦OTHER_ID|482 915 377⟧
+Support: And the one-time password?
+User: ⟦PASSWORD|k7Rm2x⟧
+Support: Connecting now. Please don't touch the mouse.
+User: ok. my name is ⟦PERSON|Lalitha⟧ btw, laptop is from ⟦ORG|Sahyadri Infotech⟧
+
+### chat-016 chat
+Patient: Doctor, my BP reading this morning was 152/96. Should I increase the dose?
+Dr. ⟦PERSON|Kapoor⟧: Don't change it yourself. Continue telmisartan 40 mg and check again in the evening.
+Patient: ok. my report from the lab is uploaded under my mobile number ⟦PHONE|9810455207⟧
+Dr. ⟦PERSON|Kapoor⟧: Got it. Creatinine is normal. Please book a follow-up for next week.
+
+### chat-017 chat
+A: did you see that last-minute goal??
+B: unreal. the defence just stopped running
+A: 3 points though. top four is still possible
+B: if we win the next two away games, maybe
+
+### code-013 code
+# fetch the user's profile
+curl -s https://api.example.com/v2/me \
+  -H "Authorization: Bearer ⟦API_KEY|eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI0ODIxIiwibmFtZSI6IkZha2UgVXNlciJ9.Vq9X3nT2mL8pR5wZ1yK7cB4dH6fJ0sA3eG9uQ2xW⟧"
+
+# old admin endpoint (basic auth)
+curl -u ops.admin:⟦PASSWORD|Winter2025!⟧ https://legacy.example.com/admin/export
+
+# test payment
+curl https://api.payments.example/v1/charges -u ⟦API_KEY|sk_test_7Hq2Lm9Rt4Wx1Zp6Nc3Vb8Ky⟧: \
+  -d amount=2000 -d "card[number]=⟦CARD_NUMBER|4242424242424242⟧" -d "card[cvc]=⟦PASSWORD|123⟧"
+
+### code-014 code
+apiVersion: v1
+kind: Secret
+metadata:
+  name: payments-api
+type: Opaque
+data:
+  STRIPE_SECRET_KEY: ⟦API_KEY|c2tfdGVzdF83SHEyTG05UnQ0V3gxWnA2TmMzVmI4S3k=⟧
+  DB_PASSWORD: ⟦PASSWORD|UGF5bWVudHMjMjAyNSE=⟧
+
+### code-015 code
+In [7]: df.head(3)
+Out[7]:
+   member_id                name         dob   aadhaar_last4       phone
+0  ⟦OTHER_ID|M-000231⟧    ⟦PERSON|Anita Deshpande⟧  ⟦DOB|1979-02-14⟧            8644  ⟦PHONE|9822014471⟧
+1  ⟦OTHER_ID|M-000232⟧         ⟦PERSON|Kunal Sheth⟧  ⟦DOB|1988-12-30⟧            5031  ⟦PHONE|9822098120⟧
+2  ⟦OTHER_ID|M-000233⟧  ⟦PERSON|Fiona Mascarenhas⟧  ⟦DOB|1992-07-08⟧            5081  ⟦PHONE|9765100237⟧
+
+### code-016 code
+import re
+
+PAN_RE = re.compile(r"^[A-Z]{5}[0-9]{4}[A-Z]$")
+
+def is_pan(value: str) -> bool:
+    """Shape check only; it does not prove the PAN exists."""
+    return bool(PAN_RE.match(value.strip().upper()))
+
+print(is_pan("not-a-pan"))   # False
+
+### mixed-015 mixed
+fix the grammar pls:
+
+dear mr ⟦PERSON|gupta⟧,
+i am vacating the flat at ⟦ADDRESS|flat 3c, rose apartments, 4th main, hsr layout sector 2, bangalore 560102⟧ on 31st jan. please return my deposit of 1,20,000 to my upi ⟦UPI_ID|tanya.m@okaxis⟧ or account ⟦BANK_ACCOUNT|918010045227316⟧. the painting charges you mentioned is not in the agreement so i wont pay that.
+thanks
+⟦PERSON|tanya⟧
+
+### mixed-016 mixed
+LOST DOG 🐕 – please share!
+
+Our golden retriever Bruno went missing near Indiranagar 100 Feet Road on Saturday evening. He is friendly, wearing a red collar, and microchipped (chip no. ⟦OTHER_ID|985141000237715⟧).
+
+If you see him please call ⟦PERSON|Nithya⟧ on ⟦PHONE|99001 88342⟧ or drop him at ⟦ADDRESS|No. 41, 12th Main, HAL 2nd Stage, Indiranagar, Bengaluru 560008⟧. Reward offered.
+
+### mixed-017 mixed
+⟦ORG|Greenwood International School⟧ — Progress Report, Term 1 (2025–26)
+
+Student: ⟦PERSON|Advait Kulkarni⟧        Class: 4-A
+Admission no.: ⟦OTHER_ID|GWS/2021/1188⟧   Date of birth: ⟦DOB|23/08/2016⟧
+
+English A · Mathematics A+ · EVS A · Hindi B+ · Computer A
+
+Class teacher's remarks: ⟦PERSON|Advait⟧ is curious and asks thoughtful questions. He should work on neat handwriting.
+
+Class teacher: Ms. ⟦PERSON|Rebecca Fernandes⟧
+
+### mixed-018 mixed
+Refund policy (excerpt)
+
+Items can be returned within 10 days of delivery if they are unused and in the original packaging. Refunds go back to the original payment method within 5–7 working days after the returned item passes quality checks. Gift cards, innerwear and personalised items cannot be returned. For damaged items, raise a request within 48 hours with photos of the product and the packaging.
+
+### mixed-019 mixed
+Please explain these logins flagged by the VPN audit:
+
+user                           time (IST)    source IP
+⟦EMAIL|rahul.jain@corp.example⟧        13-12 02:14   ⟦IP_ADDRESS|203.0.113.200⟧
+⟦EMAIL|rahul.jain@corp.example⟧        13-12 02:16   ⟦IP_ADDRESS|2001:db8:9:1::23⟧
+⟦EMAIL|m.dsouza@corp.example⟧          13-12 09:02   ⟦IP_ADDRESS|10.8.0.14⟧
+
+The first two are from outside India at night. ⟦PERSON|Rahul⟧ says he was asleep. ⟦PERSON|Melissa⟧'s login is normal.
