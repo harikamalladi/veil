@@ -1,0 +1,256 @@
+Test set drafts, batch 6 (25 documents). Drafted by Claude, to be checked by the user (D-004, D-010).
+All people, companies, numbers and keys are fake. Tags: ⟦LABEL|value⟧. Each document starts with "### <id> <kind>".
+
+### resume-021 resume
+CV – HEAVY VEHICLE DRIVER
+
+⟦PERSON|Mohammed Rafeeq K⟧
+Current location: Sharjah, UAE  |  UAE mobile ⟦PHONE|+971 50 412 7783⟧  |  India ⟦PHONE|+91 96452 30981⟧
+Passport ⟦PASSPORT|R4402718⟧ (exp. 2030)   UAE heavy licence ⟦OTHER_ID|SHJ-4471902⟧
+ID: ⟦AADHAAR|2794 5514 2258⟧
+
+8 years driving trailers and tippers for ⟦ORG|Al Bayan Transport LLC⟧, Sharjah. Familiar with all GCC routes. Clean record.
+
+### resume-022 resume
+⟦PERSON|Ishaan Malhotra⟧
+⟦ADDRESS|B-17, Shivalik Enclave, Phase 2, Mohali, Punjab 160062⟧ · ⟦PHONE|+91 98728 04411⟧ · ⟦EMAIL|ISHAAN.MALHOTRA@EXAMPLE.COM⟧
+GitHub: ⟦OTHER_ID|ishaan-m⟧ · LeetCode: ⟦OTHER_ID|ishaan_codes⟧ (rating 1890)
+
+Education: B.Tech CSE, ⟦ORG|Thapar Institute of Engineering⟧, 2026 (CGPA 8.9)
+
+Projects
+- Built a rate limiter in Go handling 50k requests/s in benchmarks.
+- Wrote a toy SQL database in Rust (B-tree storage, 3k lines).
+
+### resume-023 resume
+To whom it may concern,
+
+I have known Ms. ⟦PERSON|Divya Rangan⟧ for six years, first as her teacher at ⟦ORG|Stella Maris College⟧ and later as her supervisor at ⟦ORG|Chennai Literacy Trust⟧, where she ran our evening reading programme for 120 children. She is dependable, kind and organised. I recommend her without hesitation for the Programme Manager role.
+
+Please feel free to contact me on ⟦PHONE|044-2811 4092⟧ or ⟦EMAIL|prof.anitha.s@example.edu⟧.
+
+Dr. ⟦PERSON|Anitha Srinivasan⟧
+
+### resume-024 resume
+Job description: Junior Data Analyst
+
+You will clean and analyse sales data, build weekly dashboards, and present findings to the regional teams. We are looking for someone comfortable with SQL and spreadsheets who can explain numbers in plain language. Experience with Python is a plus but not required. The role is hybrid, three days a week in the office. Salary: ₹6–8 lakh per year depending on experience.
+
+### resume-025 resume
+SKILLED WORKER VISA – APPLICANT SUMMARY
+
+Applicant      : ⟦PERSON|Naveen Raj Kumar⟧
+Date of birth  : ⟦DOB|1 January 1993⟧
+Passport       : ⟦PASSPORT|Z5519034⟧
+Current address: ⟦ADDRESS|12, Lake View Road, Kodambakkam, Chennai 600024⟧
+Sponsor        : ⟦ORG|Orbital Data Systems Ltd⟧, Manchester
+Certificate of sponsorship: C4G8X91204Q
+Fee paid by    : card ⟦CARD_NUMBER|4111 1111 1111 1111⟧ (£719)
+
+### bank_email-021 bank_email
+Subject: Collect request declined
+
+Dear ⟦PERSON|Shalini⟧,
+
+You declined a UPI collect request of ₹9,999 from ⟦UPI_ID|refund.helpdesk22@paytm⟧ on 13/12/2025 at 20:14. Your UPI ID ⟦UPI_ID|shalini.v@oksbi⟧ was not debited.
+
+Remember: you never need to approve a request or enter your PIN to receive money. Report suspicious requests at ⟦EMAIL|report.fraud@ganga-bank.example⟧.
+
+⟦ORG|Ganga Co-operative Bank⟧
+
+### bank_email-022 bank_email
+Subject: Home loan sanctioned – ₹62,00,000
+
+Dear Mr. ⟦PERSON|Pranav Joshi⟧ and Mrs. ⟦PERSON|Aditi Joshi⟧,
+
+We are pleased to sanction a home loan of ₹62,00,000 for 20 years at 8.45% p.a. (floating) for the purchase of:
+
+⟦ADDRESS|Flat 1204, Tower C, Sahyadri Greens, Wakad, Pune 411057⟧
+
+Loan account (to be activated on disbursal): ⟦BANK_ACCOUNT|HL0041120983⟧
+EMI (approx.): ₹53,620 from February 2026
+
+Please sign the sanction letter and submit the original sale agreement at the branch within 30 days.
+
+⟦ORG|Meridian Bank Ltd⟧, Home Loans
+
+### bank_email-023 bank_email
+Subject: Dispute registered – reference DSP-2025-44817
+
+Dear ⟦PERSON|Nikhil Rao⟧,
+
+We have registered your dispute for a charge of USD 129.00 from "CLOUDHOST*VPS" on 02/12/2025 on card ⟦CARD_NUMBER|6011 0009 9013 9424⟧, which you say you did not make. A temporary credit will be posted within 7 working days while we investigate.
+
+As a precaution the card has been blocked and a new one will be sent to your registered address. Your new card will have a different number.
+
+⟦ORG|Kestrel Bank⟧ Card Disputes
+
+### bank_email-024 bank_email
+Subject: Your account has become inoperative
+
+Dear Smt. ⟦PERSON|Kamala Devi⟧,
+
+There has been no customer-induced transaction in your savings account ⟦BANK_ACCOUNT|3021 4410 7785⟧ for over two years, so it has been marked inoperative as per ⟦ORG|RBI⟧ rules. To reactivate it, please visit the branch with your Aadhaar (XXXX XXXX 3450 on our records) and a recent photograph.
+
+Branch: ⟦ADDRESS|Main Road, Near Bus Stand, Hosur, Tamil Nadu 635109⟧
+⟦ORG|Ganga Co-operative Bank⟧
+
+### bank_email-025 bank_email
+Subject: New device registered for mobile banking
+
+Hi ⟦PERSON|Arnav⟧,
+
+A new device was registered to your mobile banking on 14 Dec 2025, 08:12 IST.
+
+Device       : Pixel 8 (Android 15)
+Device ID    : ⟦OTHER_ID|a3f9c2e1-77b4-4d0e-9c21-5e8b0f6d4a19⟧
+IP address   : ⟦IP_ADDRESS|2001:db8:1c3a:8d2::1f⟧
+
+If you did not do this, block access immediately by calling ⟦PHONE|1800 425 7700⟧.
+
+⟦ORG|Northwind Bank⟧
+
+### support_email-021 support_email
+To: ⟦EMAIL|complaints@citypower.example⟧
+Subject: Bill of ₹14,870 for November is wrong
+
+Dear Sir,
+
+My electricity bill for November is ₹14,870, while my usual bill is around ₹2,000. The meter reading on the bill (18,442) is higher than the actual reading on the meter today (16,920). Photo attached.
+
+Consumer no.: ⟦OTHER_ID|1102 7734 9921⟧
+Meter no.: ⟦OTHER_ID|EM-8840127⟧
+Address: ⟦ADDRESS|House 9, Lane 4, Rajendra Nagar, Patna 800016⟧
+
+Please correct the bill.
+⟦PERSON|Sanjeev Kumar Sinha⟧, ⟦PHONE|94310 27756⟧
+
+### support_email-022 support_email
+Subject: Possible compromise of droplet web-02
+
+Hello,
+
+Since 03:00 UTC our server ⟦IP_ADDRESS|192.0.2.207⟧ has been sending outbound traffic to ⟦IP_ADDRESS|198.51.100.130⟧ on port 6667. We suspect a leaked token. This one was in a public gist for about two hours: ⟦API_KEY|dop_v1_7c2f9a41e8b3d65f0a9c4e17b2d8f3a6c51e09b7d4f2a8c3e6b1d9f07a4c2e85⟧. We have already revoked it.
+
+Can you share the API audit log for our team for the last 24 hours?
+
+Thanks,
+⟦PERSON|Ines Duarte⟧
+⟦ORG|Ferrovia Labs⟧
+
+### support_email-023 support_email
+Subject: Repeat order – monthly medicines
+
+Hi,
+
+Please repeat last month's order for my father, Mr. ⟦PERSON|K. Raghavendra Rao⟧ (age 72): metformin 500 mg, atorvastatin 10 mg, and the insulin pens. Prescription from Dr. ⟦PERSON|Bhat⟧ is attached.
+
+Deliver to: ⟦ADDRESS|No. 7, 1st Cross, Gandhinagar, Mangaluru 575003⟧
+Pay with the saved card, or charge ⟦CARD_NUMBER|5105105105105100⟧ if that fails.
+
+⟦PERSON|Shreyas Rao⟧ – ⟦PHONE|9845 330 217⟧
+
+### support_email-024 support_email
+Subject: KYC stuck at "under review"
+
+Hello,
+
+I submitted KYC on 5 December. It still says under review.
+
+Name as per PAN: ⟦PERSON|Abhinav Tripathi⟧
+PAN: ⟦PAN|VJJPA4451G⟧
+Aadhaar: ⟦AADHAAR|9152 1734 8545⟧
+Bank account for withdrawals: ⟦BANK_ACCOUNT|20348827110⟧ (IFSC BARB0LUCKNO)
+
+Please expedite, I need to withdraw funds.
+
+### support_email-025 support_email
+Subject: Export button does nothing on Safari
+
+Hi,
+
+On Safari 18 the "Export to PDF" button on the reports page does nothing. It works on Chrome. No error appears on screen. Is this a known issue?
+
+Thanks
+
+### chat-022 chat
+[CSE-B 2026 📚]
+⟦PERSON|Aditi⟧: lab wifi password changed, new one is ⟦PASSWORD|CSE@lab#2025⟧
+⟦PERSON|Rohan⟧: thx. also who has Prof. ⟦PERSON|Iyer⟧'s notes for unit 3?
+⟦PERSON|Sameer⟧: me. uploading to drive. roll numbers ⟦OTHER_ID|21BCS1088⟧ to ⟦OTHER_ID|21BCS1120⟧ have viva on monday btw
+⟦PERSON|Aditi⟧: 😭
+
+### chat-023 chat
+Bot: Hi! I'm Kestra, your banking assistant. How can I help?
+User: block my card
+Bot: Sure. Please enter the last 4 digits of the card you want to block.
+User: ⟦CARD_NUMBER|4242 4242 4242 4242⟧
+Bot: For your safety, please never share your full card number in chat. I've only used the last 4 digits (4242). Your card is now blocked.
+User: ok. my new address is ⟦ADDRESS|22 MG Road, Camp, Pune 411001⟧, send the new card there
+
+### chat-024 chat
+⟦PERSON|Ola⟧: prod api is throwing 502s
+⟦PERSON|Ken⟧: lb health checks failing on ⟦IP_ADDRESS|10.12.4.21⟧ and ⟦IP_ADDRESS|10.12.4.22⟧
+⟦PERSON|Ola⟧: grafana says memory. restarting pods
+⟦PERSON|Ken⟧: fyi the datadog key in the old runbook is ⟦API_KEY|4f8e2c1a9b7d3e6f0a5c8b2d1e9f7a3c⟧, rotate it when you're done
+⟦PERSON|Ola⟧: will do
+
+### chat-025 chat
+Agent: Sir send passport front & back photo, and number in text also
+Client: ⟦PASSPORT|C8821047⟧, wife ⟦PASSPORT|C8821052⟧
+Agent: ok. processing fee 6,500 per person. send on ⟦UPI_ID|skyhigh.visas@ybl⟧
+Client: sent 13,000. name ⟦PERSON|Prakash Hegde⟧
+Agent: received sir, thank you 🙏
+
+### code-021 code
+provider "aws" {
+  region     = "ap-south-1"
+  access_key = "⟦API_KEY|AKIAZ4R7T2X9M1QWVB6E⟧"
+  secret_key = "⟦API_KEY|Lm7Rt2Xz9Qk4Vb1Np8Wc3Yh6Jd0Fs5Ga2Ue7Ki⟧"
+}
+
+resource "aws_db_instance" "main" {
+  engine         = "postgres"
+  instance_class = "db.t4g.micro"
+  username       = "app"
+  password       = "⟦PASSWORD|Tf_db_pass_2025!⟧"
+}
+
+### code-022 code
+2025-12-13 18:22:41,903 ERROR kyc.worker - Verification failed for user_id=⟦OTHER_ID|u_558201⟧ email=⟦EMAIL|v.anand@example.com⟧ aadhaar=⟦AADHAAR|557731877668⟧ card=⟦CARD_NUMBER|4111111111111111⟧
+Traceback (most recent call last):
+  File "/app/kyc/worker.py", line 88, in verify
+    resp = client.verify(aadhaar, otp)
+  File "/app/kyc/client.py", line 41, in verify
+    raise UpstreamError(f"upstream {self.host} returned 503")
+kyc.client.UpstreamError: upstream ⟦IP_ADDRESS|203.0.113.10⟧ returned 503
+
+### code-023 code
+GET /account/statements?year=2025 HTTP/1.1
+Host: netbanking.example.com
+Cookie: SESSIONID=⟦API_KEY|9c41f0e7b2a85d3c6e1f4a9b07d2c8e5⟧; lang=en
+User-Agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 14_5)
+X-Forwarded-For: ⟦IP_ADDRESS|198.51.100.77⟧
+
+### code-024 code
+# tests/fixtures/payees.csv
+name,upi_id,pan,city
+⟦PERSON|Kirti Sharma⟧,⟦UPI_ID|kirti.sharma@okaxis⟧,⟦PAN|FSHPA6706V⟧,Indore
+⟦PERSON|Mohan Lal⟧,⟦UPI_ID|mohanlal.store@paytm⟧,⟦PAN|MLTPY4100R⟧,Bhopal
+⟦PERSON|Asha Kiran⟧,⟦UPI_ID|8871200345@ibl⟧,⟦PAN|XHMPQ4036L⟧,Jabalpur
+
+### code-025 code
+FROM python:3.12-slim
+WORKDIR /app
+COPY pyproject.toml uv.lock ./
+RUN pip install uv && uv sync --frozen --no-dev
+COPY src ./src
+EXPOSE 8000
+CMD ["uv", "run", "uvicorn", "veil.server:app", "--port", "8000"]
+
+### mixed-025 mixed
+My uncle sent this, is it a scam? What should I reply?
+
+"Hello this is Officer ⟦PERSON|Vikram Singh⟧ from ⟦ORG|Mumbai Cyber Cell⟧. A parcel in your name with 5 fake passports was seized at customs. To avoid arrest, verify your identity now: send your Aadhaar, PAN and card details on this number ⟦PHONE|+91 70219 88410⟧."
+
+He already replied with: ⟦AADHAAR|6681 3858 3900⟧, ⟦PAN|OVQPK6890N⟧, card ⟦CARD_NUMBER|3056 9309 0259 04⟧
