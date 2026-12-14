@@ -233,3 +233,20 @@ add a new entry that says it replaces the old one.
 - **Consequences:**
   - If a labelling mistake is found later, it is written down (in this file) and **not** fixed in place. A corrected version would be a new file with its own fingerprint, and all detectors would be re-scored on it.
   - The overlap check must be run again on the Gemini training data on Day 2.
+
+## D-013: How the baselines are run (rules and Presidio)
+- **Date:** 2026-12-14
+- **Status:** accepted
+- **Context:** Day 1 step 7 scores two existing approaches on the frozen test set (D-012), as the numbers our model must beat. Each choice below could make a baseline look better or worse than it really is.
+- **Options considered:**
+  - *Presidio exactly as shipped:* no Indian recognisers and no organisations, so it would look artificially weak on our data.
+  - *Presidio set up as a team working on Indian data would reasonably do it:* its own Indian and UK recognisers switched on, organisations switched on, only entity types matching a Veil label requested.
+  - *Presidio with a tuned score threshold:* fewer false alarms, but choosing the threshold by looking at test results would be tuning on the test set.
+- **Decision:**
+  - Presidio 2.2 with spaCy `en_core_web_lg`, configured as in the second option. The mapping is in `src/veil/baselines/presidio.py`: LOCATION → ADDRESS and DATE_TIME → DOB, because Presidio has no closer types (it cannot tell a birth date from any other date). It has no recogniser for UPI IDs, API keys or passwords.
+  - No score threshold (Presidio's default of 0). When Presidio's results overlap, the highest score wins, then the longer span.
+  - The rules detector runs exactly as built in step 4.
+  - **Nothing is changed because of what the test results show.** The test set revealed one rules bug: a UPI ID followed by a full stop is not found. It is recorded here and will be fixed only with new examples that are not in the test set, and the change will be reported next to the scores.
+  - Presidio and the spaCy model live in a separate `baselines` dependency group. They are used for local evaluation only; the server image will leave them out.
+- **Why:** A baseline is only useful if it is a fair, reasonably configured version of what someone would really use.
+- **Consequences:** Results are in `eval/results/` (scores plus every prediction), each tied to the test set's fingerprint. `scripts/evaluate.py --all` regenerates them.

@@ -17,7 +17,18 @@ packages = ["src/veil"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 
+[tool.uv.sources]
+en-core-web-lg = { url = "https://github.com/explosion/spacy-models/releases/download/en_core_web_lg-3.8.0/en_core_web_lg-3.8.0-py3-none-any.whl" }
+
 [dependency-groups]
+baselines = [
+    "en-core-web-lg",
+    "presidio-analyzer>=2.2.366",
+]
 dev = [
     "pytest>=9.2.0",
 ]
+
+[tool.uv]
+# Local commands include the baseline tools; the server image will leave them out (D-013).
+default-groups = ["dev", "baselines"]
