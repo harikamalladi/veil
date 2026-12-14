@@ -186,7 +186,7 @@ Regards,
 
 ### chat-007 chat
 Tenant: Uncle rent transfer kar diya hai, 22,000. screenshot bhej raha hu
-Landlord (⟦PERSON|Sharma⟧ ji): ok beta. agle mahine se naye account me bhejna. SBI wala band kar raha hu
+Landlord (⟦PERSON|Sharma⟧ ji): ok beta. agle mahine se naye account me bhejna. ⟦ORG|SBI⟧ wala band kar raha hu
 Landlord (⟦PERSON|Sharma⟧ ji): A/c ⟦BANK_ACCOUNT|3729 1045 8831⟧, IFSC ICIC0001934, name ⟦PERSON|Rakesh Sharma⟧
 Tenant: done uncle, save kar liya
 Landlord (⟦PERSON|Sharma⟧ ji): aur geyser wala ⟦PERSON|Pappu⟧ kal 11 baje aayega, ⟦PHONE|9871203344⟧

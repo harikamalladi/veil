@@ -1,0 +1,271 @@
+Test set drafts, batch 5 (25 documents). Drafted by Claude, to be checked by the user (D-004, D-010).
+All people, companies, numbers and keys are fake. Tags: ⟦LABEL|value⟧. Each document starts with "### <id> <kind>".
+
+### resume-017 resume
+FREELANCE PROFILE — ⟦PERSON|Rahul Debnath⟧
+Illustrator & motion designer · Guwahati · ⟦EMAIL|rahul.debnath.art@example.com⟧
+
+Clients: ⟦ORG|Mistletoe Books⟧, ⟦ORG|Brahmaputra Tea Co.⟧, ⟦ORG|Kitebox Games⟧
+
+Rates: ₹2,500 per illustration, ₹12,000 per 30-second animation.
+
+For invoices:
+PAN: ⟦PAN|MAGPG0936N⟧
+UPI: ⟦UPI_ID|rahuldebnath.art@okhdfcbank⟧
+Bank: A/c ⟦BANK_ACCOUNT|50200041178236⟧, IFSC HDFC0002217
+
+### resume-018 resume
+RESUME
+
+⟦PERSON|Ancy Mol Thomas⟧
+Staff Nurse (B.Sc. Nursing) — 4 years ICU experience
+
+Passport Number - ⟦PASSPORT|J 4471920⟧
+DOB - ⟦DOB|29/10/1995⟧
+Kerala Nursing Council Reg. No. - ⟦OTHER_ID|KNC/2017/38841⟧
+Mobile - ⟦PHONE|+91 8547 230 691⟧
+Email - ⟦EMAIL|ancymol.t@example.com⟧
+
+Work Experience
+- ⟦ORG|St. Clare Hospital⟧, Ernakulam — Staff Nurse, Medical ICU (2021–present)
+- ⟦ORG|Mercy Mission Hospital⟧, Kottayam — Staff Nurse (2019–2021)
+
+Languages: Malayalam, English, Hindi, basic Arabic
+
+### resume-019 resume
+Speaker bio
+
+Dr. ⟦PERSON|Farhan Siddiqui⟧ leads the applied ML group at ⟦ORG|Northstar Labs⟧, where his team builds forecasting models for 400 grocery stores. Before that he spent five years at ⟦ORG|Tessellate AI⟧. He holds a PhD from ⟦ORG|IISc Bengaluru⟧ and tweets as @⟦OTHER_ID|farhan_forecasts⟧.
+
+### resume-020 resume
+INTERN ONBOARDING FORM
+
+Full name        : ⟦PERSON|Tanmay Agrawal⟧
+College          : ⟦ORG|IIIT Allahabad⟧, B.Tech IT (2027)
+Personal email   : ⟦EMAIL|tanmay.agr27@example.com⟧
+Phone            : ⟦PHONE|+91-79058-12446⟧
+Aadhaar          : ⟦AADHAAR|2317 1671 2341⟧
+PAN              : ⟦PAN|TEHPV8271W⟧
+Stipend account  : ⟦BANK_ACCOUNT|39882210457⟧ (⟦ORG|SBI⟧, IFSC SBIN0011093)
+Emergency contact: ⟦PERSON|Neha Agrawal⟧ (sister), ⟦PHONE|+91-79058-30017⟧
+T-shirt size     : M
+
+### bank_email-017 bank_email
+Subject: Your new debit card is on its way
+
+Dear ⟦PERSON|Fathima Beevi⟧,
+
+Your replacement Visa debit card ⟦CARD_NUMBER|4012 8888 8888 1881⟧ has been dispatched by speed post (AWB EK558120331IN) to your registered address:
+
+⟦ADDRESS|TC 42/1650, Beach Road, Vallakkadavu, Thiruvananthapuram 695008⟧
+
+Your old card has been blocked. To activate the new card, set a PIN at any of our ATMs or in the mobile app. Your temporary green PIN is ⟦PASSWORD|7349⟧ and will expire in 48 hours.
+
+⟦ORG|Northwind Bank⟧
+
+### bank_email-018 bank_email
+Subject: Forex card loaded – USD 3,000
+
+Dear ⟦PERSON|Aditi Saxena⟧,
+
+Your multi-currency forex card ending 2210 has been loaded with USD 3,000 at ₹84.62 per dollar.
+
+Traveller passport : ⟦PASSPORT|L9902318⟧
+University         : ⟦ORG|University of Illinois Urbana-Champaign⟧
+Remitter (parent)  : ⟦PERSON|Vinod Saxena⟧, PAN ⟦PAN|ILWPV0134B⟧
+
+Please sign the back of the card before use and keep the emergency helpline ⟦PHONE|+91 22 6155 0000⟧ with you.
+
+⟦ORG|Meridian Bank Ltd⟧ Forex Services
+
+### bank_email-019 bank_email
+Subject: Welcome to ⟦ORG|Kestrel Bank⟧ – your account details
+
+Dear ⟦PERSON|Rizwan Ahmed⟧,
+
+Thank you for opening a savings account with us.
+
+Account number      : ⟦BANK_ACCOUNT|7700 1234 5678 9012⟧
+Customer ID         : ⟦OTHER_ID|KB10294473⟧
+NetBanking user ID  : ⟦OTHER_ID|rizwan.ahmed01⟧
+Temporary password  : ⟦PASSWORD|Kb#8821xq⟧ (you must change it at first login)
+Home branch         : Jayanagar, Bengaluru (IFSC KSTB0000419)
+
+Your welcome kit with the cheque book and debit card will reach you in 7 working days.
+
+⟦ORG|Kestrel Bank⟧
+
+### bank_email-020 bank_email
+Subject: Scheduled maintenance on 21 December
+
+Dear Customer,
+
+NetBanking and the mobile app will be unavailable from 1:00 am to 5:00 am on Sunday, 21 December 2025, for planned system maintenance. UPI payments and ATM withdrawals will work as usual.
+
+We regret the inconvenience.
+
+### support_email-017 support_email
+Subject: Motor claim – minor accident on 10 Dec
+
+Dear Claims Team,
+
+My car (⟦OTHER_ID|MH 02 DW 8813⟧) was hit from behind at a signal in Andheri on 10 December. The rear bumper and tail-lamp are damaged. Photos and the FIR copy are attached.
+
+Policy no.: ⟦OTHER_ID|PMC/2025/00441927⟧
+Driver: myself, ⟦PERSON|Jasleen Kaur⟧, DL no. ⟦OTHER_ID|MH02 20150087421⟧
+Garage: ⟦ORG|Auto Hub Motors⟧, Andheri West
+
+Please arrange a surveyor. I am reachable on ⟦PHONE|98201 55634⟧.
+
+Regards,
+⟦PERSON|Jasleen Kaur⟧
+
+### support_email-018 support_email
+Subject: Charged on the wrong card
+
+Hello,
+
+When I placed order 171-5520918-4410 I chose my UPI ID ⟦UPI_ID|deepak.menon@axl⟧, but the payment was taken from my saved credit card ⟦CARD_NUMBER|5200 8282 8282 8210⟧ instead. Please reverse the card charge and collect it via UPI, or just refund it to the card.
+
+Thanks,
+⟦PERSON|Deepak Menon⟧
+
+### support_email-019 support_email
+To: ⟦EMAIL|grievance@passport-help.example⟧
+Subject: Police verification pending for 6 weeks
+
+Respected Sir/Madam,
+
+I applied for re-issue of my passport (old passport no. ⟦PASSPORT|H6620913⟧) on 28 October 2025, file number BN1075123456725. Police verification is still shown as pending.
+
+Applicant name: ⟦PERSON|Venugopal Shetty⟧
+Date of birth: ⟦DOB|16-12-1966⟧
+Aadhaar: ⟦AADHAAR|5122 2003 8695⟧
+Address: ⟦ADDRESS|3-41, Temple Road, Udupi, Karnataka 576101⟧
+
+Kindly look into the matter.
+
+### support_email-020 support_email
+Subject: URGENT – please revoke leaked API key
+
+Hi,
+
+One of our interns pushed a config file to a public GitHub repo this morning. It contained our live key ⟦API_KEY|sk-ant-api03-Fk9Lm2Qx7Rv4Tz1Wb8Nc5Pd3Hj6Ks0Ue2Yg9Ai4Oz7Mq1⟧. We have already removed the file, but please revoke the key on your side and confirm.
+
+Account owner: ⟦EMAIL|cto@ledgerly.example⟧
+
+Thanks,
+⟦PERSON|Arjun Mehta⟧
+CTO, ⟦ORG|Ledgerly⟧
+
+### chat-018 chat
+⟦PERSON|Priya⟧: what's the netflix password again
+⟦PERSON|Aman⟧: ⟦PASSWORD|aman&priya4ever⟧ 😂
+⟦PERSON|Priya⟧: omg. change it
+⟦PERSON|Aman⟧: lol. also send me ur aadhaar no for the hotel booking
+⟦PERSON|Priya⟧: ⟦AADHAAR|8784 9179 6480⟧
+⟦PERSON|Aman⟧: and pan? they want for the deposit
+⟦PERSON|Priya⟧: ⟦PAN|RCCPA6464E⟧
+
+### chat-019 chat
+Supplier (⟦ORG|Jai Hind Traders⟧): Bhai bill bhej diya. GSTIN 27AAJFJ4471K1Z3. total 48,600
+Shopkeeper: ok. UPI pe bhej du?
+Supplier (⟦ORG|Jai Hind Traders⟧): haan, ⟦UPI_ID|jaihindtraders@upi⟧. ya current a/c ⟦BANK_ACCOUNT|920020041177358⟧
+Shopkeeper: bhej diya, 48,600. naam ⟦PERSON|Mahesh⟧ dikhega
+
+### chat-020 chat
+⟦PERSON|Meghna⟧: can u book my flight on ur laptop? my phone is dead
+⟦PERSON|Tara⟧: sure, send card
+⟦PERSON|Meghna⟧: ⟦CARD_NUMBER|3530 1113 3330 0000⟧, 07/28, ⟦PASSWORD|902⟧. name on card ⟦PERSON|MEGHNA S IYER⟧
+⟦PERSON|Tara⟧: ok it's asking for otp
+⟦PERSON|Meghna⟧: ⟦PASSWORD|228190⟧
+⟦PERSON|Tara⟧: booked! PNR XK4T7Q
+
+### chat-021 chat
+[Lakeview Residency – Residents]
+Secretary: Whose car is parked in front of the B-block gate? ⟦OTHER_ID|KA 51 MN 2290⟧, white Swift
+⟦PERSON|Harish⟧ (B-304): not mine
+⟦PERSON|Sowmya⟧ (C-101): I think it's Mr. ⟦PERSON|Rao⟧'s guest
+Secretary: please move it in 10 min or security will call the towing service
+⟦PERSON|Deepak Rao⟧ (A-202): sorry, moving now 🙏
+
+### code-017 code
+import requests
+
+resp = requests.post(
+    "https://kyc.sandbox.example.in/v1/aadhaar/verify",
+    headers={"x-api-key": "⟦API_KEY|kyc_live_8Hf2Kq9Lm3Xr7Tz1Vb5Nc4Wd⟧"},
+    json={
+        "aadhaar_number": "⟦AADHAAR|734578688644⟧",
+        "name": "⟦PERSON|Sunil Chandra⟧",
+        "consent": "Y",
+    },
+    timeout=10,
+)
+print(resp.json())
+
+### code-018 code
+<form action="/checkout" method="post">
+  <input name="cardholder" value="⟦PERSON|Ravi Shekhar⟧">
+  <input name="card_number" value="⟦CARD_NUMBER|5555 5555 5555 4444⟧">
+  <input name="expiry" value="12/27">
+  <input name="cvv" value="⟦PASSWORD|441⟧" type="password">
+  <input name="email" value="⟦EMAIL|ravi.shekhar@example.com⟧">
+  <button type="submit">Pay ₹1,499</button>
+</form>
+
+### code-019 code
+$ git log --format='%h %an <%ae> %s' -3
+a1c9e07 ⟦PERSON|Neha Kulkarni⟧ <⟦EMAIL|neha.kulkarni@example.com⟧> Fix rounding in GST calculation
+7d2b11f ⟦PERSON|Arvind Rao⟧ <⟦EMAIL|arvind@example.org⟧> Add retry to SMS sender
+3fe8c42 ⟦PERSON|Neha Kulkarni⟧ <⟦EMAIL|neha.kulkarni@example.com⟧> Bump version to 2.14.0
+
+### code-020 code
+CREATE TABLE customers (
+    id            BIGSERIAL PRIMARY KEY,
+    full_name     TEXT NOT NULL,
+    email         TEXT UNIQUE NOT NULL,
+    phone         VARCHAR(15),
+    pan           CHAR(10),
+    created_at    TIMESTAMPTZ DEFAULT now()
+);
+
+CREATE INDEX idx_customers_email ON customers (email);
+
+### mixed-020 mixed
+Extract name, father's name, DOB and PAN from this OCR text and return JSON:
+
+⟦ORG|INCOME TAX DEPARTMENT⟧     ⟦ORG|GOVT. OF INDIA⟧
+⟦PERSON|SURESH KUMAR NAIR⟧
+⟦PERSON|KRISHNAN NAIR⟧
+⟦DOB|14/08/1980⟧
+Permanent Account Number
+⟦PAN|ABRPN4471K⟧
+Signature
+
+### mixed-021 mixed
+@⟦ORG|SkylineAir⟧ my bag didn't arrive on 6E-2215 BLR→DEL. PNR QW8T2K. 3 hours at the belt and nobody at the counter. Call me on ⟦PHONE|9900112837⟧, I'm ⟦PERSON|Ritesh Pandey⟧, seat 14C. #lostbaggage
+
+### mixed-022 mixed
+LEGAL NOTICE
+
+To,
+Mr. ⟦PERSON|Anand Prakash⟧
+⟦ADDRESS|Flat 702, Silver Oak Towers, Sector 45, Gurugram, Haryana 122003⟧
+
+Under instructions from my client, Mrs. ⟦PERSON|Seema Arora⟧, I hereby call upon you to pay the outstanding rent of ₹2,40,000 for the period April–September 2025 within 15 days of receiving this notice, failing which my client will initiate legal proceedings at your cost.
+
+Adv. ⟦PERSON|Rajiv Malhotra⟧
+Enrolment No. ⟦OTHER_ID|D/1123/2009⟧, ⟦ORG|Bar Council of Delhi⟧
+
+### mixed-023 mixed
+Help me fill the hospital admission form. Here are my details:
+
+Name: ⟦PERSON|Geeta Bhardwaj⟧, age 63
+Insurer: ⟦ORG|Suraksha Health Insurance⟧, policy ⟦OTHER_ID|SHI/2024/SC/1182290⟧, member ID ⟦OTHER_ID|SH-55102-01⟧
+Aadhaar: ⟦AADHAAR|8841 4122 5031⟧
+Son's number: ⟦PHONE|+91 99536 10274⟧
+Card for the deposit: ⟦CARD_NUMBER|371449635398431⟧
+
+### mixed-024 mixed
+TO-LET: 2BHK semi-furnished, 1,050 sq ft, 3rd floor with lift, near Baner–Pashan Link Road, Pune. Rent ₹28,000, deposit 3 months. Family preferred, no brokers. Contact owner ⟦PERSON|Sachin Joshi⟧ – ⟦PHONE|98221 56340⟧ (after 6 pm) or ⟦EMAIL|sachin.j.rentals@example.com⟧.
