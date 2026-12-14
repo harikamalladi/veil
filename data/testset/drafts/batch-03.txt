@@ -1,0 +1,312 @@
+Test set drafts, batch 3 (25 documents). Drafted by Claude, to be checked by the user (D-004, D-010).
+All people, companies, numbers and keys are fake. Tags: ⟦LABEL|value⟧. Each document starts with "### <id> <kind>".
+
+### resume-009 resume
+RESUME
+
+⟦PERSON|Pooja Lakshmi R⟧
+B.E. (ECE), Final Year — Roll No. ⟦OTHER_ID|21ECE1043⟧
+⟦ORG|Sri Venkateswara College of Engineering⟧, Chennai
+Mobile: ⟦PHONE|+91 94440 18726⟧ | Mail: ⟦EMAIL|poojalakshmi.r2003@example.com⟧
+
+CAREER OBJECTIVE
+To join an organisation where I can apply my embedded systems knowledge and grow as an engineer.
+
+PROJECTS
+- Smart irrigation controller using ESP32 and soil-moisture sensors (team of 3)
+- Number-plate recognition with OpenCV (mini project)
+
+PERSONAL DETAILS
+Date of Birth   : ⟦DOB|11.04.2003⟧
+Father's Name   : ⟦PERSON|Ramasamy K⟧
+Languages Known : Tamil, English, Hindi
+
+### resume-010 resume
+⟦PERSON|Will Hartley⟧
+Product Designer · Austin, TX · ⟦EMAIL|will@hartley.example⟧ · ⟦PHONE|(512) 555-0193⟧
+Portfolio available on request
+
+EXPERIENCE
+Lead Product Designer — ⟦ORG|Corvid Health⟧ (2022–present)
+I will be honest: most of my best work came from deleting screens. Led the redesign of the patient intake flow; completion rose from 61% to 84%.
+
+Product Designer — ⟦ORG|Parcelwise⟧ (2019–2022)
+Designed the driver app used by 3,000 couriers.
+
+### resume-011 resume
+Dear Hiring Manager,
+
+I am applying for the Accounts Executive role at ⟦ORG|Tanvi Exports⟧. For the past four years I have handled GST filings, vendor payments and month-end closing at ⟦ORG|Shivam Textiles⟧ in Surat, where I reduced payment delays from 12 days to 4.
+
+My former manager, Mr. ⟦PERSON|Hitesh Shah⟧, has agreed to act as a reference; he can be reached at ⟦PHONE|+91 98250 44716⟧.
+
+I have attached my CV and certificates. I am available to join with 30 days' notice.
+
+Yours sincerely,
+⟦PERSON|Bhavna Joshi⟧
+⟦EMAIL|bhavna.joshi.acc@example.com⟧
+
+### resume-012 resume
+Dr. ⟦PERSON|Kavya Raghunathan⟧
+Postdoctoral Researcher, Department of Physics, ⟦ORG|University of Leeds⟧
+ORCID: ⟦OTHER_ID|0000-0002-1825-0097⟧ · ⟦EMAIL|k.raghunathan@example.ac.uk⟧
+
+Research interests: soft matter, active fluids, microswimmers
+
+Selected publications
+1. ⟦PERSON|Raghunathan K⟧, ⟦PERSON|Moore J⟧. Collective motion in confined bacterial suspensions. Phys. Rev. E (2024).
+2. ⟦PERSON|Raghunathan K⟧ et al. Rheology of dense active gels. Soft Matter (2023).
+
+Funding: ⟦ORG|Royal Society⟧ Newton International Fellowship (2023–2025)
+
+### bank_email-009 bank_email
+Subject: UPI AutoPay mandate created
+
+Dear ⟦PERSON|Arvind Kulkarni⟧,
+
+A UPI AutoPay mandate has been set up on your account.
+
+Payer UPI ID   : ⟦UPI_ID|arvind.k1979@okaxis⟧
+Payee          : ⟦ORG|StreamBox Media⟧ (⟦UPI_ID|streambox.subs@icici⟧)
+Amount         : up to ₹649 per month
+Valid till     : 31-12-2030
+Mandate ref    : UMN 8f21c0a4e7b3
+
+You can pause or revoke this mandate at any time from the UPI app. If you did not set it up, call us at ⟦PHONE|022-6178 4400⟧.
+
+⟦ORG|Ganga Co-operative Bank⟧
+
+### bank_email-010 bank_email
+Subject: Your Fixed Deposit has matured
+
+Dear Mrs. ⟦PERSON|Usha Krishnamurthy⟧,
+
+Your Fixed Deposit no. ⟦BANK_ACCOUNT|FD70023318452⟧ of ₹5,00,000 matured on 10/12/2025. As per your instructions, the maturity amount of ₹5,38,912 (after TDS of ₹4,312) has been credited to your savings account ⟦BANK_ACCOUNT|0123 4567 8901⟧.
+
+TDS has been deducted against PAN ⟦PAN|DTOPB2572D⟧. Form 16A will be available on the NetBanking portal within 30 days. If you are a senior citizen and wish to submit Form 15H for the next financial year, please visit your home branch.
+
+Customer ID: ⟦OTHER_ID|CIF 30017642⟧
+⟦ORG|Meridian Bank Ltd⟧
+
+### bank_email-011 bank_email
+From: ⟦EMAIL|accounts@halden-consulting.example⟧
+Subject: Payment details for invoice INV-2025-0917
+
+Hi ⟦PERSON|Priya⟧,
+
+Please find our bank details below for the invoice of GBP 4,800.
+
+Beneficiary : ⟦ORG|Halden Consulting Ltd⟧
+Bank        : ⟦ORG|Thamesbridge Bank plc⟧
+Account no. : ⟦BANK_ACCOUNT|31926819⟧
+Sort code   : 60-16-13
+IBAN        : ⟦BANK_ACCOUNT|GB29 NWBK 6016 1331 9268 19⟧
+SWIFT/BIC   : NWBKGB2L
+
+Kindly share the remittance advice once paid.
+
+Best,
+⟦PERSON|Oliver Bennett⟧
+Finance, ⟦ORG|Halden Consulting Ltd⟧
+
+### bank_email-012 bank_email
+Subject: Revision in savings account interest rates
+
+Dear Customer,
+
+With effect from 1 January 2026, interest on savings account balances will be paid at the following rates:
+
+  Up to ₹1 lakh            : 2.75% p.a.
+  ₹1 lakh to ₹10 lakh      : 3.00% p.a.
+  Above ₹10 lakh           : 3.25% p.a.
+
+Interest will continue to be credited quarterly. No action is needed from you.
+
+Thank you for banking with us.
+
+### support_email-009 support_email
+To: ⟦EMAIL|accounts@greenwood-school.example⟧
+Subject: Fee paid twice – refund request
+
+Dear Sir/Madam,
+
+The second-term fee of ₹42,500 for my daughter ⟦PERSON|Aanya Gupta⟧ (Class 6-B, admission no. ⟦OTHER_ID|GWS/2019/0482⟧) was debited twice from my card ⟦CARD_NUMBER|5105 1051 0510 5100⟧ on 3 December (transaction IDs 771203 and 771219).
+
+Please refund the extra amount to the same card. You can contact me on ⟦PHONE|98112 47730⟧.
+
+Regards,
+⟦PERSON|Manish Gupta⟧
+
+### support_email-010 support_email
+Subject: No internet since yesterday – account ⟦OTHER_ID|1100429873⟧
+
+Hi,
+
+My broadband has been down since 7 pm yesterday. The router shows a red LOS light. I have restarted it several times. The WAN IP it last showed was ⟦IP_ADDRESS|100.64.12.201⟧ and the gateway ⟦IP_ADDRESS|100.64.0.1⟧.
+
+Installation address: ⟦ADDRESS|Plot 23, Road No. 12, Banjara Hills, Hyderabad 500034⟧
+Registered mobile: ⟦PHONE|9849071526⟧
+
+I work from home, so please send a technician today.
+
+– ⟦PERSON|Farhan Ali⟧
+
+### support_email-011 support_email
+Subject: Webhook signature check failing after upgrade
+
+Hello support,
+
+After upgrading your Python SDK to 3.4.0, every webhook fails signature verification:
+
+    Traceback (most recent call last):
+      File "/srv/app/hooks.py", line 41, in handle
+        event = client.webhooks.verify(payload, sig_header, secret)
+    SignatureError: No signatures found matching the expected signature for payload
+
+Our signing secret is ⟦API_KEY|whsec_9Rk2Tq7Xm4Lz8Vb1Nc6Pd3Hf0Jg5Ws⟧ (we will rotate it once this is solved). Requests come from ⟦IP_ADDRESS|198.51.100.233⟧.
+
+Thanks,
+⟦PERSON|Tomasz Nowak⟧, ⟦ORG|Brightcart⟧
+
+### support_email-012 support_email
+Subject: Feature request: dark mode
+
+Hi team,
+
+Love the app! Any plans for a dark mode? I use it mostly at night and the white background is very bright. Also, it would be great if the weekly report could be scheduled for Monday morning instead of Sunday night.
+
+Cheers
+
+### chat-010 chat
+Papa: beta ur card details send karo, ⟦ORG|LIC⟧ premium bharna hai online
+Me: papa careful, ye sab whatsapp pe nahi bhejte
+Papa: bas abhi ke liye
+Me: ⟦CARD_NUMBER|4000 0566 5566 5556⟧ exp 09/29 cvv ⟦PASSWORD|318⟧. delete kar dena
+Papa: OTP aaya ⟦PASSWORD|775014⟧
+Me: done? ab delete karo pls 🙏
+
+### chat-011 chat
+⟦OTHER_ID|xX_ShadowFang_Xx⟧: server's lagging hard rn
+⟦OTHER_ID|pixelmonk⟧: it's on ⟦IP_ADDRESS|203.0.113.85⟧:25565 right? ping is 300+
+⟦OTHER_ID|xX_ShadowFang_Xx⟧: yeah. ⟦OTHER_ID|admin_rhea⟧ can u restart
+⟦OTHER_ID|admin_rhea⟧: restarting in 2 min, save ur stuff
+⟦OTHER_ID|pixelmonk⟧: ty 🙏
+
+### chat-012 chat
+⟦PERSON|Hope⟧: morning! ⟦PERSON|Joy⟧ is out sick today, I'll cover her 10am demo
+⟦PERSON|Daniel⟧: no worries. hope she feels better
+⟦PERSON|Hope⟧: thanks. client is ⟦ORG|Mapleleaf Insurance⟧, contact Ms. ⟦PERSON|Chen⟧ – ⟦EMAIL|l.chen@mapleleaf-ins.example⟧
+⟦PERSON|Daniel⟧: cool, the deck is in the shared drive. it's a joy to present btw, ⟦PERSON|Joy⟧ did great work
+
+### chat-013 chat
+Me: how long do I boil the rajma?
+Amma: soak overnight first. then 6-7 whistles in the cooker
+Me: and the masala?
+Amma: onion till brown, then tomato, ginger garlic, then the powders. add rajma with water, simmer 20 min
+Me: ok thanks!!
+
+### code-009 code
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: veilapp
+      POSTGRES_PASSWORD: ⟦PASSWORD|pg_Strong!pass_2025⟧
+    ports:
+      - "5432:5432"
+  admin:
+    image: dpage/pgadmin4
+    environment:
+      PGADMIN_DEFAULT_EMAIL: ⟦EMAIL|admin@shopnest.example⟧
+      PGADMIN_DEFAULT_PASSWORD: ⟦PASSWORD|adminadmin⟧
+
+### code-010 code
+name: deploy
+on:
+  push:
+    branches: [main]
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish package
+        run: npm publish
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+      - name: Notify Slack
+        run: |
+          curl -X POST -H 'Content-type: application/json' \
+            --data '{"text":"Deployed to prod"}' \
+            https://hooks.slack.com/services/⟦API_KEY|T04ABCD1E/B07XYZ9KLM/q8Wm2Rt5Yp1Lz7Nc4Vb9Xk3H⟧
+
+### code-011 code
+import pytest
+
+@pytest.fixture
+def customer():
+    return {
+        "name": "⟦PERSON|Rekha Pillai⟧",
+        "aadhaar": "⟦AADHAAR|4551 1848 7330⟧",
+        "pan": "⟦PAN|YFRPI4158I⟧",
+        "upi": "⟦UPI_ID|rekha.p@ybl⟧",
+        "card": "⟦CARD_NUMBER|6011111111111117⟧",
+    }
+
+
+def test_masking_hides_everything(customer):
+    masked = mask(str(customer))
+    for value in customer.values():
+        assert value not in masked
+
+### code-012 code
+mysql> SELECT id, name, email, phone, city FROM leads WHERE status = 'hot' LIMIT 3;
++------+----------------+------------------------------+-----------------+------------+
+| id   | name           | email                        | phone           | city       |
++------+----------------+------------------------------+-----------------+------------+
+| ⟦OTHER_ID|8812⟧ | ⟦PERSON|Gaurav Bansal⟧  | ⟦EMAIL|gaurav.bansal@example.com⟧   | ⟦PHONE|+91 98140 33215⟧ | Chandigarh |
+| ⟦OTHER_ID|8817⟧ | ⟦PERSON|Ritika Sen⟧     | ⟦EMAIL|ritika.sen@example.in⟧       | ⟦PHONE|+91 98300 71842⟧ | Kolkata    |
+| ⟦OTHER_ID|8820⟧ | ⟦PERSON|Joseph D'Souza⟧ | ⟦EMAIL|jdsouza@example.org⟧         | ⟦PHONE|+91 98200 64519⟧ | Mumbai     |
++------+----------------+------------------------------+-----------------+------------+
+3 rows in set (0.01 sec)
+
+### mixed-010 mixed
+Translate this into simple Hindi for my mother:
+
+"Dear Mrs. ⟦PERSON|Venkataraman⟧, your Schengen visa application (reference FRA-DEL-2025-883104) has been approved. Please collect your passport ⟦PASSPORT|K8473920⟧ from the ⟦ORG|VFS Global⟧ centre at ⟦ADDRESS|Shivaji Stadium Metro Station, Connaught Place, New Delhi 110001⟧ between 10 am and 4 pm, with your appointment letter and the original receipt."
+
+### mixed-011 mixed
+With the blessings of our elders,
+Smt. ⟦PERSON|Radha⟧ & Shri ⟦PERSON|Venkatesh Iyengar⟧
+request the pleasure of your company at the wedding of their daughter
+
+⟦PERSON|Aishwarya⟧
+with
+⟦PERSON|Karthik⟧
+(son of Smt. ⟦PERSON|Lalitha⟧ & Shri ⟦PERSON|Raghavan Srinivasan⟧)
+
+Muhurtham: Sunday, 8 February 2026, 9:15 – 10:30 am
+Venue: ⟦ORG|Sri Krishna Kalyana Mantapa⟧, ⟦ADDRESS|12, Gandhi Bazaar Main Road, Basavanagudi, Bengaluru 560004⟧
+
+RSVP: ⟦PHONE|98450 11223⟧ / ⟦PHONE|98860 44551⟧
+
+### mixed-012 mixed
+Can you check this payroll file for errors? Columns are emp_id, name, pan, bank_account, net_pay.
+
+⟦OTHER_ID|E1021⟧,⟦PERSON|Anil Mehta⟧,⟦PAN|AFJPI7364X⟧,⟦BANK_ACCOUNT|50100332218874⟧,64200
+⟦OTHER_ID|E1022⟧,⟦PERSON|Sunaina Rao⟧,⟦PAN|KFUPA8720Z⟧,⟦BANK_ACCOUNT|50100332219031⟧,58900
+⟦OTHER_ID|E1023⟧,⟦PERSON|Joseph Thomas⟧,⟦PAN|WAZPW6636E⟧,⟦BANK_ACCOUNT|5010033221⟧,61750
+
+### mixed-013 mixed
+What is a PAN and why do you need one?
+
+A Permanent Account Number (PAN) is a 10-character code issued by the ⟦ORG|Income Tax Department⟧. It has five letters, four digits and one letter, and the fourth letter shows the type of holder: P for an individual, C for a company. You need a PAN to file tax returns, open a demat account, or make cash deposits above ₹50,000. Since 2023, your PAN must be linked to your Aadhaar, the 12-digit identity number issued by ⟦ORG|UIDAI⟧.
+
+### mixed-014 mixed
+Minutes – Vendor review, 12 Dec 2025
+Attendees: ⟦PERSON|Ritu Agarwal⟧ (chair), ⟦PERSON|Sanjay Menon⟧, ⟦PERSON|Li Wei⟧, ⟦PERSON|Femi Adeyemi⟧
+
+1. ⟦ORG|PackRight Logistics⟧ missed 3 of 20 delivery slots in November. ⟦PERSON|Sanjay⟧ to raise with their account manager, Mr. ⟦PERSON|Bose⟧ (⟦EMAIL|a.bose@packright.example⟧).
+2. New pricing from ⟦ORG|Corrugo⟧ is 8% lower; ⟦PERSON|Li⟧ to request samples.
+3. Next review: 9 January 2026.
