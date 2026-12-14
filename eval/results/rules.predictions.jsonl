@@ -1,0 +1,150 @@
+{"id": "resume-001", "spans": [{"start": 37, "end": 63, "label": "EMAIL", "text": "meera.krishnan@example.com"}, {"start": 66, "end": 81, "label": "PHONE", "text": "+91 99457 13868"}, {"start": 157, "end": 167, "label": "DOB", "text": "14-02-1993"}]}
+{"id": "resume-002", "spans": [{"start": 51, "end": 63, "label": "DOB", "text": "3rd Nov 1988"}, {"start": 78, "end": 86, "label": "PASSPORT", "text": "R6620194"}, {"start": 113, "end": 123, "label": "PHONE", "text": "9394251244"}, {"start": 153, "end": 175, "label": "EMAIL", "text": "arjun.sb88@example.net"}]}
+{"id": "resume-003", "spans": [{"start": 128, "end": 145, "label": "PHONE", "text": "+1 (614) 555-0147"}, {"start": 153, "end": 173, "label": "EMAIL", "text": "d.okafor@example.org"}]}
+{"id": "resume-004", "spans": [{"start": 38, "end": 53, "label": "PHONE", "text": "+91-98939-24076"}, {"start": 56, "end": 77, "label": "EMAIL", "text": "priyanka.d@example.in"}, {"start": 407, "end": 419, "label": "AADHAAR", "text": "275364556810"}, {"start": 425, "end": 435, "label": "PAN", "text": "YINPB1304D"}]}
+{"id": "resume-005", "spans": [{"start": 33, "end": 56, "label": "EMAIL", "text": "sid.rao.dev@example.com"}, {"start": 59, "end": 74, "label": "PHONE", "text": "+91 97401 55823"}]}
+{"id": "resume-006", "spans": [{"start": 93, "end": 108, "label": "PHONE", "text": "+44 7700 900461"}, {"start": 118, "end": 146, "label": "EMAIL", "text": "grace.oyelaran@example.co.uk"}, {"start": 162, "end": 175, "label": "DOB", "text": "9 August 1990"}]}
+{"id": "resume-007", "spans": [{"start": 85, "end": 95, "label": "DOB", "text": "12/05/1987"}, {"start": 272, "end": 286, "label": "AADHAAR", "text": "6533-3147-8936"}]}
+{"id": "resume-008", "spans": []}
+{"id": "resume-009", "spans": [{"start": 125, "end": 140, "label": "PHONE", "text": "+91 94440 18726"}, {"start": 149, "end": 179, "label": "EMAIL", "text": "poojalakshmi.r2003@example.com"}, {"start": 475, "end": 485, "label": "DOB", "text": "11.04.2003"}]}
+{"id": "resume-010", "spans": [{"start": 45, "end": 65, "label": "EMAIL", "text": "will@hartley.example"}, {"start": 68, "end": 82, "label": "PHONE", "text": "(512) 555-0193"}]}
+{"id": "resume-011", "spans": [{"start": 347, "end": 362, "label": "PHONE", "text": "+91 98250 44716"}, {"start": 481, "end": 509, "label": "EMAIL", "text": "bhavna.joshi.acc@example.com"}]}
+{"id": "resume-012", "spans": [{"start": 119, "end": 146, "label": "EMAIL", "text": "k.raghunathan@example.ac.uk"}]}
+{"id": "resume-013", "spans": [{"start": 108, "end": 118, "label": "DOB", "text": "22-06-1992"}, {"start": 137, "end": 145, "label": "PASSPORT", "text": "P7743150"}, {"start": 218, "end": 232, "label": "AADHAAR", "text": "9626 0007 0564"}, {"start": 251, "end": 266, "label": "PHONE", "text": "+91 94471 20384"}]}
+{"id": "resume-014", "spans": [{"start": 372, "end": 392, "label": "EMAIL", "text": "zainab.q@example.com"}]}
+{"id": "resume-015", "spans": []}
+{"id": "resume-016", "spans": [{"start": 110, "end": 120, "label": "DOB", "text": "05/01/1989"}, {"start": 234, "end": 248, "label": "AADHAAR", "text": "3489 7071 2486"}, {"start": 251, "end": 261, "label": "PAN", "text": "HRIPV6120D"}, {"start": 441, "end": 467, "label": "EMAIL", "text": "smita.behera89@example.com"}]}
+{"id": "resume-017", "spans": [{"start": 77, "end": 106, "label": "EMAIL", "text": "rahul.debnath.art@example.com"}, {"start": 255, "end": 265, "label": "PAN", "text": "MAGPG0936N"}, {"start": 271, "end": 298, "label": "UPI_ID", "text": "rahuldebnath.art@okhdfcbank"}, {"start": 309, "end": 323, "label": "BANK_ACCOUNT", "text": "50200041178236"}]}
+{"id": "resume-018", "spans": [{"start": 112, "end": 122, "label": "DOB", "text": "29/10/1995"}, {"start": 181, "end": 197, "label": "PHONE", "text": "+91 8547 230 691"}, {"start": 206, "end": 227, "label": "EMAIL", "text": "ancymol.t@example.com"}]}
+{"id": "resume-019", "spans": []}
+{"id": "resume-020", "spans": [{"start": 129, "end": 153, "label": "EMAIL", "text": "tanmay.agr27@example.com"}, {"start": 173, "end": 188, "label": "PHONE", "text": "+91-79058-12446"}, {"start": 208, "end": 222, "label": "AADHAAR", "text": "2317 1671 2341"}, {"start": 242, "end": 252, "label": "PAN", "text": "TEHPV8271W"}, {"start": 272, "end": 283, "label": "BANK_ACCOUNT", "text": "39882210457"}, {"start": 350, "end": 365, "label": "PHONE", "text": "+91-79058-30017"}]}
+{"id": "resume-021", "spans": [{"start": 91, "end": 107, "label": "PHONE", "text": "+971 50 412 7783"}, {"start": 118, "end": 133, "label": "PHONE", "text": "+91 96452 30981"}, {"start": 143, "end": 151, "label": "PASSPORT", "text": "R4402718"}, {"start": 200, "end": 214, "label": "AADHAAR", "text": "2794 5514 2258"}]}
+{"id": "resume-022", "spans": [{"start": 73, "end": 88, "label": "PHONE", "text": "+91 98728 04411"}, {"start": 91, "end": 118, "label": "EMAIL", "text": "ISHAAN.MALHOTRA@EXAMPLE.COM"}]}
+{"id": "resume-023", "spans": [{"start": 390, "end": 415, "label": "EMAIL", "text": "prof.anitha.s@example.edu"}]}
+{"id": "resume-024", "spans": []}
+{"id": "resume-025", "spans": [{"start": 92, "end": 106, "label": "DOB", "text": "1 January 1993"}, {"start": 124, "end": 132, "label": "PASSPORT", "text": "Z5519034"}, {"start": 314, "end": 333, "label": "CARD_NUMBER", "text": "4111 1111 1111 1111"}]}
+{"id": "bank_email-001", "spans": [{"start": 113, "end": 127, "label": "BANK_ACCOUNT", "text": "50100481729365"}, {"start": 174, "end": 195, "label": "UPI_ID", "text": "freshmart.blr@okicici"}]}
+{"id": "bank_email-002", "spans": [{"start": 6, "end": 36, "label": "EMAIL", "text": "kyc-team@northwindbank.example"}, {"start": 41, "end": 65, "label": "EMAIL", "text": "sunita.rao71@example.com"}, {"start": 293, "end": 304, "label": "PHONE", "text": "98470 86718"}]}
+{"id": "bank_email-003", "spans": [{"start": 164, "end": 176, "label": "BANK_ACCOUNT", "text": "004601567812"}, {"start": 441, "end": 449, "label": "PASSPORT", "text": "Z3381457"}]}
+{"id": "bank_email-004", "spans": []}
+{"id": "bank_email-005", "spans": [{"start": 218, "end": 229, "label": "BANK_ACCOUNT", "text": "10293847561"}, {"start": 499, "end": 515, "label": "PHONE", "text": "+91 80 4718 2290"}]}
+{"id": "bank_email-006", "spans": [{"start": 188, "end": 201, "label": "IP_ADDRESS", "text": "198.51.100.46"}]}
+{"id": "bank_email-007", "spans": [{"start": 147, "end": 157, "label": "PAN", "text": "EFAPB0205Z"}, {"start": 199, "end": 213, "label": "AADHAAR", "text": "4880 4072 3866"}]}
+{"id": "bank_email-008", "spans": []}
+{"id": "bank_email-009", "spans": [{"start": 134, "end": 153, "label": "UPI_ID", "text": "arvind.k1979@okaxis"}, {"start": 188, "end": 208, "label": "UPI_ID", "text": "streambox.subs@icici"}]}
+{"id": "bank_email-010", "spans": [{"start": 319, "end": 329, "label": "PAN", "text": "DTOPB2572D"}]}
+{"id": "bank_email-011", "spans": [{"start": 6, "end": 40, "label": "EMAIL", "text": "accounts@halden-consulting.example"}]}
+{"id": "bank_email-012", "spans": []}
+{"id": "bank_email-013", "spans": [{"start": 379, "end": 395, "label": "CARD_NUMBER", "text": "5555555555554444"}]}
+{"id": "bank_email-014", "spans": [{"start": 218, "end": 228, "label": "PAN", "text": "QSAPE4617I"}, {"start": 362, "end": 374, "label": "DOB", "text": "19 July 1991"}, {"start": 401, "end": 428, "label": "EMAIL", "text": "service@bluepeak-mf.example"}]}
+{"id": "bank_email-015", "spans": []}
+{"id": "bank_email-016", "spans": [{"start": 120, "end": 134, "label": "BANK_ACCOUNT", "text": "02561100004417"}]}
+{"id": "bank_email-017", "spans": [{"start": 98, "end": 117, "label": "CARD_NUMBER", "text": "4012 8888 8888 1881"}, {"start": 403, "end": 407, "label": "PASSWORD", "text": "7349"}]}
+{"id": "bank_email-018", "spans": [{"start": 178, "end": 186, "label": "PASSPORT", "text": "L9902318"}, {"start": 287, "end": 297, "label": "PAN", "text": "ILWPV0134B"}, {"start": 375, "end": 391, "label": "PHONE", "text": "+91 22 6155 0000"}]}
+{"id": "bank_email-019", "spans": [{"start": 261, "end": 270, "label": "PASSWORD", "text": "Kb#8821xq"}]}
+{"id": "bank_email-020", "spans": []}
+{"id": "bank_email-021", "spans": [{"start": 100, "end": 123, "label": "UPI_ID", "text": "refund.helpdesk22@paytm"}, {"start": 160, "end": 175, "label": "UPI_ID", "text": "shalini.v@oksbi"}, {"start": 306, "end": 337, "label": "EMAIL", "text": "report.fraud@ganga-bank.example"}]}
+{"id": "bank_email-022", "spans": []}
+{"id": "bank_email-023", "spans": [{"start": 176, "end": 195, "label": "CARD_NUMBER", "text": "6011 0009 9013 9424"}]}
+{"id": "bank_email-024", "spans": []}
+{"id": "bank_email-025", "spans": [{"start": 244, "end": 265, "label": "IP_ADDRESS", "text": "2001:db8:1c3a:8d2::1f"}]}
+{"id": "support_email-001", "spans": [{"start": 86, "end": 105, "label": "CARD_NUMBER", "text": "5555 5555 5555 4444"}, {"start": 125, "end": 128, "label": "PASSWORD", "text": "731"}, {"start": 293, "end": 308, "label": "PHONE", "text": "+91 92911 77501"}]}
+{"id": "support_email-002", "spans": [{"start": 118, "end": 130, "label": "IP_ADDRESS", "text": "203.0.113.58"}, {"start": 270, "end": 308, "label": "API_KEY", "text": "sk_test_51QxR7tLm4Vb8NpZ2kW9cEoA3yH6uJ"}, {"start": 331, "end": 358, "label": "EMAIL", "text": "devops@lumen-retail.example"}]}
+{"id": "support_email-003", "spans": []}
+{"id": "support_email-004", "spans": [{"start": 4, "end": 34, "label": "EMAIL", "text": "claims@suraksha-health.example"}, {"start": 327, "end": 337, "label": "DOB", "text": "21/07/1961"}, {"start": 387, "end": 410, "label": "EMAIL", "text": "lakshmi.n61@example.com"}, {"start": 475, "end": 502, "label": "EMAIL", "text": "vivek.narayanan@example.com"}]}
+{"id": "support_email-005", "spans": [{"start": 4, "end": 28, "label": "EMAIL", "text": "help@skyline-air.example"}, {"start": 271, "end": 279, "label": "PASSPORT", "text": "V4417820"}, {"start": 285, "end": 295, "label": "DOB", "text": "30-03-1992"}, {"start": 403, "end": 430, "label": "EMAIL", "text": "nikhil.mehrotra@example.com"}, {"start": 438, "end": 453, "label": "PHONE", "text": "+91 99010 23847"}]}
+{"id": "support_email-006", "spans": [{"start": 147, "end": 157, "label": "PHONE", "text": "9820134578"}, {"start": 227, "end": 239, "label": "AADHAAR", "text": "711971814784"}]}
+{"id": "support_email-007", "spans": [{"start": 150, "end": 173, "label": "EMAIL", "text": "lena.fischer@example.de"}]}
+{"id": "support_email-008", "spans": [{"start": 180, "end": 197, "label": "CARD_NUMBER", "text": "3782 822463 10005"}, {"start": 363, "end": 379, "label": "PHONE", "text": "+91 471 272 9013"}]}
+{"id": "support_email-009", "spans": [{"start": 4, "end": 37, "label": "EMAIL", "text": "accounts@greenwood-school.example"}, {"start": 228, "end": 247, "label": "CARD_NUMBER", "text": "5105 1051 0510 5100"}, {"start": 371, "end": 382, "label": "PHONE", "text": "98112 47730"}]}
+{"id": "support_email-010", "spans": [{"start": 47, "end": 57, "label": "BANK_ACCOUNT", "text": "1100429873"}, {"start": 212, "end": 225, "label": "IP_ADDRESS", "text": "100.64.12.201"}, {"start": 350, "end": 360, "label": "PHONE", "text": "9849071526"}]}
+{"id": "support_email-011", "spans": []}
+{"id": "support_email-012", "spans": []}
+{"id": "support_email-013", "spans": [{"start": 197, "end": 212, "label": "UPI_ID", "text": "kiran.reddy@ibl"}, {"start": 316, "end": 331, "label": "PHONE", "text": "+91 90003 41257"}]}
+{"id": "support_email-014", "spans": [{"start": 169, "end": 177, "label": "PASSPORT", "text": "M3388172"}, {"start": 183, "end": 193, "label": "DOB", "text": "14/09/1984"}, {"start": 223, "end": 231, "label": "PASSPORT", "text": "M3388173"}, {"start": 237, "end": 247, "label": "DOB", "text": "02/02/1987"}, {"start": 281, "end": 289, "label": "PASSPORT", "text": "S1027745"}, {"start": 295, "end": 305, "label": "DOB", "text": "21/11/2016"}, {"start": 428, "end": 443, "label": "PHONE", "text": "+91 98100 77612"}]}
+{"id": "support_email-015", "spans": [{"start": 247, "end": 259, "label": "DOB", "text": "7 March 1975"}, {"start": 340, "end": 365, "label": "EMAIL", "text": "meena.iyer.ca@example.com"}]}
+{"id": "support_email-016", "spans": []}
+{"id": "support_email-017", "spans": [{"start": 400, "end": 411, "label": "PHONE", "text": "98201 55634"}]}
+{"id": "support_email-018", "spans": [{"start": 99, "end": 115, "label": "UPI_ID", "text": "deepak.menon@axl"}, {"start": 169, "end": 188, "label": "CARD_NUMBER", "text": "5200 8282 8282 8210"}]}
+{"id": "support_email-019", "spans": [{"start": 4, "end": 35, "label": "EMAIL", "text": "grievance@passport-help.example"}, {"start": 164, "end": 172, "label": "PASSPORT", "text": "H6620913"}, {"start": 319, "end": 329, "label": "DOB", "text": "16-12-1966"}, {"start": 339, "end": 353, "label": "AADHAAR", "text": "5122 2003 8695"}]}
+{"id": "support_email-020", "spans": [{"start": 157, "end": 215, "label": "API_KEY", "text": "sk-ant-api03-Fk9Lm2Qx7Rv4Tz1Wb8Nc5Pd3Hj6Ks0Ue2Yg9Ai4Oz7Mq1"}, {"start": 319, "end": 339, "label": "EMAIL", "text": "cto@ledgerly.example"}]}
+{"id": "support_email-021", "spans": [{"start": 4, "end": 32, "label": "EMAIL", "text": "complaints@citypower.example"}, {"start": 447, "end": 458, "label": "PHONE", "text": "94310 27756"}]}
+{"id": "support_email-022", "spans": [{"start": 83, "end": 94, "label": "IP_ADDRESS", "text": "192.0.2.207"}, {"start": 132, "end": 146, "label": "IP_ADDRESS", "text": "198.51.100.130"}]}
+{"id": "support_email-023", "spans": [{"start": 325, "end": 341, "label": "CARD_NUMBER", "text": "5105105105105100"}]}
+{"id": "support_email-024", "spans": [{"start": 145, "end": 155, "label": "PAN", "text": "VJJPA4451G"}, {"start": 165, "end": 179, "label": "AADHAAR", "text": "9152 1734 8545"}, {"start": 210, "end": 221, "label": "BANK_ACCOUNT", "text": "20348827110"}]}
+{"id": "support_email-025", "spans": []}
+{"id": "chat-001", "spans": [{"start": 76, "end": 90, "label": "UPI_ID", "text": "9945713868@ybl"}, {"start": 110, "end": 125, "label": "UPI_ID", "text": "adi.kulk@okaxis"}]}
+{"id": "chat-002", "spans": [{"start": 63, "end": 77, "label": "AADHAAR", "text": "9973 0911 4173"}, {"start": 88, "end": 102, "label": "AADHAAR", "text": "7188-4472-9402"}, {"start": 142, "end": 152, "label": "DOB", "text": "02.09.1962"}]}
+{"id": "chat-003", "spans": [{"start": 91, "end": 102, "label": "IP_ADDRESS", "text": "10.24.8.117"}]}
+{"id": "chat-004", "spans": [{"start": 209, "end": 239, "label": "EMAIL", "text": "tanvir.ahmed.dhaka@example.com"}, {"start": 404, "end": 420, "label": "PHONE", "text": "+880 1712 345678"}, {"start": 474, "end": 493, "label": "CARD_NUMBER", "text": "4012 8888 8888 1881"}]}
+{"id": "chat-005", "spans": []}
+{"id": "chat-006", "spans": [{"start": 143, "end": 153, "label": "DOB", "text": "1997-09-03"}, {"start": 279, "end": 305, "label": "UPI_ID", "text": "nandini.travels@okhdfcbank"}]}
+{"id": "chat-007", "spans": [{"start": 347, "end": 357, "label": "PHONE", "text": "9871203344"}]}
+{"id": "chat-008", "spans": []}
+{"id": "chat-009", "spans": []}
+{"id": "chat-010", "spans": [{"start": 144, "end": 163, "label": "CARD_NUMBER", "text": "4000 0566 5566 5556"}, {"start": 178, "end": 181, "label": "PASSWORD", "text": "318"}]}
+{"id": "chat-011", "spans": [{"start": 62, "end": 74, "label": "IP_ADDRESS", "text": "203.0.113.85"}]}
+{"id": "chat-012", "spans": [{"start": 169, "end": 197, "label": "EMAIL", "text": "l.chen@mapleleaf-ins.example"}]}
+{"id": "chat-013", "spans": []}
+{"id": "chat-014", "spans": [{"start": 77, "end": 97, "label": "UPI_ID", "text": "arjun.nair94@okicici"}, {"start": 126, "end": 140, "label": "UPI_ID", "text": "9895012734@ybl"}]}
+{"id": "chat-015", "spans": []}
+{"id": "chat-016", "spans": [{"start": 252, "end": 262, "label": "PHONE", "text": "9810455207"}]}
+{"id": "chat-017", "spans": []}
+{"id": "chat-018", "spans": [{"start": 154, "end": 168, "label": "AADHAAR", "text": "8784 9179 6480"}, {"start": 217, "end": 227, "label": "PAN", "text": "RCCPA6464E"}]}
+{"id": "chat-019", "spans": [{"start": 188, "end": 203, "label": "BANK_ACCOUNT", "text": "920020041177358"}]}
+{"id": "chat-020", "spans": [{"start": 90, "end": 109, "label": "CARD_NUMBER", "text": "3530 1113 3330 0000"}]}
+{"id": "chat-021", "spans": []}
+{"id": "chat-022", "spans": []}
+{"id": "chat-023", "spans": [{"start": 160, "end": 179, "label": "CARD_NUMBER", "text": "4242 4242 4242 4242"}]}
+{"id": "chat-024", "spans": [{"start": 64, "end": 74, "label": "IP_ADDRESS", "text": "10.12.4.21"}, {"start": 79, "end": 89, "label": "IP_ADDRESS", "text": "10.12.4.22"}]}
+{"id": "chat-025", "spans": [{"start": 153, "end": 170, "label": "UPI_ID", "text": "skyhigh.visas@ybl"}]}
+{"id": "code-001", "spans": [{"start": 118, "end": 127, "label": "IP_ADDRESS", "text": "10.0.3.21"}, {"start": 159, "end": 205, "label": "API_KEY", "text": "sk-proj-Xb8kQ2mN7vR4tY1wZ6pL9sD3fH5jK0aCeGiUoT"}, {"start": 255, "end": 294, "label": "API_KEY", "text": "AIzaSyD4kW9xT2mQ7vN1bR8pL3sZ6yH0jC5fGeU"}, {"start": 314, "end": 337, "label": "EMAIL", "text": "priya.raman@example.com"}, {"start": 341, "end": 363, "label": "EMAIL", "text": "ops-alerts@example.com"}]}
+{"id": "code-002", "spans": [{"start": 108, "end": 127, "label": "API_KEY", "text": "process.env.API_KEY"}]}
+{"id": "code-003", "spans": [{"start": 27, "end": 47, "label": "API_KEY", "text": "AKIAQX7RZ4M2KT9WBN3E"}, {"start": 79, "end": 118, "label": "API_KEY", "text": "q8Zt3VwX1mN6pR2yL9kB4cJ7hF0sD5gA8eT1uYo"}, {"start": 178, "end": 229, "label": "EMAIL", "text": "ghp_7Kq2Wm9Xz4Rt1Vb8Np3Ls6Jy0Hd5Fc2Ge9Ua@github.com"}, {"start": 267, "end": 281, "label": "IP_ADDRESS", "text": "198.51.100.193"}]}
+{"id": "code-004", "spans": [{"start": 180, "end": 190, "label": "PAN", "text": "YNKPR5380X"}, {"start": 210, "end": 220, "label": "PHONE", "text": "9971830214"}, {"start": 278, "end": 288, "label": "PAN", "text": "NEPPL8602C"}, {"start": 292, "end": 306, "label": "AADHAAR", "text": "5208 1967 2733"}, {"start": 310, "end": 323, "label": "PHONE", "text": "+919530190865"}]}
+{"id": "code-005", "spans": [{"start": 156, "end": 188, "label": "API_KEY", "text": "f3c9a1d7e2b84f6a9c0d5e7b3a1f8c2d"}, {"start": 206, "end": 273, "label": "API_KEY", "text": "SG.kT8mQ2vX9rL4wN7pZ1bC5d.Hj3Fy6Ua0Ge9Ks2Lp8Mn4Qr7St1Vw5Xz9Yb3Cd6Ef"}, {"start": 288, "end": 312, "label": "EMAIL", "text": "support@shopnest.example"}]}
+{"id": "code-006", "spans": [{"start": 0, "end": 13, "label": "IP_ADDRESS", "text": "203.0.113.169"}, {"start": 111, "end": 125, "label": "IP_ADDRESS", "text": "198.51.100.104"}, {"start": 208, "end": 236, "label": "IP_ADDRESS", "text": "2001:db8:85a3::8a2e:370:7334"}, {"start": 297, "end": 316, "label": "EMAIL", "text": "pooja.v@example.com"}, {"start": 323, "end": 355, "label": "API_KEY", "text": "7f2c91ab44e0d6c3b85a1e9f0d2c7b46"}, {"start": 392, "end": 402, "label": "IP_ADDRESS", "text": "192.0.2.84"}]}
+{"id": "code-007", "spans": []}
+{"id": "code-008", "spans": [{"start": 81, "end": 107, "label": "EMAIL", "text": "arun.venkatesh@example.com"}, {"start": 124, "end": 137, "label": "PHONE", "text": "+919845012876"}, {"start": 152, "end": 162, "label": "DOB", "text": "1983-01-27"}, {"start": 252, "end": 262, "label": "PAN", "text": "PIRPO8146R"}, {"start": 287, "end": 299, "label": "IP_ADDRESS", "text": "192.168.1.37"}]}
+{"id": "code-009", "spans": [{"start": 242, "end": 264, "label": "EMAIL", "text": "admin@shopnest.example"}]}
+{"id": "code-010", "spans": []}
+{"id": "code-011", "spans": [{"start": 112, "end": 126, "label": "AADHAAR", "text": "4551 1848 7330"}, {"start": 145, "end": 155, "label": "PAN", "text": "YFRPI4158I"}, {"start": 174, "end": 185, "label": "UPI_ID", "text": "rekha.p@ybl"}, {"start": 205, "end": 221, "label": "CARD_NUMBER", "text": "6011111111111117"}]}
+{"id": "code-012", "spans": [{"start": 374, "end": 399, "label": "EMAIL", "text": "gaurav.bansal@example.com"}, {"start": 404, "end": 419, "label": "PHONE", "text": "+91 98140 33215"}, {"start": 461, "end": 482, "label": "EMAIL", "text": "ritika.sen@example.in"}, {"start": 491, "end": 506, "label": "PHONE", "text": "+91 98300 71842"}, {"start": 548, "end": 567, "label": "EMAIL", "text": "jdsouza@example.org"}, {"start": 578, "end": 593, "label": "PHONE", "text": "+91 98200 64519"}]}
+{"id": "code-013", "spans": [{"start": 95, "end": 217, "label": "API_KEY", "text": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI0ODIxIiwibmFtZSI6IkZha2UgVXNlciJ9.Vq9X3nT2mL8pR5wZ1yK7cB4dH6fJ0sA3eG9uQ2xW"}, {"start": 388, "end": 420, "label": "API_KEY", "text": "sk_test_7Hq2Lm9Rt4Wx1Zp6Nc3Vb8Ky"}, {"start": 458, "end": 474, "label": "CARD_NUMBER", "text": "4242424242424242"}]}
+{"id": "code-014", "spans": [{"start": 99, "end": 143, "label": "API_KEY", "text": "c2tfdGVzdF83SHEyTG05UnQ0V3gxWnA2TmMzVmI4S3k="}]}
+{"id": "code-015", "spans": [{"start": 160, "end": 170, "label": "PHONE", "text": "9822014471"}, {"start": 232, "end": 242, "label": "PHONE", "text": "9822098120"}, {"start": 303, "end": 313, "label": "PHONE", "text": "9765100237"}]}
+{"id": "code-016", "spans": []}
+{"id": "code-017", "spans": [{"start": 122, "end": 155, "label": "API_KEY", "text": "kyc_live_8Hf2Kq9Lm3Xr7Tz1Vb5Nc4Wd"}]}
+{"id": "code-018", "spans": [{"start": 124, "end": 143, "label": "CARD_NUMBER", "text": "5555 5555 5555 4444"}, {"start": 262, "end": 286, "label": "EMAIL", "text": "ravi.shekhar@example.com"}]}
+{"id": "code-019", "spans": [{"start": 63, "end": 88, "label": "EMAIL", "text": "neha.kulkarni@example.com"}, {"start": 142, "end": 160, "label": "EMAIL", "text": "arvind@example.org"}, {"start": 209, "end": 234, "label": "EMAIL", "text": "neha.kulkarni@example.com"}]}
+{"id": "code-020", "spans": []}
+{"id": "code-021", "spans": [{"start": 61, "end": 81, "label": "API_KEY", "text": "AKIAZ4R7T2X9M1QWVB6E"}, {"start": 99, "end": 137, "label": "API_KEY", "text": "Lm7Rt2Xz9Qk4Vb1Np8Wc3Yh6Jd0Fs5Ga2Ue7Ki"}, {"start": 287, "end": 303, "label": "PASSWORD", "text": "Tf_db_pass_2025!"}]}
+{"id": "code-022", "spans": [{"start": 90, "end": 109, "label": "EMAIL", "text": "v.anand@example.com"}, {"start": 118, "end": 130, "label": "AADHAAR", "text": "557731877668"}, {"start": 136, "end": 152, "label": "CARD_NUMBER", "text": "4111111111111111"}, {"start": 420, "end": 432, "label": "IP_ADDRESS", "text": "203.0.113.10"}]}
+{"id": "code-023", "spans": [{"start": 206, "end": 219, "label": "IP_ADDRESS", "text": "198.51.100.77"}]}
+{"id": "code-024", "spans": [{"start": 62, "end": 81, "label": "UPI_ID", "text": "kirti.sharma@okaxis"}, {"start": 82, "end": 92, "label": "PAN", "text": "FSHPA6706V"}, {"start": 110, "end": 130, "label": "UPI_ID", "text": "mohanlal.store@paytm"}, {"start": 131, "end": 141, "label": "PAN", "text": "MLTPY4100R"}, {"start": 160, "end": 174, "label": "UPI_ID", "text": "8871200345@ibl"}, {"start": 175, "end": 185, "label": "PAN", "text": "XHMPQ4036L"}]}
+{"id": "code-025", "spans": []}
+{"id": "mixed-001", "spans": [{"start": 259, "end": 273, "label": "BANK_ACCOUNT", "text": "31890017724453"}]}
+{"id": "mixed-002", "spans": [{"start": 460, "end": 471, "label": "PHONE", "text": "98300 44127"}, {"start": 492, "end": 503, "label": "PHONE", "text": "98311 20963"}]}
+{"id": "mixed-003", "spans": [{"start": 153, "end": 167, "label": "AADHAAR", "text": "8634 4002 9783"}, {"start": 173, "end": 183, "label": "PAN", "text": "DFTPD0285T"}, {"start": 554, "end": 569, "label": "BANK_ACCOUNT", "text": "920010045561873"}]}
+{"id": "mixed-004", "spans": [{"start": 265, "end": 283, "label": "IP_ADDRESS", "text": "2001:db8:4a1c::7e2"}, {"start": 444, "end": 462, "label": "EMAIL", "text": "r.iyer@example.com"}]}
+{"id": "mixed-005", "spans": [{"start": 333, "end": 352, "label": "CARD_NUMBER", "text": "4242 4242 4242 4242"}]}
+{"id": "mixed-006", "spans": [{"start": 141, "end": 151, "label": "DOB", "text": "04-10-1971"}, {"start": 162, "end": 172, "label": "DOB", "text": "08/12/2025"}]}
+{"id": "mixed-007", "spans": []}
+{"id": "mixed-008", "spans": [{"start": 38, "end": 46, "label": "PASSPORT", "text": "N5521873"}, {"start": 350, "end": 365, "label": "PHONE", "text": "+91 98101 66427"}]}
+{"id": "mixed-009", "spans": [{"start": 425, "end": 439, "label": "AADHAAR", "text": "3580 6998 3391"}]}
+{"id": "mixed-010", "spans": [{"start": 185, "end": 193, "label": "PASSPORT", "text": "K8473920"}]}
+{"id": "mixed-011", "spans": [{"start": 369, "end": 380, "label": "PHONE", "text": "98450 11223"}, {"start": 383, "end": 394, "label": "PHONE", "text": "98860 44551"}]}
+{"id": "mixed-012", "spans": [{"start": 116, "end": 126, "label": "PAN", "text": "AFJPI7364X"}, {"start": 166, "end": 176, "label": "PAN", "text": "KFUPA8720Z"}, {"start": 218, "end": 228, "label": "PAN", "text": "WAZPW6636E"}]}
+{"id": "mixed-013", "spans": []}
+{"id": "mixed-014", "spans": [{"start": 226, "end": 250, "label": "EMAIL", "text": "a.bose@packright.example"}]}
+{"id": "mixed-015", "spans": [{"start": 197, "end": 211, "label": "UPI_ID", "text": "tanya.m@okaxis"}, {"start": 223, "end": 238, "label": "BANK_ACCOUNT", "text": "918010045227316"}]}
+{"id": "mixed-016", "spans": [{"start": 241, "end": 252, "label": "PHONE", "text": "99001 88342"}]}
+{"id": "mixed-017", "spans": [{"start": 157, "end": 167, "label": "DOB", "text": "23/08/2016"}]}
+{"id": "mixed-018", "spans": []}
+{"id": "mixed-019", "spans": [{"start": 110, "end": 133, "label": "EMAIL", "text": "rahul.jain@corp.example"}, {"start": 155, "end": 168, "label": "IP_ADDRESS", "text": "203.0.113.200"}, {"start": 169, "end": 192, "label": "EMAIL", "text": "rahul.jain@corp.example"}, {"start": 214, "end": 230, "label": "IP_ADDRESS", "text": "2001:db8:9:1::23"}, {"start": 231, "end": 252, "label": "EMAIL", "text": "m.dsouza@corp.example"}, {"start": 276, "end": 285, "label": "IP_ADDRESS", "text": "10.8.0.14"}]}
+{"id": "mixed-020", "spans": [{"start": 187, "end": 197, "label": "PAN", "text": "ABRPN4471K"}]}
+{"id": "mixed-021", "spans": [{"start": 123, "end": 133, "label": "PHONE", "text": "9900112837"}]}
+{"id": "mixed-022", "spans": []}
+{"id": "mixed-023", "spans": [{"start": 188, "end": 202, "label": "AADHAAR", "text": "8841 4122 5031"}, {"start": 217, "end": 232, "label": "PHONE", "text": "+91 99536 10274"}, {"start": 255, "end": 270, "label": "CARD_NUMBER", "text": "371449635398431"}]}
+{"id": "mixed-024", "spans": [{"start": 189, "end": 200, "label": "PHONE", "text": "98221 56340"}, {"start": 217, "end": 245, "label": "EMAIL", "text": "sachin.j.rentals@example.com"}]}
+{"id": "mixed-025", "spans": [{"start": 281, "end": 296, "label": "PHONE", "text": "+91 70219 88410"}, {"start": 325, "end": 339, "label": "AADHAAR", "text": "6681 3858 3900"}, {"start": 341, "end": 351, "label": "PAN", "text": "OVQPK6890N"}, {"start": 358, "end": 375, "label": "CARD_NUMBER", "text": "3056 9309 0259 04"}]}
