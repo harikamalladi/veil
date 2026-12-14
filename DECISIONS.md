@@ -214,3 +214,22 @@ add a new entry that says it replaces the old one.
 - **Consequences:**
   - The Day 3 masker reads the switches; tests must cover "label switched off → value passes through unchanged".
   - The Day 5 answer-quality test still compares ORG masking on and off, using the same mechanism.
+
+## D-012: Test set frozen
+- **Date:** 2026-12-14
+- **Status:** accepted
+- **Context:** All 150 drafted documents (D-004, D-010) were checked by the user in the review tool. The test set must now never change, so every later score is measured with the same ruler.
+- **Options considered:**
+  - Keep the reviewed file editable and fix mistakes as we find them: convenient, but old and new scores would no longer be comparable, and it invites quiet tuning towards the test set.
+  - Freeze it: record a fingerprint and make the tests fail on any change.
+- **Decision:**
+  - The test set is `data/testset/test.jsonl`: 150 documents (25 per kind), 804 marked items. Its SHA-256 fingerprint is `1d6042536071f3d4de533f422b4d5bfb4d3c53ccd41f308380c66d6601171153`, stored in `data/testset/test.jsonl.sha256`.
+  - `tests/test_frozen_testset.py` fails if a single byte changes. The review tool refuses to run once the test set exists.
+  - Review notes, kept in `data/testset/review_notes.md`, were settled as follows:
+    - **Money amounts stay unlabelled** (balances, prices, EMIs). An amount alone does not point to a person, and the LLM needs real numbers for sums and summaries. A rule-based MONEY label, switched off by default under D-011, is a possible later addition; it would need a new, separate test set rather than a change to this one.
+    - **OTPs, PINs and CVVs stay under PASSWORD** (as in D-007). They look alike (short digit strings) and only context tells them apart, so separate labels would split few examples across three labels and make the model's job harder. The masked text still reads sensibly to the LLM.
+  - Overlap check against Nemotron-PII (`scripts/check_overlap.py`, 200,000 documents): no copied documents; 4 test documents share only stock phrases ("I hereby declare that the above information is true", "we will never ask for your password", a browser user-agent string); 15 of 639 long values also appear in Nemotron, all common names, published test card numbers, the textbook IPv6 example address or obvious sequences. No unique value (Aadhaar numbers, keys, account numbers made for this set) appears.
+- **Why:** A fixed exam is what makes the comparison between rules, Presidio, our model and Gemini fair.
+- **Consequences:**
+  - If a labelling mistake is found later, it is written down (in this file) and **not** fixed in place. A corrected version would be a new file with its own fingerprint, and all detectors would be re-scored on it.
+  - The overlap check must be run again on the Gemini training data on Day 2.

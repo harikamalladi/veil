@@ -1,0 +1,3 @@
+- [bank_email-001] are we not masking balance?
+- [bank_email-004] again money?
+- [chat-009] thos note is regarding a prev example i forhot yto give then is iut fine hat were naming otps and cvvs all under password, if its too much work to make it so that theyl be called exactlt what they are then let it be

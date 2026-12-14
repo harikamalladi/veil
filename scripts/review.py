@@ -76,7 +76,11 @@ def main():
     ap.add_argument("--redo", metavar="ID", help="review an already-accepted document again")
     args = ap.parse_args()
 
-    drafts = [d for f in sorted(DRAFTS.glob("*.txt")) for d in parse_drafts(f.read_text(encoding="utf-8"))]
+    if Path("data/testset/test.jsonl").exists():
+        sys.exit("The test set is frozen (data/testset/test.jsonl, decision D-012). "
+                 "Reviewing is closed; changing the test set would make old and new scores incomparable.")
+
+    drafts =[d for f in sorted(DRAFTS.glob("*.txt")) for d in parse_drafts(f.read_text(encoding="utf-8"))]
     accepted = load(REVIEWED) if REVIEWED.exists() else []
     done = {d.id for d in accepted}
 
