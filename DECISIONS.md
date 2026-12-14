@@ -195,3 +195,22 @@ add a new entry that says it replaces the old one.
 - **Consequences:**
   - Order and ticket numbers that the rules or the model mask will count as over-masking.
   - Bias risk: Claude wrote the rules detector and also drafts the test set, so the drafts could favour formats the rules already know. To reduce this, drafts deliberately use varied formats, typos, odd spacing and look-alikes, and the user checks them.
+
+## D-011: A masking switch for every label (extends D-005)
+- **Date:** 2026-12-14
+- **Status:** accepted
+- **Context:** D-005 made masking ORG a setting (`mask_org`). The user asked that every label keep that option, because which types are worth hiding depends on who uses Veil: a hospital may want everything masked, while a team that asks about public bodies may want ORG left visible.
+- **Options considered:**
+  - Settings only for a few labels (ORG today): simple, but every new need means a code change.
+  - A switch for every label, with defaults in one place: one consistent mechanism.
+  - Also letting each request change the switches (for example a header like `X-Veil-Unmask: ORG`): flexible, but riskier, because any caller could turn masking off.
+- **Decision:**
+  - **Detection never changes.** Every label is always detected and scored. Switches only decide which detected items get replaced before the text goes to Gemini.
+  - Every one of the 16 labels has a masking switch. **All are on by default.**
+  - The switches are set in the gateway's configuration (an environment variable or config file) when the server starts. An unknown label name in the configuration stops the server with a clear error; it is never ignored.
+  - Changing the switches per request is left out for now. It can be added later as an opt-in feature.
+  - The gateway logs, at start-up, which labels are *not* being masked, so nobody turns one off by accident without noticing.
+- **Why:** Masking everything is the safe default. Letting operators switch off specific labels covers real needs (public organisations, dates of birth in a birthday-reminder app) without touching code.
+- **Consequences:**
+  - The Day 3 masker reads the switches; tests must cover "label switched off → value passes through unchanged".
+  - The Day 5 answer-quality test still compares ORG masking on and off, using the same mechanism.
