@@ -24,7 +24,7 @@ import string
 import sys
 import time
 from collections import Counter
-from datetime import datetime
+from datetime import datetime, timedelta
 from pathlib import Path
 
 from dotenv import load_dotenv
@@ -159,7 +159,15 @@ def ask(client, model: str, prompt: str) -> str:
     raise RuntimeError("gave up after 5 attempts")
 
 
-def run_jobs(model: str, n_jobs: int, interval: float) -> None:
+def seconds_until_quota_reset() -> float:
+    """Gemini's free daily limits reset at midnight US Pacific time. Add 10 minutes to be safe."""
+    from zoneinfo import ZoneInfo
+    now = datetime.now(ZoneInfo("America/Los_Angeles"))
+    midnight = (now + timedelta(days=1)).replace(hour=0, minute=10, second=0, microsecond=0)
+    return (midnight - now).total_seconds()
+
+
+def run_jobs(model: str, n_jobs: int, interval: float, wait_for_quota: bool = False) -> None:
     load_dotenv()
     if not os.environ.get("GEMINI_API_KEY"):
         sys.exit("GEMINI_API_KEY is missing: put it in .env (see .env.example)")
@@ -174,18 +182,25 @@ def run_jobs(model: str, n_jobs: int, interval: float) -> None:
         last = time.monotonic()
         spec = job_spec(job)
         prompt = make_prompt(spec)
-        try:
-            text = ask(client, model, prompt)
-        except QuotaExhausted as e:
-            print(f"\nDaily free quota used up. Progress is saved; run the same command again tomorrow.\n   {e}")
-            return
+        while True:
+            try:
+                text = ask(client, model, prompt)
+                break
+            except QuotaExhausted as e:
+                if not wait_for_quota:
+                    print(f"\nDaily free quota used up. Progress is saved; run the same command again tomorrow.\n   {e}")
+                    return
+                wait = seconds_until_quota_reset()
+                print(f"\nDaily free quota used up ({datetime.now():%H:%M}). Waiting {wait / 3600:.1f} h for the reset "
+                      f"(midnight US Pacific), then continuing.", flush=True)
+                time.sleep(wait)
         record = {"spec": spec, "model": model, "prompt": prompt, "reply": text,
                   "created": datetime.now().isoformat(timespec="seconds")}
         path = CACHE / f"job-{job:04d}.json"
         tmp = path.with_suffix(".tmp")
         tmp.write_text(json.dumps(record, ensure_ascii=False, indent=1))
         os.replace(tmp, path)           # atomic: a crash never leaves a half-written cache file
-        print(f"[{i}/{len(todo)}] job {job} ({spec['kind']}) saved, {len(text)} characters")
+        print(f"[{i}/{len(todo)}] {datetime.now():%H:%M} job {job} ({spec['kind']}) saved, {len(text)} characters", flush=True)
 
 
 # ---------- stage 2: build the dataset ----------
@@ -303,9 +318,11 @@ def main():
     ap.add_argument("--model", default="gemini-3.5-flash")
     ap.add_argument("--interval", type=float, default=10.0, help="seconds between requests (free tier: keep >= 6)")
     ap.add_argument("--build-only", action="store_true")
+    ap.add_argument("--wait-for-quota", action="store_true",
+                    help="when the daily free limit is reached, wait for the reset instead of stopping")
     args = ap.parse_args()
     if not args.build_only:
-        run_jobs(args.model, min(args.jobs, TOTAL_JOBS), args.interval)
+        run_jobs(args.model, min(args.jobs, TOTAL_JOBS), args.interval, args.wait_for_quota)
     build()
 
 
