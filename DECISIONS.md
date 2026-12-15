@@ -250,3 +250,23 @@ add a new entry that says it replaces the old one.
   - Presidio and the spaCy model live in a separate `baselines` dependency group. They are used for local evaluation only; the server image will leave them out.
 - **Why:** A baseline is only useful if it is a fair, reasonably configured version of what someone would really use.
 - **Consequences:** Results are in `eval/results/` (scores plus every prediction), each tied to the test set's fingerprint. `scripts/evaluate.py --all` regenerates them.
+
+## D-014: How the Indian training data is generated with Gemini
+- **Date:** 2026-12-15
+- **Status:** accepted
+- **Context:** Nemotron-PII (D-006) has almost no Indian identifiers (Aadhaar, PAN, UPI) and few Indian names or addresses. Day 2 step 1 generates about 2,500 Indian documents with Gemini on the free tier. The test set was written by Claude (D-004), so a different model and prompt write the training data.
+- **Options considered:**
+  - *Ask Gemini for documents with inline `⟦LABEL|value⟧` tags* (chosen): the same format and validator as the test set, easy to check.
+  - *Ask for JSON with character positions:* LLMs count characters badly, so many positions would be wrong.
+  - *Trust Gemini's Aadhaar, PAN and card values:* LLMs rarely produce numbers that pass Verhoeff or Luhn, and tend to repeat the same few "example" values.
+- **Decision:**
+  - Model `gemini-3.5-flash` with thinking level LOW (`gemini-2.5-flash` is no longer offered to new accounts). Each request asks for 8 documents of one kind; a fixed seed per job picks 4 scenarios, 4 name backgrounds out of 22, a tone and 4 labels to include. One document per request has no personal data, only look-alikes that must stay untagged (order numbers, IFSC, amounts).
+  - The prompt gives the same label definitions as the test-set guidelines, written in different words.
+  - Every Aadhaar, PAN and card value is replaced with a fresh fake one that is valid by construction, in varied formats (spaces, dashes, none).
+  - A document is **rejected, and counted with its reason**, if it fails the test-set validator, is shorter than 150 characters, repeats another document, or if the rules detector finds an untagged email, Aadhaar, PAN, card, UPI ID or IP address in it. The first sample showed Gemini leaving company addresses like `alerts@bank.com` untagged, while the test set tags them, so the prompt (version 2) now says so explicitly and this check catches the rest.
+  - Free-tier safety: one request every 10 s at most, every reply cached to `data/cache/gemini_gen/<prompt version>/` as it arrives (atomic write), cached jobs skipped on restart, per-minute limits waited out, the daily limit stops the run with a plain message.
+- **Why:** Checked, consistently labelled Indian examples are what Nemotron lacks; labels that disagree with the test set's rules would teach the model to leak.
+- **Consequences:**
+  - Values for the three replaced labels come from our generator, so the model learns their *shapes and contexts* from Gemini and their *digits* from us.
+  - The rules-based rejection slightly favours documents the rules agree with. It is limited to the six formats where the rules are nearly always right.
+  - The overlap check (D-012) is run against this data before training.

@@ -5,6 +5,7 @@ description = "Privacy gateway for LLM apps: mask sensitive data before it reach
 requires-python = ">=3.12"
 dependencies = [
     "datasets>=5.2.0",
+    "python-dotenv>=1.2.4",
 ]
 
 [build-system]
@@ -25,10 +26,13 @@ baselines = [
     "en-core-web-lg",
     "presidio-analyzer>=2.2.366",
 ]
+datagen = [
+    "google-genai>=3.9.0",
+]
 dev = [
     "pytest>=9.2.0",
 ]
 
 [tool.uv]
 # Local commands include the baseline tools; the server image will leave them out (D-013).
-default-groups = ["dev", "baselines"]
+default-groups = ["dev", "baselines", "datagen"]
