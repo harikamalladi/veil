@@ -33,7 +33,7 @@ from veil.labels import LABEL_NAMES
 from veil.rules import detect as rules_detect
 from veil.rules.checksums import luhn_check_digit, verhoeff_check_digit
 from veil.spans import Span
-from veil.testset import HEADER, KINDS, TAG, Doc, InvalidTestSet, parse_drafts, save, validate
+from veil.testset import HEADER, KINDS, TAG, Doc, InvalidTestSet, parse_tagged, save, validate
 
 PROMPT_VERSION = "v5"            # change this whenever the prompt changes: old replies stay in their own folder
 CACHE = Path("data/cache/gemini_gen") / PROMPT_VERSION
@@ -279,20 +279,47 @@ REPLACE = {"AADHAAR": fake_aadhaar, "PAN": fake_pan, "CARD_NUMBER": fake_card}
 MUST_BE_TAGGED = {"EMAIL", "AADHAAR", "PAN", "CARD_NUMBER", "UPI_ID", "IP_ADDRESS"}
 
 
-def add_missing_emails(doc: Doc) -> int:
-    """Gemini often leaves email header addresses (From:, To:) untagged. The email rule is almost never wrong,
-    so a missing EMAIL tag is added instead of throwing the document away. Returns how many were added (D-014)."""
+# Gemini often leaves these untagged (email header lines, IPs in logs and configs). Their rules were never or almost
+# never wrong on the test set (precision 0.98 and 1.0), so a missing tag is added instead of throwing the document away.
+AUTO_TAG = {"EMAIL", "IP_ADDRESS"}
+
+
+def not_personal_ip(value: str) -> bool:
+    """Addresses that point to no one: 'any address', this computer (127.x) and network masks (255.x)."""
+    return value == "0.0.0.0" or value.startswith(("127.", "255."))
+
+
+def drop_non_personal_ips(doc: Doc) -> int:
+    before = len(doc.spans)
+    doc.spans = [s for s in doc.spans
+                 if not (s.label == "IP_ADDRESS" and not_personal_ip(doc.text[s.start:s.end]))]
+    return before - len(doc.spans)
+
+
+def add_missing_tags(doc: Doc) -> Counter:
+    """Add AUTO_TAG spans the rules find where Gemini put no tag. Returns how many were added per label (D-014)."""
     added = [p for p in rules_detect(doc.text)
-             if p.label == "EMAIL" and not any(s.start < p.end and p.start < s.end for s in doc.spans)]
-    doc.spans = sorted(doc.spans + [Span(p.start, p.end, "EMAIL") for p in added], key=lambda s: s.start)
-    return len(added)
+             if p.label in AUTO_TAG and not any(s.start < p.end and p.start < s.end for s in doc.spans)
+             and not (p.label == "IP_ADDRESS" and not_personal_ip(doc.text[p.start:p.end]))]
+    doc.spans = sorted(doc.spans + [Span(p.start, p.end, p.label) for p in added], key=lambda s: s.start)
+    return Counter(p.label for p in added)
 
 
 def missed_tag(doc: Doc) -> str | None:
     for p in rules_detect(doc.text):
+        if p.label == "IP_ADDRESS" and not_personal_ip(doc.text[p.start:p.end]):
+            continue
         if p.label in MUST_BE_TAGGED and not any(s.start < p.end and p.start < s.end for s in doc.spans):
             return f"untagged {p.label} found by the rules: {doc.text[p.start:p.end]!r}"
     return None
+
+
+def test_set_values() -> set[str]:
+    """ID-type values (8+ characters) from the frozen test set. A training document containing one is dropped, so the
+    model cannot recognise a test value from memory (D-012, D-014). Names and organisations are allowed to repeat."""
+    from veil.testset import load
+    return {d.text[s.start:s.end] for d in load(Path("data/testset/test.jsonl")) for s in d.spans
+            if s.label not in ("PERSON", "ORG", "ADDRESS") and s.end - s.start >= 8}
 
 
 def build() -> None:
@@ -303,7 +330,9 @@ def build() -> None:
     rejected: Counter = Counter()
     examples: dict[str, str] = {}
     seen_texts: set[str] = set()
-    emails_added = 0
+    exam_values = test_set_values()
+    auto_added: Counter = Counter()
+    ips_dropped = 0
     for f in files:
         rec = json.loads(f.read_text())
         job = rec["spec"]["job"]
@@ -315,17 +344,20 @@ def build() -> None:
         reply = re.sub(r"⟦([A-Z_]+):", r"⟦\1|", reply)
         reply = TAG.sub(lambda m: f"⟦{m.group(1)}|{REPLACE[m.group(1)](rng)}⟧" if m.group(1) in REPLACE else m.group(0),
                         reply)
-        try:
-            docs = parse_drafts(reply)
-        except InvalidTestSet as e:
-            # one broken tag spoils the whole reply's positions, so the reply is dropped and counted
-            rejected["reply could not be parsed"] += max(1, len(HEADER.findall(reply)))
-            examples.setdefault("reply could not be parsed", f"job {job}: {e}")
+        headers = list(HEADER.finditer(reply))
+        if not headers:
+            rejected["reply has no document headers"] += 1
             continue
-        for k, d in enumerate(docs, 1):
-            d.id = f"gen-{f.parent.name}-{job:04d}-{k}"
-            if d.kind != rec["spec"]["kind"]:
-                d.kind = rec["spec"]["kind"]
+        for k, h in enumerate(headers, 1):
+            # Each document is parsed on its own, so one broken tag loses only that document.
+            body = reply[h.end():headers[k].start() if k < len(headers) else len(reply)].strip("\n")
+            try:
+                text, spans = parse_tagged(body)
+            except InvalidTestSet as e:
+                rejected["broken tag"] += 1
+                examples.setdefault("broken tag", f"job {job} doc {k}: {e}")
+                continue
+            d = Doc(id=f"gen-{f.parent.name}-{job:04d}-{k}", kind=rec["spec"]["kind"], text=text, spans=spans)
             problems = validate(d)
             if problems:
                 reason = re.sub(r"^\[[^\]]+\] span \d+-\d+ ", "", problems[0])
@@ -333,7 +365,8 @@ def build() -> None:
                 rejected[reason] += 1
                 examples.setdefault(reason, problems[0])
                 continue
-            emails_added += add_missing_emails(d)
+            ips_dropped += drop_non_personal_ips(d)
+            auto_added += add_missing_tags(d)
             miss = missed_tag(d)
             if miss:
                 reason = miss.split(":")[0]
@@ -342,6 +375,9 @@ def build() -> None:
                 continue
             if len(d.text) < 150:
                 rejected["too short (under 150 characters)"] += 1
+                continue
+            if any(v in d.text for v in exam_values):
+                rejected["contains an ID value from the test set"] += 1
                 continue
             if d.text in seen_texts:
                 rejected["duplicate text"] += 1
@@ -356,7 +392,8 @@ def build() -> None:
     for reason, n in rejected.most_common():
         print(f"   {n:4d}  {reason}")
         print(f"         e.g. {examples.get(reason, '')[:150]}")
-    print(f"untagged email addresses tagged automatically: {emails_added}")
+    print(f"missing tags added automatically: {dict(auto_added)}")
+    print(f"tags removed from non-personal IPs (0.0.0.0, 127.x, 255.x): {ips_dropped}")
     print("\nkept documents per kind:", dict(Counter(d.kind for d in kept)))
     counts = Counter(s.label for d in kept for s in d.spans)
     print("marked items per label:")

@@ -275,3 +275,10 @@ add a new entry that says it replaces the old one.
   - Prompt version 3 produced caricatured documents (passwords in resumes, "Arrey yaar"), so it was rewritten (versions 4 and 5). It now insists on realism: personal data only where it appears in real life, no stereotyped phrases, real-world texture (headers, signatures, disclaimers), invented organisation names, and no placeholder-looking values. Each kind of document is nudged only towards the labels that really occur in it, in a style that suits it.
   - Gemini kept leaving email addresses in `From:`/`To:` lines untagged. Prompt version 5 says so explicitly; in addition, the build step **adds a missing EMAIL tag** found by the email rule instead of rejecting the document, and prints how many it added. Other untagged formats still cause rejection.
   - The dataset is built from prompt versions 2, 4 and 5 only (`BUILD_VERSIONS`). A `⟦LABEL:value⟧` slip is repaired to `⟦LABEL|value⟧` before parsing.
+- **Update 2 (2026-12-16), after the full run:**
+  - 197 replies (175 from prompt v5, 20 from v2, 2 from v4) gave 2,913 documents. The free tier never ran out for flash-lite; Google's servers occasionally answered "busy" (503), and the script retried.
+  - Each document is now parsed on its own, so one broken tag (`⟦PERSON|name]`) loses only that document, not the whole reply of 15.
+  - Missing **IP_ADDRESS** tags are now added like emails (the IP rule had precision 1.0 on the test set). Addresses that point to no one (`0.0.0.0`, `127.x`, `255.x` network masks) are left untagged everywhere.
+  - Training documents containing an ID-type value (8+ characters, not a name, organisation or address) from the test set are dropped. Gemini reused the test set's account number `10293847561` in 31 documents.
+  - Result: **2,703 documents kept, 210 rejected**, 420 tags added automatically (258 IP, 162 email). The overlap check against the test set finds no copied documents, only stock phrases ("do not share this OTP with anyone") and common names.
+  - Nemotron also contains some test-set values (`10293847561` appears in 17 documents); the same filter is applied when building the training mix.
