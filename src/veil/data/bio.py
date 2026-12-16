@@ -12,8 +12,9 @@ TAGS: list[str] = ["O"] + [f"{p}-{label}" for label in LABEL_NAMES for p in ("B"
 TAG2ID: dict[str, int] = {t: i for i, t in enumerate(TAGS)}
 IGNORE_ID = -100        # PyTorch's standard "skip this position" value
 
-MAX_LEN = 512           # DeBERTa reads at most 512 tokens at once
-STRIDE = 128            # neighbouring windows share this many tokens, so no item is only ever seen cut off
+MAX_LEN = 256           # DeBERTa can read 512, but 256 (about 180 words) is plenty of context, uses less memory
+                        # and trains about 50% faster on this Mac (D-016)
+STRIDE = 64             # neighbouring windows share this many tokens, so no item is only ever seen cut off
 
 
 def _trim(text: str, start: int, end: int) -> tuple[int, int]:

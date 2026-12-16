@@ -301,3 +301,16 @@ add a new entry that says it replaces the old one.
   - The mix lives in `data/mix/` (git-ignored); `scripts/build_mix.py` rebuilds it exactly (fixed seed).
 - **Why:** Training is only as good as its labels; the alignment is where silent bugs would ruin it, so it is tested on tricky cases and by a round trip on real documents.
 - **Consequences:** Passports come only from the Gemini data (Nemotron has no passport label), so PASSPORT has the fewest examples (282 in training). Indian validation scores are based on few items (9 to 46 for the Indian labels) and will be noisy.
+
+## D-016: How the detector is trained on this Mac (pilot results)
+- **Date:** 2026-12-16
+- **Status:** accepted
+- **Context:** Day 2 step 3: a 10-minute pilot to measure speed and check that training works before the full run (`scripts/train.py`).
+- **What the pilot found, and the fixes:**
+  1. **Loss became nan after one update.** Microsoft stores DeBERTa-v3-small's weights as 16-bit numbers, and Transformers 5 keeps the stored type. In 16 bits AdamW's safety constant (1e-8) rounds to 0, giving 0/0. Fix: load with `dtype=torch.float32`; the script refuses to train on anything else (D-002 already required fp32).
+  2. **The Mac ran out of memory.** Batches of 16 windows of up to 512 tokens needed about 13 GB. Fix: windows of **256 tokens** (64 overlap; about 180 words of context, measured 50% faster than 512) and batches filled up to **4,096 tokens**.
+  3. **Training slowed from 35 to 11 steps a minute.** Every batch had a different shape and the GPU memory cache kept growing. Fix: batch lengths are rounded to 64/128/192/256 with a fixed number of windows per length (only 8 batch shapes), and cached GPU memory is released every 100 steps.
+- **Pilot result (189 steps, 3% of one pass, 10 minutes):** steady 21 steps a minute; training loss 3.24 → 0.20; **validation F1 0.806** (precision 0.77, recall 0.85). PERSON 0.91, PHONE 0.96, EMAIL 0.95, DOB 0.95, CARD 0.91. The Indian labels (AADHAAR, PAN, UPI_ID, PASSPORT) are still at 0: too few examples seen so far.
+- **Decision for the full run:** AdamW, learning rate 5e-5 with 6% warm-up then a straight-line decrease to 0, weight decay 0.01, gradient clipping at 1.0, fp32 on MPS, **1 pass (epoch) over the training mix: 3,228 steps, about 2.6 hours** plus about 3.5 minutes per validation. Validation every 800 steps; the best checkpoint by validation F1 is kept.
+- **Why one pass:** it fits the plan's 2–3 hours on this Mac; the Indian data is already repeated 3 times inside that pass. If the Indian labels are still weak afterwards, a second pass is the first thing to try.
+- **Consequences:** Checkpoints (about 550 MB each) live in `models/checkpoints/` (git-ignored). The run can be resumed from `last` if it stops.

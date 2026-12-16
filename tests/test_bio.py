@@ -5,7 +5,7 @@ from pathlib import Path
 
 import pytest
 
-from veil.data.bio import IGNORE_ID, TAGS, TAG2ID, decode, encode, token_tags
+from veil.data.bio import IGNORE_ID, MAX_LEN, TAGS, TAG2ID, decode, encode, token_tags
 from veil.labels import LABEL_NAMES
 from veil.spans import Span
 
@@ -68,14 +68,14 @@ def test_value_ending_in_the_middle_of_a_token_is_fully_covered():
 
 def test_long_document_is_cut_into_overlapping_windows():
     words = [f"word{i}" for i in range(900)]
-    name_at = 480                                     # near the end of window 1, so it is also in window 2
+    name_at = 200                                     # near a window boundary
     words[name_at:name_at + 2] = ["Ananya", "Iyer"]
     text = " ".join(words)
     start = text.index("Ananya")
     span = Span(start, start + len("Ananya Iyer"), "PERSON")
     windows = encode(TOK, text, [span])
     assert len(windows) >= 2
-    assert all(len(w["input_ids"]) <= 512 for w in windows)
+    assert all(len(w["input_ids"]) <= MAX_LEN for w in windows)
     seen = [w for w in windows if TAG2ID["B-PERSON"] in w["labels"]]
     assert len(seen) >= 1                              # the name is fully inside at least one window
 
