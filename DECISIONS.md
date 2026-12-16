@@ -282,3 +282,22 @@ add a new entry that says it replaces the old one.
   - Training documents containing an ID-type value (8+ characters, not a name, organisation or address) from the test set are dropped. Gemini reused the test set's account number `10293847561` in 31 documents.
   - Result: **2,703 documents kept, 210 rejected**, 420 tags added automatically (258 IP, 162 email). The overlap check against the test set finds no copied documents, only stock phrases ("do not share this OTP with anyone") and common names.
   - Nemotron also contains some test-set values (`10293847561` appears in 17 documents); the same filter is applied when building the training mix.
+
+## D-015: The training mix and how labels become token tags
+- **Date:** 2026-12-16
+- **Status:** accepted
+- **Context:** Day 2 step 2 turns the two labelled sources (Nemotron-PII, D-006; Gemini Indian data, D-014) into what DeBERTa-v3-small (D-002) trains on: tokens with one tag per token, plus a separate validation set.
+- **Options considered:**
+  - *Tagging scheme:* plain labels per token (cannot separate two names side by side) vs **BIO** (B = first token of an item, I = a later token, O = not sensitive).
+  - *Sampling Nemotron:* all 200k documents (about 5x longer training, mostly names and emails) vs **a 40k sample favouring documents with rare labels**.
+  - *Splitting:* a random split of the final mix (copies of a repeated document could land in both train and validation, and documents from one Gemini request are near-twins) vs **splitting first, by request for Gemini, and repeating afterwards**.
+- **Decision:**
+  - 33 tags: O plus B- and I- for each of the 16 labels (`src/veil/data/bio.py`). A token containing an item's first character gets B; any other token overlapping it gets I (also when a window starts mid-item); a token only partly inside still counts as inside, because masking slightly too much is safer than leaking. Special tokens and Nemotron's ignored ranges (URLs, cookies) get -100 and are not scored. Spaces the tokenizer attaches to the front of a token are trimmed before comparing.
+  - Documents longer than 512 tokens are cut into windows that overlap by 128 tokens.
+  - Nemotron: all 200k converted; 97 dropped for containing an ID value from the test set; 40,000 sampled with weight (1 / count of its rarest label)^0.5. Labels with spaces at the edge are trimmed.
+  - Validation: 5% of the Nemotron sample (2,000) and 10% of the Gemini requests (269 documents; a larger share because Aadhaar, PAN and UPI are rare). Split before anything is repeated.
+  - Gemini training documents are repeated 3 times.
+  - Result: **train 45,302 documents (48,456 windows, 10.9 M tokens), validation 2,269.** Of 236,944 training items, 3 get no B tag; all three are labelling quirks in Nemotron (a label starting mid-word).
+  - The mix lives in `data/mix/` (git-ignored); `scripts/build_mix.py` rebuilds it exactly (fixed seed).
+- **Why:** Training is only as good as its labels; the alignment is where silent bugs would ruin it, so it is tested on tricky cases and by a round trip on real documents.
+- **Consequences:** Passports come only from the Gemini data (Nemotron has no passport label), so PASSPORT has the fewest examples (282 in training). Indian validation scores are based on few items (9 to 46 for the Indian labels) and will be noisy.
