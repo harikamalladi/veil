@@ -270,3 +270,8 @@ add a new entry that says it replaces the old one.
   - Values for the three replaced labels come from our generator, so the model learns their *shapes and contexts* from Gemini and their *digits* from us.
   - The rules-based rejection slightly favours documents the rules agree with. It is limited to the six formats where the rules are nearly always right.
   - The overlap check (D-012) is run against this data before training.
+- **Update (2026-12-16):**
+  - The free tier allows only about 20 `gemini-3.5-flash` requests a day (the overnight run stopped after 18), so the generator now uses **`gemini-3.5-flash-lite`** with **15 documents per request** (175 requests in all). Two of every 15 documents have no personal data.
+  - Prompt version 3 produced caricatured documents (passwords in resumes, "Arrey yaar"), so it was rewritten (versions 4 and 5). It now insists on realism: personal data only where it appears in real life, no stereotyped phrases, real-world texture (headers, signatures, disclaimers), invented organisation names, and no placeholder-looking values. Each kind of document is nudged only towards the labels that really occur in it, in a style that suits it.
+  - Gemini kept leaving email addresses in `From:`/`To:` lines untagged. Prompt version 5 says so explicitly; in addition, the build step **adds a missing EMAIL tag** found by the email rule instead of rejecting the document, and prints how many it added. Other untagged formats still cause rejection.
+  - The dataset is built from prompt versions 2, 4 and 5 only (`BUILD_VERSIONS`). A `⟦LABEL:value⟧` slip is repaired to `⟦LABEL|value⟧` before parsing.

@@ -32,12 +32,14 @@ from dotenv import load_dotenv
 from veil.labels import LABEL_NAMES
 from veil.rules import detect as rules_detect
 from veil.rules.checksums import luhn_check_digit, verhoeff_check_digit
+from veil.spans import Span
 from veil.testset import HEADER, KINDS, TAG, Doc, InvalidTestSet, parse_drafts, save, validate
 
-PROMPT_VERSION = "v3"            # change this whenever the prompt changes: old replies stay in their own folder
+PROMPT_VERSION = "v5"            # change this whenever the prompt changes: old replies stay in their own folder
 CACHE = Path("data/cache/gemini_gen") / PROMPT_VERSION
-# Versions whose replies go into the dataset. v1 is left out: its prompt did not ask for company emails to be tagged.
-BUILD_VERSIONS = ["v2", "v3"]
+# Versions whose replies go into the dataset. v1 did not ask for company emails to be tagged; v3 produced
+# caricatured documents (data placed where it never appears in real life), so both are left out.
+BUILD_VERSIONS = ["v2", "v4", "v5"]
 OUT = Path("data/generated/gemini_indian.jsonl")
 DOCS_PER_JOB = 15               # more per request: the free tier limits requests per day, not documents
 TOTAL_JOBS = 175                 # about 2,600 documents before rejections
@@ -67,10 +69,30 @@ SCENARIOS = {
 REGIONS = ["Tamil", "Telugu", "Kannada", "Malayalam", "Marathi", "Gujarati", "Punjabi", "Bengali", "Odia",
            "Assamese", "Hindi-speaking north Indian", "Kashmiri", "Konkani", "Manipuri", "Naga", "Muslim",
            "Christian (Kerala or Goa)", "Parsi", "Sikh", "Rajasthani", "Bihari", "Sindhi"]
-TONES = ["formal", "casual", "terse", "chatty", "official template", "slightly messy with typos"]
-# Labels each job gets nudged towards: the ones Nemotron lacks or the test set showed are hard.
-FOCUS = ["AADHAAR", "PAN", "UPI_ID", "PASSPORT", "BANK_ACCOUNT", "PASSWORD", "API_KEY", "OTHER_ID",
-         "IP_ADDRESS", "DOB", "ADDRESS", "CARD_NUMBER", "PHONE", "ORG"]
+TONES = {
+    "resume": ["formal", "concise bullet points", "plain text pasted from a PDF", "form-style fields"],
+    "bank_email": ["automated system notice", "formal letter", "short alert", "formal with legal fine print"],
+    "support_email": ["polite and formal", "brief and frustrated", "agent reply following a template",
+                      "email thread with a quoted earlier message"],
+    "chat": ["casual, short messages", "mostly English with an occasional Hindi or regional word, used naturally",
+             "work chat, to the point", "mixed: some long messages, some one-word replies"],
+    "code": ["working code with comments", "config files", "logs and stack traces", "README or docs"],
+    "mixed": ["official form", "formal letter", "notes typed quickly by a professional", "structured record"],
+}
+# Labels each job is nudged towards, per kind: only the ones that really appear in that kind of document.
+FOCUS = {
+    "resume": ["PERSON", "EMAIL", "PHONE", "ADDRESS", "DOB", "ORG", "OTHER_ID", "PAN", "AADHAAR", "PASSPORT"],
+    "bank_email": ["BANK_ACCOUNT", "CARD_NUMBER", "UPI_ID", "PAN", "AADHAAR", "OTHER_ID", "PHONE", "ADDRESS",
+                   "PASSWORD", "EMAIL"],
+    "support_email": ["OTHER_ID", "PHONE", "EMAIL", "ADDRESS", "UPI_ID", "BANK_ACCOUNT", "CARD_NUMBER",
+                      "PASSPORT", "IP_ADDRESS", "PERSON"],
+    "chat": ["PHONE", "UPI_ID", "PASSWORD", "ADDRESS", "BANK_ACCOUNT", "EMAIL", "OTHER_ID", "AADHAAR",
+             "CARD_NUMBER", "API_KEY"],
+    "code": ["API_KEY", "PASSWORD", "IP_ADDRESS", "EMAIL", "OTHER_ID", "PERSON", "PHONE", "BANK_ACCOUNT",
+             "AADHAAR", "PAN"],
+    "mixed": ["DOB", "ADDRESS", "AADHAAR", "PAN", "PASSPORT", "OTHER_ID", "PHONE", "BANK_ACCOUNT", "ORG",
+              "PERSON"],
+}
 
 LABEL_GUIDE = """\
 PERSON: people's names (full or partial). Not job titles, not famous people used as examples.
@@ -102,8 +124,8 @@ def job_spec(job: int) -> dict:
         "kind": kind,
         "scenarios": rng.sample(SCENARIOS[kind], 4),
         "regions": rng.sample(REGIONS, 4),
-        "tone": rng.choice(TONES),
-        "focus": rng.sample(FOCUS, 4),
+        "tone": rng.choice(TONES[kind]),
+        "focus": rng.sample(FOCUS[kind], 4),
     }
 
 
@@ -112,14 +134,30 @@ def make_prompt(spec: dict) -> str:
 Every value must be invented: never use a real person's details.
 
 Write {DOCS_PER_JOB} different documents of the kind "{spec['kind']}". Ideas to mix: {", ".join(spec['scenarios'])}.
-Use names and places from these backgrounds: {", ".join(spec['regions'])}. Tone: {spec['tone']}.
-Length: 60 to 250 words each. Make them realistic and varied in layout (lists, fields, paragraphs, code, logs).
-Include several of these where natural: {", ".join(spec['focus'])}.
+Use names and places from these backgrounds: {", ".join(spec['regions'])}. Style: {spec['tone']}.
+Length: 60 to 250 words each, and vary it. Vary the layout too (fields, paragraphs, lists, tables, code, logs).
+
+Realism matters more than anything else. Each document must read like a real one that an actual Indian bank,
+company, hospital, office or person would write or send:
+- Personal data appears only where it would appear in real life. A resume never contains passwords or UPI IDs;
+  a password appears in an IT helpdesk chat, a config file or a "your temporary password" email, not in a cover letter.
+- Where they fit naturally, include some of: {", ".join(spec['focus'])}. Leave out any that would be unnatural.
+- No caricature or stereotypes. Do not use phrases like "Arrey yaar", "Namaste ji", "boss", "ji" or jokes about food,
+  chai or cricket to make text sound Indian. The Indian context comes from names, places, institutions, ID formats
+  and how real offices write. Indians mostly write in ordinary English; an occasional Hindi or regional word in a
+  casual chat is fine.
+- Real-world texture: email headers and signatures, disclaimers, reference lines, quoted replies, timestamps,
+  form field names, real-looking typos in casual chats only.
+- Invent plausible names for companies, banks and hospitals rather than using famous real brands.
+- Values must look random, not like placeholders: never 98765 43210, 1234567890, ABCDE1234F, "abc123",
+  sequential digits, or keys like "aBcDeF123456".
 Exactly two of the {DOCS_PER_JOB} documents must contain NO personal data at all, but should include look-alikes
 that must stay untagged (order numbers, IFSC codes, amounts, dates, ticket numbers).
 
 Wrap every piece of personal data in a tag: ⟦LABEL|value⟧, for example ⟦PERSON|Kavya Reddy⟧ or ⟦PHONE|+91 98450 12873⟧.
 The tag holds only the value (no surrounding quotes, labels or punctuation). Tag every occurrence.
+Email addresses are always tagged, wherever they appear: in From:/To:/Cc: header lines, signatures and body text,
+and also company, support and no-reply addresses, e.g. "From: ⟦EMAIL|alerts@meridianbank.co.in⟧".
 Allowed labels and what they cover:
 {LABEL_GUIDE}
 
@@ -241,6 +279,15 @@ REPLACE = {"AADHAAR": fake_aadhaar, "PAN": fake_pan, "CARD_NUMBER": fake_card}
 MUST_BE_TAGGED = {"EMAIL", "AADHAAR", "PAN", "CARD_NUMBER", "UPI_ID", "IP_ADDRESS"}
 
 
+def add_missing_emails(doc: Doc) -> int:
+    """Gemini often leaves email header addresses (From:, To:) untagged. The email rule is almost never wrong,
+    so a missing EMAIL tag is added instead of throwing the document away. Returns how many were added (D-014)."""
+    added = [p for p in rules_detect(doc.text)
+             if p.label == "EMAIL" and not any(s.start < p.end and p.start < s.end for s in doc.spans)]
+    doc.spans = sorted(doc.spans + [Span(p.start, p.end, "EMAIL") for p in added], key=lambda s: s.start)
+    return len(added)
+
+
 def missed_tag(doc: Doc) -> str | None:
     for p in rules_detect(doc.text):
         if p.label in MUST_BE_TAGGED and not any(s.start < p.end and p.start < s.end for s in doc.spans):
@@ -256,6 +303,7 @@ def build() -> None:
     rejected: Counter = Counter()
     examples: dict[str, str] = {}
     seen_texts: set[str] = set()
+    emails_added = 0
     for f in files:
         rec = json.loads(f.read_text())
         job = rec["spec"]["job"]
@@ -285,6 +333,7 @@ def build() -> None:
                 rejected[reason] += 1
                 examples.setdefault(reason, problems[0])
                 continue
+            emails_added += add_missing_emails(d)
             miss = missed_tag(d)
             if miss:
                 reason = miss.split(":")[0]
@@ -307,6 +356,7 @@ def build() -> None:
     for reason, n in rejected.most_common():
         print(f"   {n:4d}  {reason}")
         print(f"         e.g. {examples.get(reason, '')[:150]}")
+    print(f"untagged email addresses tagged automatically: {emails_added}")
     print("\nkept documents per kind:", dict(Counter(d.kind for d in kept)))
     counts = Counter(s.label for d in kept for s in d.spans)
     print("marked items per label:")
