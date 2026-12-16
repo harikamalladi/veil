@@ -32,13 +32,15 @@ from dotenv import load_dotenv
 from veil.labels import LABEL_NAMES
 from veil.rules import detect as rules_detect
 from veil.rules.checksums import luhn_check_digit, verhoeff_check_digit
-from veil.testset import KINDS, TAG, Doc, InvalidTestSet, parse_drafts, save, validate
+from veil.testset import HEADER, KINDS, TAG, Doc, InvalidTestSet, parse_drafts, save, validate
 
-PROMPT_VERSION = "v2"            # change this whenever the prompt changes: old replies stay in their own folder
+PROMPT_VERSION = "v3"            # change this whenever the prompt changes: old replies stay in their own folder
 CACHE = Path("data/cache/gemini_gen") / PROMPT_VERSION
+# Versions whose replies go into the dataset. v1 is left out: its prompt did not ask for company emails to be tagged.
+BUILD_VERSIONS = ["v2", "v3"]
 OUT = Path("data/generated/gemini_indian.jsonl")
-DOCS_PER_JOB = 8
-TOTAL_JOBS = 330                 # about 2,600 documents before rejections
+DOCS_PER_JOB = 15               # more per request: the free tier limits requests per day, not documents
+TOTAL_JOBS = 175                 # about 2,600 documents before rejections
 
 # ---------- what each job asks for (fixed by a seed, so job 17 is always the same request) ----------
 
@@ -93,7 +95,7 @@ NOT tagged: order/invoice/ticket/claim/transaction numbers, UTR, PNR, cheque num
 
 
 def job_spec(job: int) -> dict:
-    rng = random.Random(f"veil-gen-{job}")
+    rng = random.Random(f"veil-gen-{PROMPT_VERSION}-{job}")
     kind = KINDS[job % len(KINDS)]
     return {
         "job": job,
@@ -113,7 +115,7 @@ Write {DOCS_PER_JOB} different documents of the kind "{spec['kind']}". Ideas to 
 Use names and places from these backgrounds: {", ".join(spec['regions'])}. Tone: {spec['tone']}.
 Length: 60 to 250 words each. Make them realistic and varied in layout (lists, fields, paragraphs, code, logs).
 Include several of these where natural: {", ".join(spec['focus'])}.
-Exactly one of the {DOCS_PER_JOB} documents must contain NO personal data at all, but should include look-alikes
+Exactly two of the {DOCS_PER_JOB} documents must contain NO personal data at all, but should include look-alikes
 that must stay untagged (order numbers, IFSC codes, amounts, dates, ticket numbers).
 
 Wrap every piece of personal data in a tag: ⟦LABEL|value⟧, for example ⟦PERSON|Kavya Reddy⟧ or ⟦PHONE|+91 98450 12873⟧.
@@ -247,7 +249,7 @@ def missed_tag(doc: Doc) -> str | None:
 
 
 def build() -> None:
-    files = sorted(CACHE.glob("job-*.json"))
+    files = sorted(f for v in BUILD_VERSIONS for f in (CACHE.parent / v).glob("job-*.json"))
     if not files:
         sys.exit(f"nothing cached in {CACHE} yet")
     kept: list[Doc] = []
@@ -257,21 +259,23 @@ def build() -> None:
     for f in files:
         rec = json.loads(f.read_text())
         job = rec["spec"]["job"]
-        rng = random.Random(f"veil-fill-{job}")
+        rng = random.Random(f"veil-fill-{f.parent.name}-{job}")
         # Gemini is unreliable at checksums, so Aadhaar, PAN and card values are always replaced
         # with fresh fake ones that are valid by construction (D-014).
         reply = rec["reply"].strip().removeprefix("```").removesuffix("```")
+        # A common slip: ⟦ORG:name⟧ instead of ⟦ORG|name⟧. Labels are capital letters, so this repair is safe.
+        reply = re.sub(r"⟦([A-Z_]+):", r"⟦\1|", reply)
         reply = TAG.sub(lambda m: f"⟦{m.group(1)}|{REPLACE[m.group(1)](rng)}⟧" if m.group(1) in REPLACE else m.group(0),
                         reply)
         try:
             docs = parse_drafts(reply)
         except InvalidTestSet as e:
             # one broken tag spoils the whole reply's positions, so the reply is dropped and counted
-            rejected["reply could not be parsed"] += DOCS_PER_JOB
+            rejected["reply could not be parsed"] += max(1, len(HEADER.findall(reply)))
             examples.setdefault("reply could not be parsed", f"job {job}: {e}")
             continue
         for k, d in enumerate(docs, 1):
-            d.id = f"gen-{job:04d}-{k}"
+            d.id = f"gen-{f.parent.name}-{job:04d}-{k}"
             if d.kind != rec["spec"]["kind"]:
                 d.kind = rec["spec"]["kind"]
             problems = validate(d)
@@ -315,7 +319,7 @@ def build() -> None:
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--jobs", type=int, default=TOTAL_JOBS, help=f"how many jobs to run (default all {TOTAL_JOBS})")
-    ap.add_argument("--model", default="gemini-3.5-flash")
+    ap.add_argument("--model", default="gemini-3.5-flash-lite")
     ap.add_argument("--interval", type=float, default=10.0, help="seconds between requests (free tier: keep >= 6)")
     ap.add_argument("--build-only", action="store_true")
     ap.add_argument("--wait-for-quota", action="store_true",
