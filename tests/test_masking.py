@@ -207,3 +207,68 @@ def test_round_trip_survives_llm_style_rewrites_on_generated_documents():
                 text = text.replace(s_in, s_in.replace(" ", ""))
         restored, report = restore(text, mapping)
         assert restored == d.text, d.id
+
+
+# ---------- streaming restorer (D-022) ----------
+
+from veil.masking import StreamRestorer  # noqa: E402
+
+
+def streamed(reply, mapping, pieces):
+    sr = StreamRestorer(mapping)
+    return "".join([sr.feed(p) for p in pieces] + [sr.flush()]), sr
+
+
+def tricky_reply():
+    text = "Ravi Kumar (card 4111 1111 1111 1111, phone +91 98765 43210, ravi@x.in) and Meera"
+    _, m = masked_one(text, [("Ravi Kumar", "PERSON"), ("Meera", "PERSON"), ("4111 1111 1111 1111", "CARD_NUMBER"),
+                             ("+91 98765 43210", "PHONE"), ("ravi@x.in", "EMAIL")])
+    fake = {m.labels[k] + str(i): k for i, k in enumerate(m.to_real)}
+    card = next(k for k in m.to_real if m.labels[k] == "CARD_NUMBER")
+    phone = next(k for k in m.to_real if m.labels[k] == "PHONE")
+    reply = (f"Dear **person_1**, card {card.replace(' ', '')} and {phone[4:]} noted; EMAIL1@example.com. "
+             f"Also Person\\_2, xPerson_1 (not a stand-in), Person_12, and Person_2.")
+    return reply, m
+
+
+def test_stream_equals_full_restore_at_every_two_piece_split():
+    reply, m = tricky_reply()
+    expected = restore(reply, m)[0]
+    for i in range(len(reply) + 1):
+        assert streamed(reply, m, [reply[:i], reply[i:]])[0] == expected, i
+
+
+def test_stream_equals_full_restore_character_by_character_and_random_pieces():
+    reply, m = tricky_reply()
+    expected = restore(reply, m)[0]
+    assert streamed(reply, m, list(reply))[0] == expected
+    rng = random.Random(4)
+    for _ in range(300):
+        cuts = sorted(rng.sample(range(1, len(reply)), rng.randint(1, 12)))
+        pieces = [reply[a:b] for a, b in zip([0] + cuts, cuts + [len(reply)])]
+        assert streamed(reply, m, pieces)[0] == expected
+
+
+def test_stream_never_sends_half_a_stand_in():
+    """At every moment, what has been sent is the beginning of the correct final text:
+    if half a stand-in (or a wrongly restored value) ever went out, this would fail."""
+    reply, m = tricky_reply()
+    expected = restore(reply, m)[0]
+    sr, sent = StreamRestorer(m), ""
+    for ch in reply:
+        sent += sr.feed(ch)
+        assert expected.startswith(sent)
+    assert sent + sr.flush() == expected
+
+
+def test_stream_report_counts_and_lists_unknown():
+    reply, m = tricky_reply()
+    _, sr = streamed(reply, m, [reply[i:i + 5] for i in range(0, len(reply), 5)])
+    full = restore(reply, m)[1]
+    assert sr.report().restored == full.restored and sr.report().unknown == full.unknown == ["Person_12"]
+
+
+def test_stream_with_nothing_masked_passes_text_straight_through():
+    _, m = masked_one("nothing here", [])
+    sr = StreamRestorer(m)
+    assert sr.feed("Hello") == "Hello" and sr.feed(" world") == " world" and sr.flush() == ""

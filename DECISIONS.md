@@ -400,3 +400,18 @@ add a new entry that says it replaces the old one.
 - **Decision:** card and bank-account fakes keep the real last 4 digits; everything else stays random. Cards still keep the network digit and pass Luhn (one middle digit is chosen to make the checksum work). **Aadhaar stays fully fake**, because its last 4 digits are used for identity verification in India.
 - **Evidence:** the same real request now gives "debit card ending in 5100" (the real card ends in 5100); Gemini received `5897 0203 5551 5100`. Tests check the last 4 are kept, Luhn still passes and Aadhaar is unaffected.
 - **Consequences:** D-018's rule "fakes are never made from the real digits" now has this one exception.
+
+## D-022: Streaming replies
+- **Date:** 2026-12-18
+- **Status:** accepted
+- **Context:** Day 3 step 4. With `stream: true`, the LLM sends its reply in pieces (Server-Sent Events: `data: {...}` lines, ending with `data: [DONE]`). A stand-in can be split across pieces (`Pers` + `on_12`), so pieces cannot be restored one by one.
+- **Options considered:**
+  - *Collect the whole reply, restore, then send it at once:* simple and correct, but the user waits for the full reply, which defeats streaming.
+  - *Restore each piece on its own:* fast, but split stand-ins would reach the user unrestored.
+  - *A holding buffer* (chosen): send everything except the last few characters, which could be the start of a stand-in.
+- **Decision:**
+  - `StreamRestorer` (`src/veil/masking.py`) holds back the last `2 × (longest stand-in) + 8` characters (enough for any written form, e.g. a separator between every digit); everything before is restored and sent. A match that crosses the cut moves the cut back to its start. One character of already-sent text is kept as context so the edge checks behave exactly as on the full text. At the end of the stream the rest is released.
+  - The server forwards Gemini's own events with only `delta.content` changed; one restorer per choice. An LLM error before the first piece is returned as a normal error; a stream that breaks midway ends with an `error` event instead of stopping silently.
+  - Not supported yet: restoring tool-call arguments in a *streamed* reply (passed on unrestored, with a warning in the log). Non-streamed tool calls are restored.
+- **Evidence:** tests check that the streamed output equals restoring the full reply at every split into two pieces, character by character and with 300 random splits; that what has been sent is at every moment the beginning of the correct final text (so half a stand-in can never go out); and server tests with a fake streaming Gemini for piece sizes 1, 2, 3, 7 and 50, an error before streaming, and a broken stream. One real streaming call through the `openai` client: 4 pieces, first after about 1 s, 5 values restored, no stand-ins left.
+- **Consequences:** The reply reaches the user a few dozen characters later than it would without Veil; with Gemini's large pieces the delay is barely noticeable.

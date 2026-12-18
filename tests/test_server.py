@@ -125,8 +125,7 @@ def test_access_key_is_required_when_set():
     assert r.status_code == 200
 
 
-@pytest.mark.parametrize("body, status", [({"model": "m"}, 400), ({"model": "m", "messages": "hi"}, 400),
-                                          ({"model": "m", "messages": [], "stream": True}, 501)])
+@pytest.mark.parametrize("body, status", [({"model": "m"}, 400), ({"model": "m", "messages": "hi"}, 400)])
 def test_bad_requests_get_clear_errors(body, status):
     r = make(FakeGemini()).post("/v1/chat/completions", json=body)
     assert r.status_code == status and r.json()["error"]["message"]
@@ -135,3 +134,62 @@ def test_bad_requests_get_clear_errors(body, status):
 def test_invented_stand_ins_are_left_and_not_guessed():
     r = chat(make(FakeGemini(reply="Person_1 and Person_9")), "Ravi Kumar")
     assert r.json()["choices"][0]["message"]["content"] == "Ravi Kumar and Person_9"
+
+
+# ---------- streaming (D-022) ----------
+
+class FakeStreamingGemini(FakeGemini):
+    """Answers with Server-Sent Events, splitting its reply into small pieces (stand-ins get cut in two)."""
+    def __init__(self, piece=3, status=200, broken=False):
+        super().__init__(status=status)
+        self.piece, self.broken = piece, broken
+
+    def __call__(self, request):
+        body = json.loads(request.content)
+        self.requests.append({"body": body})
+        if self.status != 200:
+            return httpx.Response(self.status, json={"error": {"message": "quota exceeded"}})
+        text = f"Dear Person_1, your PAN {self.pan(body)} is noted. Bye PERSON 1."
+        pieces = [text[i:i + self.piece] for i in range(0, len(text), self.piece)]
+        events = [{"id": "c1", "object": "chat.completion.chunk", "model": body["model"],
+                   "choices": [{"index": 0, "delta": {"content": p}, "finish_reason": None}]} for p in pieces]
+        events.append({"id": "c1", "object": "chat.completion.chunk", "model": body["model"],
+                       "choices": [{"index": 0, "delta": {}, "finish_reason": "stop"}]})
+        lines = "".join(f"data: {json.dumps(e)}\n\n" for e in events)
+        if self.broken:
+            lines = lines[: len(lines) // 2] + "data: {not json\n\n"
+        return httpx.Response(200, content=(lines + "data: [DONE]\n\n").encode(),
+                              headers={"content-type": "text/event-stream"})
+
+    @staticmethod
+    def pan(body):
+        return re.search(r"[A-Z]{5}\d{4}[A-Z]", body["messages"][-1]["content"]).group(0)
+
+
+def read_stream(r):
+    events = [line[6:] for line in r.text.splitlines() if line.startswith("data: ")]
+    assert events[-1] == "[DONE]"
+    chunks = [json.loads(e) for e in events[:-1]]
+    return "".join(c["choices"][0]["delta"].get("content") or "" for c in chunks if c.get("choices")), chunks
+
+
+@pytest.mark.parametrize("piece", [1, 2, 3, 7, 50])
+def test_streamed_reply_is_restored_whatever_the_piece_size(piece):
+    fake = FakeStreamingGemini(piece=piece)
+    r = chat(make(fake), "I'm Ravi Kumar, PAN ABCPE1234F", stream=True)
+    assert r.status_code == 200 and r.headers["content-type"].startswith("text/event-stream")
+    text, chunks = read_stream(r)
+    assert text == "Dear Ravi Kumar, your PAN ABCPE1234F is noted. Bye Ravi Kumar."
+    assert "Ravi Kumar" not in json.dumps(fake.requests[0]["body"])          # Gemini still saw only stand-ins
+    assert chunks[-1]["choices"][0]["finish_reason"] == "stop"
+
+
+def test_streaming_error_before_the_first_piece_is_a_normal_error():
+    r = chat(make(FakeStreamingGemini(status=429)), "hi", stream=True)
+    assert r.status_code == 429 and r.json()["error"]["message"] == "quota exceeded"
+
+
+def test_a_stream_that_breaks_midway_ends_with_an_error_event():
+    r = chat(make(FakeStreamingGemini(broken=True)), "I'm Ravi Kumar, PAN ABCPE1234F", stream=True)
+    last = [line for line in r.text.splitlines() if line.startswith("data: ")][-1]
+    assert "error" in json.loads(last[6:])

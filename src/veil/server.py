@@ -18,6 +18,7 @@ Configuration (environment variables, or .env):
                      Off by default: anything the detector missed would appear in that log.
 """
 
+import json
 import logging
 import os
 import secrets
@@ -28,9 +29,9 @@ from typing import Any, Protocol
 import httpx
 from dotenv import load_dotenv
 from fastapi import FastAPI, Request
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, StreamingResponse
 
-from veil.masking import Mapping, MaskSettings, mask_texts, restore
+from veil.masking import Mapping, MaskSettings, StreamRestorer, mask_texts, restore
 from veil.spans import Span
 
 GEMINI_OPENAI_URL = "https://generativelanguage.googleapis.com/v1beta/openai"
@@ -142,13 +143,13 @@ def create_app(detector: Detector | None = None, config: Config | None = None,
             return error(400, "the request body is not valid JSON", "invalid_request_error")
         if not isinstance(body.get("messages"), list):
             return error(400, "'messages' must be a list", "invalid_request_error")
-        if body.get("stream"):
-            return error(501, "streaming is not supported yet (Day 3 step 4)", "invalid_request_error")
-
         body, mapping, counts = mask_request(body, detector, config.settings)
         log.info("masked %d values %s", sum(counts.values()), dict(counts))
         if os.environ.get("VEIL_LOG_MASKED") == "1":
             log.info("sent to the LLM: %s", [m.get("content") for m in body["messages"]])
+
+        if body.get("stream"):
+            return await stream_reply(body, mapping, counts)
 
         try:
             upstream = await client.post("/chat/completions", json=body,
@@ -165,6 +166,75 @@ def create_app(detector: Detector | None = None, config: Config | None = None,
             log.warning("reply contained %d stand-in-like strings with no real value: %s", len(unknown), unknown)
         headers = {"x-veil-masked": str(sum(counts.values())), "x-veil-restored": str(restored)}
         return JSONResponse(content=data, headers=headers)
+
+    async def stream_reply(body: dict, mapping: Mapping, counts: Counter):
+        """Streaming (D-022): forward Gemini's pieces as they arrive, restoring them through a StreamRestorer
+        that holds back anything that could be half a stand-in."""
+        request = client.build_request("POST", "/chat/completions", json=body,
+                                       headers={"Authorization": f"Bearer {config.upstream_key}"})
+        try:
+            upstream = await client.send(request, stream=True)
+        except httpx.HTTPError as e:
+            return error(502, f"could not reach the LLM: {type(e).__name__}: {e}", "upstream_error")
+        if upstream.status_code != 200:                    # an error before any piece: answer like non-streaming
+            await upstream.aread()
+            await upstream.aclose()
+            log.warning("LLM answered %d", upstream.status_code)
+            return JSONResponse(status_code=upstream.status_code, content=_json_or_text(upstream))
+
+        restorers: dict[int, StreamRestorer] = {}
+        flushed: set[int] = set()
+        warned_tools = False
+
+        def sse(obj: dict) -> str:
+            return f"data: {json.dumps(obj, ensure_ascii=False)}\n\n"
+
+        async def events():
+            nonlocal warned_tools
+            last: dict = {}
+            try:
+                async for line in upstream.aiter_lines():
+                    if not line.startswith("data:"):
+                        continue
+                    payload = line[5:].strip()
+                    if payload == "[DONE]":
+                        break
+                    chunk = json.loads(payload)
+                    last = chunk
+                    for choice in chunk.get("choices", []):
+                        i = choice.get("index", 0)
+                        sr = restorers.setdefault(i, StreamRestorer(mapping))
+                        delta = choice.setdefault("delta", {})
+                        if isinstance(delta.get("content"), str):
+                            delta["content"] = sr.feed(delta["content"])
+                        if choice.get("finish_reason") and i not in flushed:
+                            delta["content"] = (delta.get("content") or "") + sr.flush()
+                            flushed.add(i)
+                        if delta.get("tool_calls") and not warned_tools:
+                            warned_tools = True
+                            log.warning("streamed tool-call arguments are passed on without restoring (not supported yet)")
+                    yield sse(chunk)
+                # The stream ended without a finish signal for some choice: send what is still held back.
+                for i, sr in restorers.items():
+                    if i not in flushed and (rest := sr.flush()):
+                        yield sse({"id": last.get("id"), "object": "chat.completion.chunk", "model": last.get("model"),
+                                   "choices": [{"index": i, "delta": {"content": rest}, "finish_reason": None}]})
+                yield "data: [DONE]\n\n"
+                restored = sum(sr.report().restored for sr in restorers.values())
+                unknown = [u for sr in restorers.values() for u in sr.report().unknown]
+                log.info("stream finished: %d values restored", restored)
+                if unknown:
+                    log.warning("reply contained %d stand-in-like strings with no real value: %s", len(unknown), unknown)
+            except (httpx.HTTPError, json.JSONDecodeError) as e:
+                # The connection broke mid-reply: tell the caller in OpenAI's format instead of stopping silently.
+                log.warning("stream from the LLM broke: %s", e)
+                yield sse({"error": {"message": f"the LLM's stream broke: {type(e).__name__}: {e}",
+                                     "type": "upstream_error"}})
+            finally:
+                await upstream.aclose()
+
+        return StreamingResponse(events(), media_type="text/event-stream",
+                                 headers={"x-veil-masked": str(sum(counts.values()))})
 
     return app
 

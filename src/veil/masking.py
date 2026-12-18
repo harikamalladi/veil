@@ -270,6 +270,13 @@ class RestoreReport:
     unknown: list[str] = field(default_factory=list)   # stand-in-like text with no real value behind it
 
 
+def _restore_pattern(mapping: Mapping) -> tuple[re.Pattern, list[str]]:
+    """One combined pattern for all of this request's stand-ins (longest first), and the stand-in per group."""
+    keys = sorted(mapping.to_real, key=len, reverse=True)
+    alts = [f"(?P<g{i}>{_pattern_for(k, mapping.labels[k])})" for i, k in enumerate(keys)]
+    return re.compile(_EDGE_BEFORE + "(?:" + "|".join(alts) + ")" + _EDGE_AFTER), keys
+
+
 def restore(text: str, mapping: Mapping) -> tuple[str, RestoreReport]:
     """Put the real values back, tolerating the small changes LLMs make to stand-ins.
 
@@ -278,9 +285,7 @@ def restore(text: str, mapping: Mapping) -> tuple[str, RestoreReport]:
     and listed in the report, never silently guessed."""
     report = RestoreReport()
     if mapping.to_real:
-        keys = sorted(mapping.to_real, key=len, reverse=True)
-        alts = [f"(?P<g{i}>{_pattern_for(k, mapping.labels[k])})" for i, k in enumerate(keys)]
-        pattern = re.compile(_EDGE_BEFORE + "(?:" + "|".join(alts) + ")" + _EDGE_AFTER)
+        pattern, keys = _restore_pattern(mapping)
 
         def put_back(m: re.Match) -> str:
             report.restored += 1
@@ -288,3 +293,70 @@ def restore(text: str, mapping: Mapping) -> tuple[str, RestoreReport]:
         text = pattern.sub(put_back, text)
     report.unknown = [m.group(0) for m in _LOOKS_LIKE_STAND_IN.finditer(text)]
     return text, report
+
+
+# ---------- restoring a streamed reply (Day 3 step 4, D-022) ----------
+
+class StreamRestorer:
+    """Restores a reply that arrives in pieces, where a stand-in can be split across pieces ("Pers" + "on_12").
+
+    It holds back the last `hold` characters of what has arrived: longer than any written form of any stand-in
+    in this request, so a stand-in can never be cut in two. Everything before that is restored and sent on.
+    A match that crosses the cut moves the cut back to its start. The text just before the held part is kept
+    as context, so the "not inside a longer word" checks see the same characters they would in the full text.
+    feed() returns the text that is safe to send now; flush() returns the rest at the end.
+    The output, joined, is exactly restore(full reply) (tested for every split point)."""
+
+    CONTEXT = 1                        # characters of already-sent text the edge checks need to see
+
+    def __init__(self, mapping: Mapping):
+        self.mapping = mapping
+        self.buf = ""                  # received but not yet sent
+        self.ctx = ""                  # the last characters already sent (raw), for the edge checks
+        self.sent: list[str] = []
+        self.restored = 0
+        if mapping.to_real:
+            self.pattern, self.keys = _restore_pattern(mapping)
+            # worst case: a separator between every character, plus a country code or escape
+            self.hold = 2 * max(len(k) for k in mapping.to_real) + 8
+        else:
+            self.pattern, self.hold = None, 0
+
+    def feed(self, piece: str) -> str:
+        self.buf += piece
+        return self._release(final=False)
+
+    def flush(self) -> str:
+        return self._release(final=True)
+
+    def report(self) -> RestoreReport:
+        text = "".join(self.sent)
+        return RestoreReport(self.restored, [m.group(0) for m in _LOOKS_LIKE_STAND_IN.finditer(text)])
+
+    def _release(self, final: bool) -> str:
+        if self.pattern is None:
+            out, self.buf = self.buf, ""
+            self.sent.append(out)
+            return out
+        cut = len(self.buf) if final else len(self.buf) - self.hold
+        if cut <= 0:
+            return ""
+        text, base = self.ctx + self.buf, len(self.ctx)
+        out, pos = [], base
+        for m in self.pattern.finditer(text, base):
+            if m.start() >= base + cut:
+                break
+            if m.end() > base + cut:            # a stand-in crosses the cut: keep all of it for next time
+                cut = m.start() - base
+                break
+            out.append(text[pos:m.start()])
+            out.append(self.mapping.to_real[self.keys[int(m.lastgroup[1:])]])
+            self.restored += 1
+            pos = m.end()
+        out.append(text[pos:base + cut])
+        released = text[base:base + cut]
+        self.ctx = (self.ctx + released)[-self.CONTEXT:]
+        self.buf = self.buf[cut:]
+        result = "".join(out)
+        self.sent.append(result)
+        return result
