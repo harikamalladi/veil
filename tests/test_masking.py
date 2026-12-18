@@ -58,8 +58,19 @@ def test_number_fakes_keep_the_shape_and_pass_checksums():
 
 
 def test_fakes_do_not_depend_on_the_real_digits():
-    """Two different real cards in the same position get the same fake: nothing of the real value leaks."""
-    assert make_stand_in("CARD_NUMBER", 1, "4111 1111 1111 1111") == make_stand_in("CARD_NUMBER", 1, "4999 2222 3333 4444")
+    """Two different real cards in the same position get the same fake apart from the kept last 4 (D-021):
+    nothing else of the real value leaks."""
+    a = make_stand_in("CARD_NUMBER", 1, "4111 1111 1111 1111")
+    b = make_stand_in("CARD_NUMBER", 1, "4999 2222 3333 1111")
+    assert a == b
+
+
+def test_card_and_account_fakes_keep_the_real_last_4_digits():
+    card = make_stand_in("CARD_NUMBER", 1, "5105 1051 0510 5100")
+    assert card.endswith("5100") and card != "5105 1051 0510 5100" and luhn_valid(digits_only(card))
+    assert make_stand_in("BANK_ACCOUNT", 1, "50100234567812").endswith("7812")
+    aadhaar = make_stand_in("AADHAAR", 1, "2345 6789 0124")
+    assert not aadhaar.endswith("0124")        # Aadhaar stays fully fake: its last 4 are used for verification
 
 
 def test_switched_off_label_passes_through_unchanged():

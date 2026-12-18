@@ -388,3 +388,15 @@ add a new entry that says it replaces the old one.
   - Response headers `x-veil-masked` and `x-veil-restored` say how many values were replaced and put back.
 - **Evidence:** 12 tests with a fake detector and a fake Gemini (it never receives a real value; errors, access key, history, list content, switches). One real call with the official `openai` Python client (only `base_url` changed) to `gemini-3.5-flash-lite`: 6 values masked, the reply came back with 10 values restored, and the server log contains none of the real values.
 - **Found in the real call:** Gemini wrote "card ending in 2351", the last 4 digits of the **fake** card; the restorer cannot map a fragment, so the user saw wrong digits. Options are discussed with the user before changing anything (keep the real last 4 digits in card/account fakes, which the test-set guidelines already treat as not sensitive, or leave it).
+
+## D-021: Card and bank-account fakes keep the real last 4 digits (changes D-018)
+- **Date:** 2026-12-18
+- **Status:** accepted (chosen by the user)
+- **Context:** In the first real call (D-020), Gemini wrote "card ending in 2351", the last 4 digits of the *fake* card. The restorer only puts back whole stand-ins, so the user saw wrong digits.
+- **Options considered:**
+  - *Keep the real last 4 digits in card and bank-account fakes:* replies that quote "ending in XXXX" are right. Gemini sees the real last 4 digits, which the test-set guidelines already treat as not sensitive on their own (banks print them on statements and receipts).
+  - *Leave fakes fully fake:* nothing real reaches Gemini, but any "ending in XXXX" in a reply shows the fake's digits.
+  - *Map fragments back in the restorer* (fake last 4 → real last 4): fragile; four digits can easily appear elsewhere in a reply.
+- **Decision:** card and bank-account fakes keep the real last 4 digits; everything else stays random. Cards still keep the network digit and pass Luhn (one middle digit is chosen to make the checksum work). **Aadhaar stays fully fake**, because its last 4 digits are used for identity verification in India.
+- **Evidence:** the same real request now gives "debit card ending in 5100" (the real card ends in 5100); Gemini received `5897 0203 5551 5100`. Tests check the last 4 are kept, Luhn still passes and Aadhaar is unaffected.
+- **Consequences:** D-018's rule "fakes are never made from the real digits" now has this one exception.

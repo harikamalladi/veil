@@ -12,7 +12,8 @@ Rules:
   - Name-like values get a readable stand-in (Person_1, Org_1, ...). Number-like values get a fake
     with the same shape (length, spaces, dashes), so the LLM can still treat it as that kind of number.
     Cards and Aadhaar fakes pass their checksums. Fakes are made from a fixed seed per (label, number),
-    never from the real digits, so they reveal nothing about the real value.
+    not from the real digits. One exception (D-021): card and bank-account fakes keep the real LAST 4
+    digits, so "card ending in 5100" in a reply is right; the last 4 alone are not treated as sensitive.
   - Every label has a switch (D-011). A switched-off label is still detected but left as it is.
 """
 
@@ -24,7 +25,7 @@ import string
 from dataclasses import dataclass, field
 
 from veil.labels import LABEL_NAMES
-from veil.rules.checksums import luhn_check_digit, verhoeff_check_digit
+from veil.rules.checksums import luhn_valid, verhoeff_check_digit
 from veil.spans import Span
 
 # Name-like labels: readable stand-ins "<Prefix>_<n>".
@@ -100,10 +101,17 @@ def make_stand_in(label: str, n: int, real: str) -> str:
         block = ["192.0.2", "198.51.100", "203.0.113"][(n - 1) // 254 % 3]   # documentation ranges
         return f"{block}.{(n - 1) % 254 + 1}"
     if label == "CARD_NUMBER":
-        pos = _digit_positions(real)
-        if len(pos) >= 2:
-            body = real[pos[0]] + "".join(rng.choice(string.digits) for _ in range(len(pos) - 2))  # keep the network digit
-            return _set_digits(real, body + luhn_check_digit(body))
+        digits = [real[i] for i in _digit_positions(real)]
+        if len(digits) >= 9:
+            # keep the network digit (first) and the real last 4; random in between; then fix one middle digit
+            # so the whole number passes Luhn (any one digit can be chosen to make the Luhn sum work)
+            fake = [digits[0]] + [rng.choice(string.digits) for _ in digits[1:-4]] + digits[-4:]
+            fix = len(fake) - 5
+            for d in string.digits:
+                fake[fix] = d
+                if luhn_valid("".join(fake)):
+                    break
+            return _set_digits(real, "".join(fake))
     if label == "AADHAAR":
         pos = _digit_positions(real)
         if len(pos) == 12:
@@ -120,8 +128,11 @@ def make_stand_in(label: str, n: int, real: str) -> str:
         return _same_shape(real, rng, keep)
     if label == "PAN" and len(real) == 10:
         return _same_shape(real, rng, keep={3})                # the 4th letter says the holder type (P = person)
-    if label == "BANK_ACCOUNT" and re.match(r"[A-Z]{2}\d{2}", real):
-        return _same_shape(real, rng, keep={0, 1})             # IBAN: keep the country code
+    if label == "BANK_ACCOUNT":
+        keep = set(_digit_positions(real)[-4:])                # the real last 4 digits (D-021)
+        if re.match(r"[A-Z]{2}\d{2}", real):
+            keep |= {0, 1}                                     # IBAN: keep the country code
+        return _same_shape(real, rng, keep=keep)
     return _same_shape(real, rng)                              # passports, account numbers, anything else
 
 
