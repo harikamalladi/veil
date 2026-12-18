@@ -37,9 +37,21 @@ def _presidio() -> Callable[[str], list[Span]]:
     return PresidioDetector().detect
 
 
+def _model() -> Callable[[str], list[Span]]:
+    from veil.detector import ModelDetector                  # the fine-tuned DeBERTa (models/checkpoints/best)
+    return ModelDetector().detect
+
+
+def _combined() -> Callable[[str], list[Span]]:
+    from veil.detector import CombinedDetector               # model + rules (D-017)
+    return CombinedDetector().detect
+
+
 DETECTORS: dict[str, Callable[[], Callable[[str], list[Span]]]] = {
     "rules": _rules,
     "presidio": _presidio,
+    "model": _model,
+    "combined": _combined,
 }
 
 

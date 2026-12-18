@@ -315,3 +315,26 @@ add a new entry that says it replaces the old one.
 - **Why one pass:** it fits the plan's 2–3 hours on this Mac; the Indian data is already repeated 3 times inside that pass. If the Indian labels are still weak afterwards, a second pass is the first thing to try.
 - **Consequences:** Checkpoints (about 550 MB each) live in `models/checkpoints/` (git-ignored). The run can be resumed from `last` if it stops.
 - **Full run result (2026-12-17):** 3,228 steps (1 pass). The run paused once: the Mac was on battery (9%), so it was stopped at the step-800 checkpoint and resumed on mains power. The first resume failed because `uv run` tried to re-check a package download while the Mac had no internet yet; `uv run --no-sync` skips that check. Validation F1: 0.940 (step 800) → 0.952 (1,600) → 0.959 (2,400) → **0.959 (3,200, best, kept)**; precision 0.945, recall 0.973. Recall on the Indian (Gemini) validation documents 0.917, on Nemotron 0.984. Per label: EMAIL 1.00, PHONE 0.99, CARD 0.99, IP 0.98, UPI 0.98, PERSON 0.98, PAN 0.97, BANK 0.97, DOB 0.97, OTHER_ID 0.96, ADDRESS 0.93, AADHAAR 0.93, PASSWORD 0.92, API_KEY 0.91, ORG 0.90, **PASSPORT 0.78** (fewest examples). The best checkpoint is `models/checkpoints/best` (547 MB, git-ignored).
+
+## D-017: The combined detector (model + rules) and its first score on the frozen test set
+- **Date:** 2026-12-18
+- **Status:** accepted
+- **Context:** Day 2 step 5. The trained model (D-016) becomes a detector like the rules and Presidio, is combined with the rules as PLAN.md describes, and both are scored on the frozen test set (D-012).
+- **Decision:**
+  - `ModelDetector` (`src/veil/detector.py`): text → 256-token windows (64 overlap) → most likely tag per token → character spans; spans from overlapping windows are merged, longest first.
+  - `combine(model, rules)`:
+    1. A rule span confirmed by a checksum (Aadhaar: Verhoeff; card: Luhn) beats any span it **covers**, so the model's label for the same digits is replaced (e.g. BANK_ACCOUNT → AADHAAR).
+    2. Otherwise all spans compete on length. A span that loses but sticks out past the winner stretches the winner. **The combination never hides less than either detector alone** (tested).
+  - **Found through the test set, recorded openly:** the first version let a checksum span always win, so a card number found *inside* a UPI ID (`ccpay.5555555555554444@kestrel`) cut the model's correct, longer UPI span short and exposed the rest. That breaks a principle that holds without looking at any data (combining must never mask less), so it was fixed. Scores before the fix: combined doc_leak 0.260, UPI item leak 0.045. After: 0.253 and 0.000. No other change was made because of test-set results.
+- **Results on the frozen test set (150 documents, 804 items):**
+
+  | | rules | Presidio | model | **combined** |
+  |---|---|---|---|---|
+  | documents leaking at least one item | 0.840 | 0.740 | 0.253 | **0.253** |
+  | items leaked | 0.653 | 0.294 | 0.067 | **0.066** |
+  | normal text masked by mistake | 0.001 | 0.137 | 0.013 | **0.014** |
+  | exact-match F1 | 0.510 | 0.413 | 0.826 | **0.847** |
+
+- **What still leaks (53 items, 34 fully, 19 partly):** organisation names that look like ordinary words (`Kitebox Games`, `SBI`, `RBI`; 20 items), usernames and handles (`sidrao-dev`, `zqureshi`), short PINs and CVVs (`902`, `4821`), names in CAPITALS (`PRIYANKA DESHMUKH`) or single short names (`Kunal`, `Pappu`), foreign IBANs, a lower-case address.
+- **Why the test-set score is lower than validation (F1 0.85 vs 0.96):** the validation documents were written in the same styles as the training data; the test set was written separately (D-004). The gap measures how well the skill transfers to new writing.
+- **Consequences:** These weaknesses are noted, not fixed against the test set. Improving them would need new training data aimed at those *kinds* of text (capitals, handles, short codes), and any such change must be reported as having been guided by test-set errors.
