@@ -47,11 +47,17 @@ def _combined() -> Callable[[str], list[Span]]:
     return CombinedDetector().detect
 
 
+def _gemini() -> Callable[[str], list[Span]]:
+    from veil.baselines.gemini import GeminiDetector        # asks Gemini (free tier: cached, rate-limited; D-023)
+    return GeminiDetector().detect
+
+
 DETECTORS: dict[str, Callable[[], Callable[[str], list[Span]]]] = {
     "rules": _rules,
     "presidio": _presidio,
     "model": _model,
     "combined": _combined,
+    "gemini": _gemini,
 }
 
 
@@ -63,12 +69,17 @@ def run(name: str) -> None:
         raise SystemExit("the test set does not match its recorded fingerprint (D-012); refusing to score")
 
     detect = DETECTORS[name]()
+    owner = getattr(detect, "__self__", None)
+    if hasattr(owner, "prefetch"):                 # detectors that call an API fetch everything first, in batches
+        owner.prefetch([d.text for d in docs])
     start = time.perf_counter()
     preds = [detect(d.text) for d in docs]
     seconds = time.perf_counter() - start
 
     report = evaluate([d.text for d in docs], [d.spans for d in docs], preds)
     print(f"\n=== {name} on {len(docs)} test documents ({seconds:.1f} s) ===\n")
+    if getattr(owner, "missing_values", 0):
+        print(f"values the detector returned that do not occur in the text: {owner.missing_values}\n")
     print(format_table(report, list(LABEL_NAMES)))
 
     RESULTS.mkdir(parents=True, exist_ok=True)
@@ -97,7 +108,8 @@ def main():
     args = ap.parse_args()
     if not args.all and not args.detector:
         ap.error("name a detector or use --all")
-    for name in (sorted(DETECTORS) if args.all else [args.detector]):
+    # --all skips "gemini": it calls the API; name it explicitly (its replies are cached after the first run).
+    for name in ([n for n in sorted(DETECTORS) if n != "gemini"] if args.all else [args.detector]):
         run(name)
 
 

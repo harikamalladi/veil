@@ -1,0 +1,198 @@
+{
+  "detector": "gemini",
+  "date": "2026-12-18",
+  "testset_sha256": "1d6042536071f3d4de533f422b4d5bfb4d3c53ccd41f308380c66d6601171153",
+  "documents": 150,
+  "seconds": 0.05,
+  "doc_leak": 0.09333333333333334,
+  "over_mask": 0.004678329411097564,
+  "per_label": {
+    "AADHAAR": {
+      "gold": 22,
+      "pred": 22,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "precision_partial": 1.0,
+      "recall_partial": 1.0,
+      "char_leak": 0.0,
+      "item_leak": 0.0
+    },
+    "ADDRESS": {
+      "gold": 32,
+      "pred": 32,
+      "precision": 0.96875,
+      "recall": 0.96875,
+      "f1": 0.96875,
+      "precision_partial": 1.0,
+      "recall_partial": 1.0,
+      "char_leak": 0.0,
+      "item_leak": 0.0
+    },
+    "ALL": {
+      "gold": 804,
+      "pred": 795,
+      "precision": 0.9761006289308176,
+      "recall": 0.9651741293532339,
+      "f1": 0.9706066291432145,
+      "precision_partial": 0.9886792452830189,
+      "recall_partial": 0.9776119402985075,
+      "char_leak": 0.015587734241908006,
+      "item_leak": 0.021144278606965175
+    },
+    "API_KEY": {
+      "gold": 22,
+      "pred": 22,
+      "precision": 0.9545454545454546,
+      "recall": 0.9545454545454546,
+      "f1": 0.9545454545454546,
+      "precision_partial": 1.0,
+      "recall_partial": 1.0,
+      "char_leak": 0.0,
+      "item_leak": 0.0
+    },
+    "BANK_ACCOUNT": {
+      "gold": 25,
+      "pred": 24,
+      "precision": 1.0,
+      "recall": 0.96,
+      "f1": 0.9795918367346939,
+      "precision_partial": 1.0,
+      "recall_partial": 0.96,
+      "char_leak": 0.0377906976744186,
+      "item_leak": 0.04
+    },
+    "CARD_NUMBER": {
+      "gold": 19,
+      "pred": 19,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "precision_partial": 1.0,
+      "recall_partial": 1.0,
+      "char_leak": 0.0,
+      "item_leak": 0.0
+    },
+    "DOB": {
+      "gold": 29,
+      "pred": 29,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "precision_partial": 1.0,
+      "recall_partial": 1.0,
+      "char_leak": 0.0,
+      "item_leak": 0.0
+    },
+    "EMAIL": {
+      "gold": 56,
+      "pred": 56,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "precision_partial": 1.0,
+      "recall_partial": 1.0,
+      "char_leak": 0.0,
+      "item_leak": 0.0
+    },
+    "IP_ADDRESS": {
+      "gold": 25,
+      "pred": 25,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "precision_partial": 1.0,
+      "recall_partial": 1.0,
+      "char_leak": 0.0,
+      "item_leak": 0.0
+    },
+    "ORG": {
+      "gold": 104,
+      "pred": 98,
+      "precision": 0.9285714285714286,
+      "recall": 0.875,
+      "f1": 0.900990099009901,
+      "precision_partial": 0.9897959183673469,
+      "recall_partial": 0.9326923076923077,
+      "char_leak": 0.03407682775712516,
+      "item_leak": 0.057692307692307696
+    },
+    "OTHER_ID": {
+      "gold": 69,
+      "pred": 70,
+      "precision": 0.8714285714285714,
+      "recall": 0.8840579710144928,
+      "f1": 0.8776978417266188,
+      "precision_partial": 0.8857142857142857,
+      "recall_partial": 0.8985507246376812,
+      "char_leak": 0.12613784135240572,
+      "item_leak": 0.10144927536231885
+    },
+    "PAN": {
+      "gold": 23,
+      "pred": 23,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "precision_partial": 1.0,
+      "recall_partial": 1.0,
+      "char_leak": 0.0,
+      "item_leak": 0.0
+    },
+    "PASSPORT": {
+      "gold": 20,
+      "pred": 20,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "precision_partial": 1.0,
+      "recall_partial": 1.0,
+      "char_leak": 0.0,
+      "item_leak": 0.0
+    },
+    "PASSWORD": {
+      "gold": 26,
+      "pred": 26,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "precision_partial": 1.0,
+      "recall_partial": 1.0,
+      "char_leak": 0.0,
+      "item_leak": 0.0
+    },
+    "PERSON": {
+      "gold": 242,
+      "pred": 239,
+      "precision": 0.99581589958159,
+      "recall": 0.9834710743801653,
+      "f1": 0.9896049896049897,
+      "precision_partial": 1.0,
+      "recall_partial": 0.987603305785124,
+      "char_leak": 0.00796107916850951,
+      "item_leak": 0.012396694214876033
+    },
+    "PHONE": {
+      "gold": 68,
+      "pred": 68,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "precision_partial": 1.0,
+      "recall_partial": 1.0,
+      "char_leak": 0.0,
+      "item_leak": 0.0
+    },
+    "UPI_ID": {
+      "gold": 22,
+      "pred": 22,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "precision_partial": 1.0,
+      "recall_partial": 1.0,
+      "char_leak": 0.0,
+      "item_leak": 0.0
+    }
+  }
+}

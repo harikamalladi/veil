@@ -35,3 +35,26 @@ LABELS: tuple[Label, ...] = (
 
 LABEL_NAMES: tuple[str, ...] = tuple(label.name for label in LABELS)
 BY_NAME: dict[str, Label] = {label.name: label for label in LABELS}
+
+
+# Short definitions for LLM prompts (the Gemini training-data generator and the Gemini detector).
+LABEL_GUIDE = """\
+PERSON: people's names (full or partial). Not job titles, not famous people used as examples.
+ORG: named companies, banks, hospitals, schools, government offices. Not products (Google Pay, Excel).
+ADDRESS: a street address with the city/state/PIN next to it, as one tag. Not a city on its own.
+PHONE: phone or fax numbers, including +91 and toll-free numbers. Not short codes like 100 or 1930.
+EMAIL: every email address, including company, support, alert and no-reply addresses.
+DOB: dates of birth only. Other dates (meetings, deadlines, expiry) are NOT tagged.
+BANK_ACCOUNT: bank or loan account numbers, IBANs. Not IFSC, SWIFT or MICR codes.
+CARD_NUMBER: full debit/credit card numbers. Not expiry dates. A CVV is PASSWORD.
+AADHAAR: 12-digit Aadhaar numbers. Not masked ones like XXXX XXXX 1234.
+PAN: PAN numbers (5 letters, 4 digits, 1 letter).
+UPI_ID: UPI addresses like name@okhdfc.
+PASSPORT: passport numbers.
+IP_ADDRESS: IPv4 or IPv6 addresses.
+API_KEY: API keys, tokens, session IDs, secrets: the value only, not the variable name.
+PASSWORD: passwords, PINs, OTPs, CVVs, door codes: the value only.
+OTHER_ID: IDs pointing to a person or their account: customer/employee/policy/member ID, username, roll number,
+  patient ID (UHID/MRN), vehicle registration, driving licence, voter ID, device serial, MAC address.
+NOT tagged: order/invoice/ticket/claim/transaction numbers, UTR, PNR, cheque numbers, IFSC, GSTIN,
+  amounts of money, ordinary dates, cities alone, last 4 digits alone, already-masked values, placeholders."""

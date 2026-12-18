@@ -415,3 +415,18 @@ add a new entry that says it replaces the old one.
   - Not supported yet: restoring tool-call arguments in a *streamed* reply (passed on unrestored, with a warning in the log). Non-streamed tool calls are restored.
 - **Evidence:** tests check that the streamed output equals restoring the full reply at every split into two pieces, character by character and with 300 random splits; that what has been sent is at every moment the beginning of the correct final text (so half a stand-in can never go out); and server tests with a fake streaming Gemini for piece sizes 1, 2, 3, 7 and 50, an error before streaming, and a broken stream. One real streaming call through the `openai` client: 4 pieces, first after about 1 s, 5 values restored, no stand-ins left.
 - **Consequences:** The reply reaches the user a few dozen characters later than it would without Veil; with Gemini's large pieces the delay is barely noticeable.
+
+## D-023: Gemini as a detector (the "just ask an LLM" baseline)
+- **Date:** 2026-12-18
+- **Status:** accepted
+- **Context:** Day 3 step 5: the 4th competitor on the frozen test set. All test values are fake, so sending them to Gemini is allowed; asking an LLM to find values trains nothing, so the test set stays fair.
+- **Decision:**
+  - `src/veil/baselines/gemini.py`: `gemini-3.5-flash` (the strongest model the free tier allows for 15 requests a day), temperature 0, JSON output with a fixed schema. The prompt gives the same label definitions as the training-data generator (`veil.labels.LABEL_GUIDE`, moved there unchanged).
+  - Gemini returns values, not positions (LLMs count characters badly); every whole occurrence of each value becomes a span. Values that do not occur in the text are counted (this run: 0).
+  - 10 documents per request, one request every 10 s at most, replies cached per document fingerprint in `data/cache/gemini_detect/`, retries for per-minute limits and server errors, a plain stop on the daily limit. `evaluate.py --all` skips Gemini; `evaluate.py gemini` uses the cache.
+- **Result (15 requests, about 40 s each, so about 4 s per document):** F1 **0.971**, items leaked **0.021**, documents leaking **0.093**, over-masking 0.005. It beats our combined detector (F1 0.847, items leaked 0.066, documents leaking 0.253) on every label; its weakest are OTHER_ID (F1 0.88) and ORG (0.90).
+- **How to read this honestly:**
+  - Gemini 3.5 Flash is an LLM many thousands of times larger than DeBERTa-v3-small (141M weights).
+  - The test set was written by an LLM (Claude). LLM-written text may be easier for another LLM than real human writing; this may flatter Gemini.
+  - **It cannot replace Veil's detector:** to find what to hide from the LLM, it sends everything to the LLM first, which is exactly what Veil exists to prevent. It is also about 150 times slower per document (about 4 s vs about 25 ms) and limited to about 20 requests a day on the free tier.
+  - What it does show: our small model leaves room for improvement (names in capitals, usernames, organisation names). A possible later step is to use an LLM as a "teacher" to label **new** text (never the test set) for more training data.
