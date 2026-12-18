@@ -338,3 +338,21 @@ add a new entry that says it replaces the old one.
 - **What still leaks (53 items, 34 fully, 19 partly):** organisation names that look like ordinary words (`Kitebox Games`, `SBI`, `RBI`; 20 items), usernames and handles (`sidrao-dev`, `zqureshi`), short PINs and CVVs (`902`, `4821`), names in CAPITALS (`PRIYANKA DESHMUKH`) or single short names (`Kunal`, `Pappu`), foreign IBANs, a lower-case address.
 - **Why the test-set score is lower than validation (F1 0.85 vs 0.96):** the validation documents were written in the same styles as the training data; the test set was written separately (D-004). The gap measures how well the skill transfers to new writing.
 - **Consequences:** These weaknesses are noted, not fixed against the test set. Improving them would need new training data aimed at those *kinds* of text (capitals, handles, short codes), and any such change must be reported as having been guided by test-set errors.
+
+## D-018: How values are replaced (stand-ins) and kept consistent
+- **Date:** 2026-12-18
+- **Status:** accepted
+- **Context:** Day 3 step 1, the masker (`src/veil/masking.py`). Detected values must be replaced before text goes to Gemini, in a way that (a) Gemini can still work with, (b) can be put back in the reply, (c) stays the same across the turns of a conversation although the gateway stores nothing.
+- **Options considered:**
+  - *One placeholder for everything* (`[REDACTED]`): the LLM cannot tell two people apart, and nothing can be put back.
+  - *Numbered tags for everything* (`[CARD_1]`): clear, but the LLM no longer sees a card-shaped number, so a question like "is this card number valid?" stops making sense.
+  - *Readable stand-ins for names, same-shape fakes for numbers* (chosen).
+- **Decision:**
+  - Name-like labels get `<Prefix>_<n>`: Person_1, Org_1, Address_1, DOB_1, API_KEY_1, PASSWORD_1, ID_1 (OTHER_ID).
+  - Emails become `email<n>@example.com`, UPI IDs `upi<n>@okexample`, IP addresses addresses from the documentation ranges (192.0.2.x, 2001:db8::x).
+  - Numbers keep their shape (length, spaces, dashes): cards keep their first (network) digit and pass Luhn; Aadhaar fakes pass Verhoeff; phones keep the country code and the first digit; PANs keep the holder-type letter; IBANs keep the country code. Every fake is made from a fixed seed per (label, n), **never from the real digits**, so it reveals nothing about the real value.
+  - The same real value gets the same stand-in everywhere. Stand-ins are numbered by first appearance, going through the messages in order; because clients resend the whole conversation each turn, the numbering is the same every turn without any stored state.
+  - **A value detected anywhere is hidden everywhere:** every other whole-word occurrence of a detected value (4+ characters) is masked too, even where the detector missed it. Values under 4 characters (PINs) are not swept, and a match inside a longer word, email or number (`9021` in `9021.50`) is skipped.
+  - Switched-off labels (D-011, `VEIL_DONT_MASK=ORG,DOB`) are detected but left unchanged; an unknown label name is an error.
+- **Known trade-off:** if a user literally types a stand-in such as "Person_1", it is not avoided (avoiding it would shift the numbering of earlier messages), so the reply may show a real name there.
+- **Consequences:** The restorer must recognise stand-ins even when the LLM changes them a little (case, spacing, digits regrouped): Day 3 step 2.

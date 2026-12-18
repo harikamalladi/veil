@@ -1,0 +1,125 @@
+"""Masker tests (D-011, D-018): consistent stand-ins, safe fakes, switches, and exact round trips."""
+
+import random
+import re
+from pathlib import Path
+
+import pytest
+
+from veil.labels import LABEL_NAMES
+from veil.masking import MaskSettings, make_stand_in, mask_texts, restore_exact
+from veil.rules.checksums import digits_only, luhn_valid, verhoeff_valid
+from veil.spans import Span
+
+
+def spans_for(text: str, items: list[tuple[str, str]]) -> list[Span]:
+    """Mark every occurrence of each (value, label) in text."""
+    out = []
+    for value, label in items:
+        out += [Span(m.start(), m.end(), label) for m in re.finditer(re.escape(value), text)]
+    return out
+
+
+ALL_ON = MaskSettings()
+
+
+def test_same_value_same_stand_in_across_messages():
+    msgs = ["I'm Ravi Kumar from Kestrel Bank.", "Ravi Kumar again. Please email Meera.", "Meera and Ravi Kumar"]
+    items = [("Ravi Kumar", "PERSON"), ("Kestrel Bank", "ORG"), ("Meera", "PERSON")]
+    masked, mapping = mask_texts(msgs, [spans_for(m, items) for m in msgs], ALL_ON)
+    assert masked == ["I'm Person_1 from Org_1.", "Person_1 again. Please email Person_2.", "Person_2 and Person_1"]
+    assert mapping.to_real == {"Person_1": "Ravi Kumar", "Org_1": "Kestrel Bank", "Person_2": "Meera"}
+
+
+def test_numbering_is_stable_when_the_conversation_grows():
+    """The gateway stores nothing: turn 2 re-masks the whole history and must reuse turn 1's stand-ins."""
+    items = [("Ravi", "PERSON"), ("Meera", "PERSON")]
+    turn1 = ["Ravi called."]
+    turn2 = ["Ravi called.", "Ravi? Never heard of him.", "Meera wants to know."]
+    m1, _ = mask_texts(turn1, [spans_for(m, items) for m in turn1], ALL_ON)
+    m2, _ = mask_texts(turn2, [spans_for(m, items) for m in turn2], ALL_ON)
+    assert m2[0] == m1[0] == "Person_1 called."
+    assert m2[2] == "Person_2 wants to know."
+
+
+def test_number_fakes_keep_the_shape_and_pass_checksums():
+    real_card, real_aadhaar = "4111 1111 1111 1111", "2345-6789-0124"
+    card = make_stand_in("CARD_NUMBER", 1, real_card)
+    aadhaar = make_stand_in("AADHAAR", 1, real_aadhaar)
+    assert re.fullmatch(r"4\d{3} \d{4} \d{4} \d{4}", card) and luhn_valid(digits_only(card)) and card != real_card
+    assert re.fullmatch(r"[2-9]\d{3}-\d{4}-\d{4}", aadhaar) and verhoeff_valid(digits_only(aadhaar))
+    phone = make_stand_in("PHONE", 1, "+91 98765 43210")
+    assert re.fullmatch(r"\+91 9\d{4} \d{5}", phone) and phone != "+91 98765 43210"
+    pan = make_stand_in("PAN", 1, "ABCPE1234F")
+    assert re.fullmatch(r"[A-Z]{3}P[A-Z]\d{4}[A-Z]", pan)
+    assert make_stand_in("IP_ADDRESS", 1, "10.1.2.3") == "192.0.2.1"
+    assert make_stand_in("IP_ADDRESS", 1, "fe80::1") == "2001:db8::1"
+    assert make_stand_in("EMAIL", 3, "a@b.com") == "email3@example.com"
+
+
+def test_fakes_do_not_depend_on_the_real_digits():
+    """Two different real cards in the same position get the same fake: nothing of the real value leaks."""
+    assert make_stand_in("CARD_NUMBER", 1, "4111 1111 1111 1111") == make_stand_in("CARD_NUMBER", 1, "4999 2222 3333 4444")
+
+
+def test_switched_off_label_passes_through_unchanged():
+    msg = ["Ravi Kumar works at Kestrel Bank."]
+    items = [("Ravi Kumar", "PERSON"), ("Kestrel Bank", "ORG")]
+    settings = MaskSettings(masked=frozenset(LABEL_NAMES) - {"ORG"})
+    masked, mapping = mask_texts(msg, [spans_for(msg[0], items)], settings)
+    assert masked == ["Person_1 works at Kestrel Bank."]
+    assert "Kestrel Bank" not in mapping.to_stand_in
+
+
+def test_settings_from_environment(monkeypatch):
+    monkeypatch.setenv("VEIL_DONT_MASK", "org, dob")
+    s = MaskSettings.from_env()
+    assert s.unmasked == ["ORG", "DOB"]
+    monkeypatch.setenv("VEIL_DONT_MASK", "ORG,NAMES")
+    with pytest.raises(ValueError, match="NAMES"):
+        MaskSettings.from_env()
+    monkeypatch.delenv("VEIL_DONT_MASK")
+    assert MaskSettings.from_env().unmasked == []
+
+
+def test_restore_does_not_confuse_person_1_and_person_10():
+    msgs = [" ".join(f"N{i}x" for i in range(1, 12))]
+    items = [(f"N{i}x", "PERSON") for i in range(1, 12)]
+    masked, mapping = mask_texts(msgs, [spans_for(msgs[0], items)], ALL_ON)
+    assert "Person_10" in masked[0] and "Person_1 " in masked[0]
+    assert restore_exact(masked[0], mapping) == msgs[0]
+
+
+def test_round_trip_on_the_generated_documents():
+    """Mask then restore 300 real-looking documents: every one must come back exactly."""
+    from veil.testset import load
+    path = Path("data/generated/gemini_indian.jsonl")
+    if not path.exists():
+        pytest.skip("generated data not built")
+    docs = random.Random(1).sample(load(path), 300)
+    for d in docs:
+        masked, mapping = mask_texts([d.text], [d.spans], ALL_ON)
+        assert restore_exact(masked[0], mapping) == d.text, d.id
+
+
+def test_masked_text_contains_no_masked_value():
+    from veil.testset import load
+    path = Path("data/generated/gemini_indian.jsonl")
+    if not path.exists():
+        pytest.skip("generated data not built")
+    leaks = 0
+    for d in random.Random(2).sample(load(path), 300):
+        masked, mapping = mask_texts([d.text], [d.spans], ALL_ON)
+        for real in mapping.to_stand_in:
+            if len(real) >= 4 and re.search(r"(?<![\w])" + re.escape(real) + r"(?![\w])", masked[0]):
+                leaks += 1
+    assert leaks == 0
+
+
+def test_a_value_detected_once_is_hidden_everywhere():
+    msgs = ["Agreement between Gulab Mansukhani and the bank.", "Signed: *Gulab Mansukhani*  PIN 9021, amount 9021.50"]
+    spans = [spans_for(msgs[0], [("Gulab Mansukhani", "PERSON")]), spans_for(msgs[1], [("9021", "PASSWORD")])[:1]]
+    masked, _ = mask_texts(msgs, spans, ALL_ON)
+    assert masked[0] == "Agreement between Person_1 and the bank."
+    assert masked[1].startswith("Signed: *Person_1*  PIN PASSWORD_1")
+    assert masked[1].endswith("amount 9021.50")      # "9021" inside an amount is part of a longer number: left alone

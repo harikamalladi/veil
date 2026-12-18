@@ -1,0 +1,210 @@
+"""Masking and restoring (Day 3 steps 1-2, decisions D-011 and D-018).
+
+mask:    "Hi, I'm Ravi Kumar, card 4111 1111 1111 1111"
+      -> "Hi, I'm Person_1, card 4385 2091 7730 6412"    (sent to the LLM)
+restore: the LLM's reply with stand-ins -> the same reply with the real values back.
+
+Rules:
+  - The same real value always gets the same stand-in, across every message of a conversation.
+    Messages are masked in order and stand-ins are numbered by first appearance, so as long as the
+    client resends the conversation (as OpenAI-style clients do), Person_1 stays Person_1 without
+    the gateway storing anything.
+  - Name-like values get a readable stand-in (Person_1, Org_1, ...). Number-like values get a fake
+    with the same shape (length, spaces, dashes), so the LLM can still treat it as that kind of number.
+    Cards and Aadhaar fakes pass their checksums. Fakes are made from a fixed seed per (label, number),
+    never from the real digits, so they reveal nothing about the real value.
+  - Every label has a switch (D-011). A switched-off label is still detected but left as it is.
+"""
+
+import ipaddress
+import os
+import random
+import re
+import string
+from dataclasses import dataclass, field
+
+from veil.labels import LABEL_NAMES
+from veil.rules.checksums import luhn_check_digit, verhoeff_check_digit
+from veil.spans import Span
+
+# Name-like labels: readable stand-ins "<Prefix>_<n>".
+WORD_PREFIX = {"PERSON": "Person", "ORG": "Org", "ADDRESS": "Address", "DOB": "DOB",
+               "API_KEY": "API_KEY", "PASSWORD": "PASSWORD", "OTHER_ID": "ID"}
+
+
+# ---------- settings (D-011) ----------
+
+@dataclass
+class MaskSettings:
+    """Which labels are masked. All on by default."""
+    masked: frozenset[str] = frozenset(LABEL_NAMES)
+
+    @classmethod
+    def from_env(cls, var: str = "VEIL_DONT_MASK") -> "MaskSettings":
+        """VEIL_DONT_MASK=ORG,DOB switches those labels off. An unknown name is an error, never ignored."""
+        raw = os.environ.get(var, "")
+        off = {x.strip().upper() for x in raw.split(",") if x.strip()}
+        unknown = off - set(LABEL_NAMES)
+        if unknown:
+            raise ValueError(f"{var} names unknown labels {sorted(unknown)}; known labels: {', '.join(LABEL_NAMES)}")
+        return cls(masked=frozenset(LABEL_NAMES) - off)
+
+    @property
+    def unmasked(self) -> list[str]:
+        return [lab for lab in LABEL_NAMES if lab not in self.masked]
+
+
+# ---------- stand-ins ----------
+
+def _same_shape(real: str, rng: random.Random, keep: set[int] = frozenset()) -> str:
+    """Replace every digit with a random digit and every letter with a random letter of the same case.
+    Spaces, dashes, + and other characters stay, as do positions listed in `keep`."""
+    out = []
+    for i, ch in enumerate(real):
+        if i in keep:
+            out.append(ch)
+        elif ch.isdigit():
+            out.append(rng.choice(string.digits))
+        elif ch.isalpha() and ch.isascii():
+            out.append(rng.choice(string.ascii_uppercase if ch.isupper() else string.ascii_lowercase))
+        else:
+            out.append(ch)
+    return "".join(out)
+
+
+def _set_digits(shape: str, digits: str) -> str:
+    """Write `digits` into the digit positions of `shape`, keeping its separators."""
+    it = iter(digits)
+    return "".join(next(it) if ch.isdigit() else ch for ch in shape)
+
+
+def _digit_positions(s: str) -> list[int]:
+    return [i for i, ch in enumerate(s) if ch.isdigit()]
+
+
+def make_stand_in(label: str, n: int, real: str) -> str:
+    """The n-th stand-in (1, 2, ...) for a value of this label. Depends only on (label, n, shape of real)."""
+    rng = random.Random(f"veil-{label}-{n}")
+    if label in WORD_PREFIX:
+        return f"{WORD_PREFIX[label]}_{n}"
+    if label == "EMAIL":
+        return f"email{n}@example.com"                  # example.com is reserved for examples: it belongs to no one
+    if label == "UPI_ID":
+        return f"upi{n}@okexample"
+    if label == "IP_ADDRESS":
+        try:
+            if ipaddress.ip_address(real).version == 6:
+                return f"2001:db8::{n:x}"               # 2001:db8::/32 is reserved for documentation
+        except ValueError:
+            pass
+        block = ["192.0.2", "198.51.100", "203.0.113"][(n - 1) // 254 % 3]   # documentation ranges
+        return f"{block}.{(n - 1) % 254 + 1}"
+    if label == "CARD_NUMBER":
+        pos = _digit_positions(real)
+        if len(pos) >= 2:
+            body = real[pos[0]] + "".join(rng.choice(string.digits) for _ in range(len(pos) - 2))  # keep the network digit
+            return _set_digits(real, body + luhn_check_digit(body))
+    if label == "AADHAAR":
+        pos = _digit_positions(real)
+        if len(pos) == 12:
+            body = rng.choice("23456789") + "".join(rng.choice(string.digits) for _ in range(10))
+            return _set_digits(real, body + verhoeff_check_digit(body))
+    if label == "PHONE":
+        keep = set()
+        m = re.match(r"\s*(\+\d{1,3}|00\d{1,3}|0)", real)   # keep the country code or trunk 0
+        if m:
+            keep |= set(range(m.end()))
+        nxt = next((i for i in _digit_positions(real) if i not in keep), None)
+        if nxt is not None:
+            keep.add(nxt)                                      # keep the first digit (e.g. 9 for an Indian mobile)
+        return _same_shape(real, rng, keep)
+    if label == "PAN" and len(real) == 10:
+        return _same_shape(real, rng, keep={3})                # the 4th letter says the holder type (P = person)
+    if label == "BANK_ACCOUNT" and re.match(r"[A-Z]{2}\d{2}", real):
+        return _same_shape(real, rng, keep={0, 1})             # IBAN: keep the country code
+    return _same_shape(real, rng)                              # passports, account numbers, anything else
+
+
+# ---------- masking ----------
+
+@dataclass
+class Mapping:
+    """What one request replaced: stand-in -> real value, and real value -> stand-in."""
+    to_real: dict[str, str] = field(default_factory=dict)
+    to_stand_in: dict[str, str] = field(default_factory=dict)
+    labels: dict[str, str] = field(default_factory=dict)       # stand-in -> label
+    counts: dict[str, int] = field(default_factory=dict)       # label -> how many stand-ins so far
+
+    def stand_in_for(self, label: str, real: str) -> str:
+        if real in self.to_stand_in:
+            return self.to_stand_in[real]
+        n = self.counts.get(label, 0)
+        while True:
+            n += 1
+            s = make_stand_in(label, n, real)
+            # Skip a fake that equals the real value or another stand-in. Deliberately NOT skipped: a stand-in
+            # that a user typed literally (e.g. "Person_1"), because skipping would shift the numbering of
+            # earlier messages and break consistency across turns (D-018).
+            if s != real and s not in self.to_real:
+                break
+        self.counts[label] = n
+        self.to_real[s], self.to_stand_in[real], self.labels[s] = real, s, label
+        return s
+
+
+def apply(text: str, spans: list[Span], mapping: Mapping, settings: MaskSettings) -> str:
+    """Replace the masked spans of one text, working from the end so earlier positions stay valid."""
+    out = text
+    for s in sorted(spans, key=lambda s: s.start, reverse=True):
+        if s.label not in settings.masked:
+            continue
+        real = text[s.start:s.end]
+        out = out[:s.start] + mapping.stand_in_for(s.label, real) + out[s.end:]
+    return out
+
+
+SWEEP_MIN_LEN = 4      # shorter values (PINs like "902") are not swept: they would hit amounts and other numbers
+
+
+def add_repeats(texts: list[str], spans: list[list[Span]], settings: MaskSettings) -> list[list[Span]]:
+    """A value detected anywhere is hidden everywhere: add spans for its other whole-word occurrences
+    that the detector missed (e.g. a name tagged in a letter but not in its signature line)."""
+    known: dict[str, str] = {}
+    for t, sp in zip(texts, spans):
+        for s in sp:
+            v = t[s.start:s.end]
+            if s.label in settings.masked and len(v) >= SWEEP_MIN_LEN:
+                known.setdefault(v, s.label)
+    if not known:
+        return spans
+    pattern = re.compile(r"(?<![\w@.-])(?:" + "|".join(re.escape(v) for v in sorted(known, key=len, reverse=True))
+                         + r")(?![\w@-]|\.\w)")     # not part of a longer word, email or number (9021 in 9021.50)
+    out = []
+    for t, sp in zip(texts, spans):
+        extra = [Span(m.start(), m.end(), known[m.group(0)]) for m in pattern.finditer(t)
+                 if all(m.end() <= s.start or m.start() >= s.end for s in sp)]
+        out.append(sorted(sp + extra, key=lambda s: s.start))
+    return out
+
+
+def mask_texts(texts: list[str], spans: list[list[Span]], settings: MaskSettings) -> tuple[list[str], Mapping]:
+    """Mask several texts (the messages of one conversation, in order) with one shared mapping."""
+    spans = add_repeats(texts, spans, settings)
+    mapping = Mapping()
+    # Number stand-ins by first appearance: go through the texts in order, spans left to right.
+    for t, sp in zip(texts, spans):
+        for s in sorted(sp, key=lambda s: s.start):
+            if s.label in settings.masked:
+                mapping.stand_in_for(s.label, t[s.start:s.end])
+    return [apply(t, sp, mapping, settings) for t, sp in zip(texts, spans)], mapping
+
+
+def restore_exact(text: str, mapping: Mapping) -> str:
+    """Put real values back where stand-ins appear exactly as sent. (Day 3 step 2 adds tolerant matching.)"""
+    if not mapping.to_real:
+        return text
+    # Longest first, so Person_10 is never read as Person_1 followed by "0".
+    keys = sorted(mapping.to_real, key=len, reverse=True)
+    # Not inside a longer word or number: "Person_1" must not match inside "Person_12".
+    pattern = re.compile(r"(?<![A-Za-z0-9_])(?:" + "|".join(re.escape(k) for k in keys) + r")(?![A-Za-z0-9_])")
+    return pattern.sub(lambda m: mapping.to_real[m.group(0)], text)
