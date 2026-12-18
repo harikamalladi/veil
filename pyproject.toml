@@ -5,7 +5,10 @@ description = "Privacy gateway for LLM apps: mask sensitive data before it reach
 requires-python = ">=3.12"
 dependencies = [
     "datasets>=5.2.0",
+    "fastapi>=0.168.3",
+    "httpx>=0.29.0",
     "python-dotenv>=1.2.4",
+    "uvicorn[standard]>=0.58.0",
 ]
 
 [build-system]
@@ -30,6 +33,7 @@ datagen = [
     "google-genai>=3.9.0",
 ]
 dev = [
+    "openai>=3.73.0",
     "pytest>=9.2.0",
 ]
 train = [

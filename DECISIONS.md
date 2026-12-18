@@ -373,3 +373,18 @@ add a new entry that says it replaces the old one.
   - Text that looks like a stand-in but matches nothing (an LLM inventing `Person_7`) is **left as it is and reported** (`RestoreReport.unknown`), never guessed. The gateway will log these.
 - **Evidence:** a round-trip test masks 300 generated documents, rewrites the stand-ins the way LLMs do (case, spaces, number grouping) and checks the restored text equals the original exactly. Writing it found one gap (slashes inside account numbers), now covered.
 - **Consequences:** Matching is per request, so a reply can only ever receive values from that request's own conversation.
+
+## D-020: The gateway server (non-streaming)
+- **Date:** 2026-12-18
+- **Status:** accepted
+- **Context:** Day 3 step 3: Veil becomes a running service (`src/veil/server.py`, FastAPI + uvicorn) that apps reach by changing only their `base_url`.
+- **Decision:**
+  - `POST /v1/chat/completions` in OpenAI's format; `GET /health` (also lists unmasked labels).
+  - Every text in every message is masked, in conversation order and with one shared mapping (D-018), including content given as a list of parts. Replies are restored (D-019), including tool-call arguments.
+  - Veil calls Gemini's OpenAI-compatible endpoint with **its own** key (`GEMINI_API_KEY` from `.env`); `VEIL_UPSTREAM` can point it at another OpenAI-compatible LLM.
+  - `VEIL_ACCESS_KEY`: if set, callers must send it as their API key; if not set, a warning is logged at start-up (fine on a laptop, required before deploying).
+  - Errors stay visible: Gemini's own errors (429 quota, 400, ...) are passed on with their status and message; an unreachable LLM gives 502 with the reason; bad requests give 400; `stream: true` gives 501 until step 4.
+  - Logs hold counts per label and invented stand-ins, never real values. `VEIL_LOG_MASKED=1` logs the masked text for local debugging only (anything the detector missed would appear there).
+  - Response headers `x-veil-masked` and `x-veil-restored` say how many values were replaced and put back.
+- **Evidence:** 12 tests with a fake detector and a fake Gemini (it never receives a real value; errors, access key, history, list content, switches). One real call with the official `openai` Python client (only `base_url` changed) to `gemini-3.5-flash-lite`: 6 values masked, the reply came back with 10 values restored, and the server log contains none of the real values.
+- **Found in the real call:** Gemini wrote "card ending in 2351", the last 4 digits of the **fake** card; the restorer cannot map a fragment, so the user saw wrong digits. Options are discussed with the user before changing anything (keep the real last 4 digits in card/account fakes, which the test-set guidelines already treat as not sensitive, or leave it).
