@@ -123,3 +123,76 @@ def test_a_value_detected_once_is_hidden_everywhere():
     assert masked[0] == "Agreement between Person_1 and the bank."
     assert masked[1].startswith("Signed: *Person_1*  PIN PASSWORD_1")
     assert masked[1].endswith("amount 9021.50")      # "9021" inside an amount is part of a longer number: left alone
+
+
+# ---------- restorer (D-019) ----------
+
+from veil.masking import restore  # noqa: E402
+
+
+def masked_one(text, items):
+    masked, mapping = mask_texts([text], [spans_for(text, items)], ALL_ON)
+    return masked[0], mapping
+
+
+def test_restore_tolerates_how_llms_rewrite_name_stand_ins():
+    _, m = masked_one("Ravi Kumar and Kestrel Bank", [("Ravi Kumar", "PERSON"), ("Kestrel Bank", "ORG")])
+    for variant in ["Person_1", "person_1", "PERSON_1", "Person 1", "Person-1", "Person1", "Person\\_1", "**Person_1**"]:
+        out, rep = restore(f"Hello {variant}!", m)
+        assert "Ravi Kumar" in out and rep.restored == 1, variant
+    out, _ = restore("Org_1's office", m)
+    assert out == "Kestrel Bank's office"
+
+
+def test_restore_never_reads_person_1_inside_person_12():
+    _, m = masked_one("Ravi", [("Ravi", "PERSON")])
+    out, rep = restore("Person_12 and Person_1", m)
+    assert out == "Person_12 and Ravi"
+    assert rep.unknown == ["Person_12"]
+
+
+def test_restore_finds_regrouped_numbers():
+    text = "card 4111 1111 1111 1111, aadhaar 2345 6789 0124, phone +91 98765 43210"
+    masked, m = masked_one(text, [("4111 1111 1111 1111", "CARD_NUMBER"), ("2345 6789 0124", "AADHAAR"),
+                                  ("+91 98765 43210", "PHONE")])
+    fake = {m.labels[k]: k for k in m.to_real}
+    reply = (f"{fake['CARD_NUMBER'].replace(' ', '')} / {fake['AADHAAR'].replace(' ', '-')} / "
+             f"{fake['PHONE'][4:].replace(' ', '')}")                 # no spaces, dashes, no country code
+    out, rep = restore(reply, m)
+    assert out == "4111 1111 1111 1111 / 2345 6789 0124 / +91 98765 43210"
+    assert rep.restored == 3 and rep.unknown == []
+
+
+def test_restore_reports_invented_stand_ins_and_leaves_them():
+    _, m = masked_one("Ravi", [("Ravi", "PERSON")])
+    out, rep = restore("Person_1 met Person_7 and wrote to email9@example.com", m)
+    assert out == "Ravi met Person_7 and wrote to email9@example.com"
+    assert rep.unknown == ["Person_7", "email9@example.com"]
+
+
+def test_restore_is_a_single_pass():
+    # A real value that looks like a stand-in must not be restored a second time.
+    _, m = masked_one("Org_2 is our code name; Ravi leads it", [("Org_2 is our code name", "OTHER_ID"), ("Ravi", "PERSON")])
+    out, _ = restore("ID_1 / Person_1", m)
+    assert out == "Org_2 is our code name / Ravi"
+
+
+def test_round_trip_survives_llm_style_rewrites_on_generated_documents():
+    """Mask 300 documents, rewrite stand-ins the way LLMs do (case, spacing, number grouping), restore."""
+    from veil.testset import load
+    path = Path("data/generated/gemini_indian.jsonl")
+    if not path.exists():
+        pytest.skip("generated data not built")
+    rng = random.Random(3)
+    for d in rng.sample(load(path), 300):
+        masked, mapping = mask_texts([d.text], [d.spans], ALL_ON)
+        text = masked[0]
+        for s_in, label in mapping.labels.items():
+            if s_in not in text:
+                continue
+            if "_" in s_in and label not in ("API_KEY", "PASSWORD"):
+                text = text.replace(s_in, rng.choice([s_in.lower(), s_in.upper(), s_in.replace("_", " ")]))
+            elif label in ("CARD_NUMBER", "AADHAAR", "BANK_ACCOUNT") and " " in s_in:
+                text = text.replace(s_in, s_in.replace(" ", ""))
+        restored, report = restore(text, mapping)
+        assert restored == d.text, d.id

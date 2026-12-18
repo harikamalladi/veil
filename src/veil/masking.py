@@ -208,3 +208,72 @@ def restore_exact(text: str, mapping: Mapping) -> str:
     # Not inside a longer word or number: "Person_1" must not match inside "Person_12".
     pattern = re.compile(r"(?<![A-Za-z0-9_])(?:" + "|".join(re.escape(k) for k in keys) + r")(?![A-Za-z0-9_])")
     return pattern.sub(lambda m: mapping.to_real[m.group(0)], text)
+
+
+# ---------- restoring (Day 3 step 2, D-019) ----------
+
+_EDGE_BEFORE = r"(?<![A-Za-z0-9])"
+_EDGE_AFTER = r"(?![A-Za-z0-9])"
+
+
+def _word_pattern(stand_in: str) -> str:
+    """Person_12 also matches person_12, PERSON 12, Person-12, Person12 and Markdown's escaped Person\\_12.
+    The number must match exactly: Person_1 never matches inside Person_12."""
+    prefix, n = stand_in.rsplit("_", 1)
+    sep = r"(?:\\?_|[ \-])?"
+    parts = [re.escape(p) for p in prefix.split("_")]
+    return "(?i:" + sep.join(parts) + sep + re.escape(n) + r")(?!\d)"
+
+
+def _number_pattern(stand_in: str, label: str) -> str:
+    """The fake's letters and digits in order, with any (or no) space, dash or dot between them."""
+    chars = [c for c in stand_in if c.isalnum()]
+    own = {c for c in stand_in if not c.isalnum() and c != "+"}        # e.g. "/" in VL/2021/44910
+    sep = "[" + re.escape("".join(sorted(own | {" ", "-", "."}))) + "]?"
+    if label == "PHONE":
+        m = re.match(r"\s*(\+\d{1,3}|00\d{1,3}|0)", stand_in)
+        if m:                                    # the reply may drop the country code: make it optional
+            cc = [c for c in m.group(1) if c.isalnum()]
+            rest = chars[len(cc):]
+            return "(?:" + re.escape(m.group(1)) + r"[ \-]?)?" + sep.join(re.escape(c) for c in rest)
+    return "(?i:" + sep.join(re.escape(c) for c in chars) + ")"
+
+
+def _pattern_for(stand_in: str, label: str) -> str:
+    if label in WORD_PREFIX:
+        return _word_pattern(stand_in)
+    if label in ("EMAIL", "UPI_ID", "IP_ADDRESS"):
+        return "(?i:" + re.escape(stand_in) + ")"
+    return _number_pattern(stand_in, label)
+
+
+# Anything that looks like a stand-in, to spot ones the LLM invented or mangled beyond recognition.
+_LOOKS_LIKE_STAND_IN = re.compile(
+    r"(?i)" + _EDGE_BEFORE + r"(?:" + "|".join(re.escape(p).replace("_", "[_ ]?") for p in WORD_PREFIX.values())
+    + r")\\?[_ ]?\d+" + _EDGE_AFTER + r"|\bemail\d+@example\.com\b|\bupi\d+@okexample\b")
+
+
+@dataclass
+class RestoreReport:
+    restored: int = 0                     # stand-ins put back
+    unknown: list[str] = field(default_factory=list)   # stand-in-like text with no real value behind it
+
+
+def restore(text: str, mapping: Mapping) -> tuple[str, RestoreReport]:
+    """Put the real values back, tolerating the small changes LLMs make to stand-ins.
+
+    One pass with one combined pattern, so a restored value is never itself scanned again.
+    Stand-in-like text that matches nothing (e.g. 'Person_7' when only 3 people exist) is left as it is
+    and listed in the report, never silently guessed."""
+    report = RestoreReport()
+    if mapping.to_real:
+        keys = sorted(mapping.to_real, key=len, reverse=True)
+        alts = [f"(?P<g{i}>{_pattern_for(k, mapping.labels[k])})" for i, k in enumerate(keys)]
+        pattern = re.compile(_EDGE_BEFORE + "(?:" + "|".join(alts) + ")" + _EDGE_AFTER)
+
+        def put_back(m: re.Match) -> str:
+            report.restored += 1
+            return mapping.to_real[keys[int(m.lastgroup[1:])]]
+        text = pattern.sub(put_back, text)
+    report.unknown = [m.group(0) for m in _LOOKS_LIKE_STAND_IN.finditer(text)]
+    return text, report

@@ -356,3 +356,20 @@ add a new entry that says it replaces the old one.
   - Switched-off labels (D-011, `VEIL_DONT_MASK=ORG,DOB`) are detected but left unchanged; an unknown label name is an error.
 - **Known trade-off:** if a user literally types a stand-in such as "Person_1", it is not avoided (avoiding it would shift the numbering of earlier messages), so the reply may show a real name there.
 - **Consequences:** The restorer must recognise stand-ins even when the LLM changes them a little (case, spacing, digits regrouped): Day 3 step 2.
+
+## D-019: How real values are put back (the restorer)
+- **Date:** 2026-12-18
+- **Status:** accepted
+- **Context:** Day 3 step 2. LLMs rarely copy stand-ins exactly: they change case (`PERSON_1`), spacing (`Person 1`), escape underscores in Markdown (`Person\_1`), regroup numbers (`4385209177306412`) or drop a phone's country code.
+- **Options considered:**
+  - *Exact matching only:* misses many real replies, leaving stand-ins in the answer the user sees.
+  - *Ask the LLM to keep stand-ins unchanged* (an instruction in the prompt): helps, but cannot be relied on, and changes the user's prompt.
+  - *Tolerant matching* (chosen), with strict edges so it never matches inside other text.
+- **Decision:**
+  - Name-like stand-ins match in any case, with `_`, space, dash, an escaped `\_` or nothing before the number; the number must match exactly (`Person_1` never matches inside `Person_12`).
+  - Number fakes match their letters and digits in order, with or without spaces, dashes, dots or the fake's own separators (such as `/`) in between; phones also match without the country code. The real value is put back in its original format.
+  - Emails, UPI IDs and IP addresses match exactly, ignoring case.
+  - One pass with one combined pattern, so a restored value is never scanned again.
+  - Text that looks like a stand-in but matches nothing (an LLM inventing `Person_7`) is **left as it is and reported** (`RestoreReport.unknown`), never guessed. The gateway will log these.
+- **Evidence:** a round-trip test masks 300 generated documents, rewrites the stand-ins the way LLMs do (case, spaces, number grouping) and checks the restored text equals the original exactly. Writing it found one gap (slashes inside account numbers), now covered.
+- **Consequences:** Matching is per request, so a reply can only ever receive values from that request's own conversation.
