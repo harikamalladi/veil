@@ -426,7 +426,7 @@ add a new entry that says it replaces the old one.
   - 10 documents per request, one request every 10 s at most, replies cached per document fingerprint in `data/cache/gemini_detect/`, retries for per-minute limits and server errors, a plain stop on the daily limit. `evaluate.py --all` skips Gemini; `evaluate.py gemini` uses the cache.
 - **Result (15 requests, about 40 s each, so about 4 s per document):** F1 **0.971**, items leaked **0.021**, documents leaking **0.093**, over-masking 0.005. It beats our combined detector (F1 0.847, items leaked 0.066, documents leaking 0.253) on every label; its weakest are OTHER_ID (F1 0.88) and ORG (0.90).
 - **How to read this honestly:**
-  - Gemini 3.5 Flash is an LLM many thousands of times larger than DeBERTa-v3-small (141M weights).
+  - Gemini 3.5 Flash is a large general-purpose LLM; Google does not publish its size, but it is certainly far larger than DeBERTa-v3-small (141M weights). (An earlier version of this note said "many thousands of times larger", which we cannot support.)
   - The test set was written by an LLM (Claude). LLM-written text may be easier for another LLM than real human writing; this may flatter Gemini.
   - **It cannot replace Veil's detector:** to find what to hide from the LLM, it sends everything to the LLM first, which is exactly what Veil exists to prevent. It is also about 150 times slower per document (about 4 s vs about 25 ms) and limited to about 20 requests a day on the free tier.
   - What it does show: our small model leaves room for improvement (names in capitals, usernames, organisation names). A possible later step is to use an LLM as a "teacher" to label **new** text (never the test set) for more training data.
