@@ -60,6 +60,8 @@ F1 (exact match) and, in brackets, the share of items leaked.
 
 Veil's model on its own (without the rules): F1 0.83, items leaked 6.7%, documents leaking 0.25. The rules add checksum-confirmed labels (D-017).
 
+**The version the server ships** is the same model shrunk to int8 (D-024), and it scores slightly lower: F1 0.836 (full-size: 0.847), items leaked 7.1%, documents leaking 0.27, normal text masked by mistake 1.5%, about 12 ms per document on this Mac's CPU.
+
 ## Honest caveats
 
 - **The test set was written by an LLM** (Claude) and checked by hand (D-004). LLM-written text may be easier for an LLM detector than real human writing, so Gemini's score may be flattering; real-world scores for every detector may be lower.

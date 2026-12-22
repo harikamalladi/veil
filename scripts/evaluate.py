@@ -47,6 +47,11 @@ def _combined() -> Callable[[str], list[Span]]:
     return CombinedDetector().detect
 
 
+def _onnx() -> Callable[[str], list[Span]]:
+    from veil.onnx_detector import OnnxCombinedDetector      # int8 model + rules: what the server runs (D-024)
+    return OnnxCombinedDetector().detect
+
+
 def _gemini() -> Callable[[str], list[Span]]:
     from veil.baselines.gemini import GeminiDetector        # asks Gemini (free tier: cached, rate-limited; D-023)
     return GeminiDetector().detect
@@ -57,6 +62,7 @@ DETECTORS: dict[str, Callable[[], Callable[[str], list[Span]]]] = {
     "presidio": _presidio,
     "model": _model,
     "combined": _combined,
+    "onnx": _onnx,
     "gemini": _gemini,
 }
 

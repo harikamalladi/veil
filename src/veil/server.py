@@ -13,6 +13,7 @@ Configuration (environment variables, or .env):
   GEMINI_API_KEY     required: the key Veil uses to call Gemini
   VEIL_ACCESS_KEY    optional: if set, callers must send it as their API key ("Bearer <key>")
   VEIL_DONT_MASK     optional: labels to leave unmasked, e.g. ORG,DOB (D-011)
+  VEIL_MODEL_DIR     optional: folder with model.onnx and tokenizer.json (default: models/onnx/int8-all)
   VEIL_UPSTREAM      optional: the LLM's OpenAI-compatible base URL (default: Gemini)
   VEIL_LOG_MASKED    optional, for local debugging only: 1 logs the masked text sent to the LLM.
                      Off by default: anything the detector missed would appear in that log.
@@ -117,8 +118,8 @@ def create_app(detector: Detector | None = None, config: Config | None = None,
     """detector, config and transport can be replaced in tests (a fake detector, a fake Gemini)."""
     config = config or Config.from_env()
     if detector is None:
-        from veil.detector import CombinedDetector         # loads the trained model: a few seconds
-        detector = CombinedDetector()
+        from veil.onnx_detector import OnnxCombinedDetector   # the int8 model, no PyTorch needed (D-024)
+        detector = OnnxCombinedDetector()
     app = FastAPI(title="Veil", description="Privacy gateway for LLM apps")
     client = httpx.AsyncClient(base_url=config.upstream_url, transport=transport, timeout=120)
 

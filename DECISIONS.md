@@ -430,3 +430,22 @@ add a new entry that says it replaces the old one.
   - The test set was written by an LLM (Claude). LLM-written text may be easier for another LLM than real human writing; this may flatter Gemini.
   - **It cannot replace Veil's detector:** to find what to hide from the LLM, it sends everything to the LLM first, which is exactly what Veil exists to prevent. It is also about 150 times slower per document (about 4 s vs about 25 ms) and limited to about 20 requests a day on the free tier.
   - What it does show: our small model leaves room for improvement (names in capitals, usernames, organisation names). A possible later step is to use an LLM as a "teacher" to label **new** text (never the test set) for more training data.
+
+## D-024: The shipped model: ONNX, shrunk to int8
+- **Date:** 2026-12-22
+- **Status:** accepted
+- **Context:** Day 5 step 1. The trained model is 539 MB and needs PyTorch; the target server has 512 MB of memory.
+- **Options considered (F1 on the validation set, 2,269 documents; `eval/results/quantization/`):**
+
+  | | Size | F1 |
+  |---|---|---|
+  | ONNX, full size | 566 MB | 0.9590 |
+  | int8, calculation layers only | 455 MB | 0.9591 |
+  | int8, calculation layers only, one scale per row | 456 MB | 0.9586 |
+  | **int8, also the word-piece table (`int8-all`)** | **160 MB** | **0.9590** |
+  | int8, also the word-piece table, one scale per row | 161 MB | 0.9590 |
+- **Decision:** `int8-all`: no measurable loss on validation, the smallest, and the simplest setting. The server uses it through `src/veil/onnx_detector.py` (ONNX Runtime and the small `tokenizers` library; no PyTorch, tested).
+- **Frozen test set, run once after choosing:** F1 0.847 -> 0.836 (-1.1 points), items leaked 6.6% -> 7.1%, documents leaking 0.253 -> 0.267. That is at the edge of the plan's "within about 1 point". The variant was **not** changed in response: choosing by test score would be tuning on the test set.
+- **Windows run one at a time:** int8 rounding depends on the largest values in a batch, so batched messages could be detected differently as a conversation grows, which would shift stand-ins (D-018).
+- **A false alarm, for the record:** the first conversion check reported 217 different tags. The conversion was right; exporting had switched the original model back to training mode (dropout on), so the check compared against a noisy original. With that fixed, all 33,678 checked tokens agree.
+- **Still to check:** all of this was measured on this Mac (ARM). int8 maths can round differently on x86, which Render uses; checked in the Docker step.
