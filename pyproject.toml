@@ -4,7 +4,6 @@ version = "0.1.0"
 description = "Privacy gateway for LLM apps: mask sensitive data before it reaches the LLM, restore it in the reply."
 requires-python = ">=3.12"
 dependencies = [
-    "datasets>=5.2.0",
     "fastapi>=0.168.3",
     "httpx>=0.29.0",
     "numpy>=2.4.6",
@@ -41,8 +40,10 @@ dev = [
 ]
 train = [
     "accelerate>=1.16.0",
+    "datasets>=5.2.0",
     "onnx>=1.24.0",
     "onnxscript>=0.7.2",
+    "pandas>=3.1.2",
     "protobuf>=7.37.0",
     "sentencepiece>=0.2.3",
     "torch>=2.15.0",

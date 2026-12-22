@@ -272,3 +272,53 @@ def test_stream_with_nothing_masked_passes_text_straight_through():
     _, m = masked_one("nothing here", [])
     sr = StreamRestorer(m)
     assert sr.feed("Hello") == "Hello" and sr.feed(" world") == " world" and sr.flush() == ""
+
+
+# ---------- badly cut spans, as a real model produces them (D-026) ----------
+
+def test_a_partly_marked_word_is_masked_whole_and_restored():
+    text = "GURPREET SINGH AULAKH, a/c 3091029384716"
+    masked, m = mask_texts([text], [[Span(0, 19, "PERSON"), Span(30, 38, "BANK_ACCOUNT")]], ALL_ON)
+    assert masked[0].startswith("Person_1, a/c ") and "3091" not in masked[0]
+    assert restore(masked[0], m)[0] == text
+
+
+def test_two_labels_inside_one_word_become_one_stand_in():
+    text = "IFSC AMBL0002341, thanks"
+    masked, m = mask_texts([text], [[Span(5, 9, "ORG"), Span(9, 16, "OTHER_ID")]], ALL_ON)
+    assert masked[0] == "IFSC ID_1, thanks" and restore(masked[0], m)[0] == text
+
+
+def test_short_values_get_a_readable_stand_in_not_a_short_number():
+    text = "Old PAN and a/c 37"
+    masked, m = mask_texts([text], [[Span(4, 7, "PAN"), Span(16, 18, "BANK_ACCOUNT")]], ALL_ON)
+    assert masked[0] == "Old PAN_1 and a/c BANK_ACCOUNT_1"
+    assert restore("In 42 days, bank_account 1 closes", m)[0] == "In 42 days, 37 closes"
+
+
+def test_stray_edges_and_touching_spans_do_not_run_stand_ins_together():
+    text = "Phone: (587) 392-8755\nDOB: 14-08-1992 [11:49]"
+    spans = [Span(6, 22, "PHONE"), Span(27, 38, "DOB"), Span(38, 40, "API_KEY")]
+    masked, m = mask_texts([text], [spans], ALL_ON)
+    assert masked[0].startswith("Phone: (") and "\nDOB: DOB_1 " in masked[0]
+    assert restore(masked[0], m)[0] == text
+    digits = "".join(c for c in next(k for k in m.to_real if m.labels[k] == "PHONE") if c.isdigit())
+    assert restore(f"Call {digits}.", m)[0] == "Call (587) 392-8755."
+
+
+def test_round_trip_with_random_badly_cut_spans():
+    """Any spans at all, cut anywhere and with any label, must come back exactly, streamed or not."""
+    from veil.testset import load
+    path = Path("data/generated/gemini_indian.jsonl")
+    if not path.exists():
+        pytest.skip("generated data not built")
+    rng = random.Random(6)
+    for d in rng.sample(load(path), 400):
+        spans = []
+        for _ in range(rng.randint(1, 12)):
+            a = rng.randrange(len(d.text) - 1)
+            spans.append(Span(a, min(len(d.text), a + rng.randint(1, 25)), rng.choice(LABEL_NAMES)))
+        masked, m = mask_texts([d.text], [spans], ALL_ON)
+        assert restore(masked[0], m)[0] == d.text, d.id
+        pieces = [masked[0][i:i + 7] for i in range(0, len(masked[0]), 7)]
+        assert streamed(masked[0], m, pieces)[0] == d.text, d.id

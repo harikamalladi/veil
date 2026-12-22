@@ -3012,7 +3012,6 @@ version = "0.1.0"
 source = { editable = "." }
 default-groups = ["baselines", "datagen", "dev", "train"]
 dependencies = [
-    { name = "datasets" },
     { name = "fastapi" },
     { name = "httpx" },
     { name = "numpy" },
@@ -3036,8 +3035,10 @@ dev = [
 ]
 train = [
     { name = "accelerate" },
+    { name = "datasets" },
     { name = "onnx" },
     { name = "onnxscript" },
+    { name = "pandas" },
     { name = "protobuf" },
     { name = "sentencepiece" },
     { name = "torch" },
@@ -3046,7 +3047,6 @@ train = [
 
 [package.metadata]
 requires-dist = [
-    { name = "datasets", specifier = ">=5.2.0" },
     { name = "fastapi", specifier = ">=0.168.3" },
     { name = "httpx", specifier = ">=0.29.0" },
     { name = "numpy", specifier = ">=2.4.6" },
@@ -3068,8 +3068,10 @@ dev = [
 ]
 train = [
     { name = "accelerate", specifier = ">=1.16.0" },
+    { name = "datasets", specifier = ">=5.2.0" },
     { name = "onnx", specifier = ">=1.24.0" },
     { name = "onnxscript", specifier = ">=0.7.2" },
+    { name = "pandas", specifier = ">=3.1.2" },
     { name = "protobuf", specifier = ">=7.37.0" },
     { name = "sentencepiece", specifier = ">=0.2.3" },
     { name = "torch", specifier = ">=2.15.0" },

@@ -83,11 +83,16 @@ def _digit_positions(s: str) -> list[int]:
     return [i for i, ch in enumerate(s) if ch.isdigit()]
 
 
+SHAPE_MIN_LEN = 6      # shorter number-like values get a readable stand-in instead of a same-shape fake (D-026)
+
+
 def make_stand_in(label: str, n: int, real: str) -> str:
     """The n-th stand-in (1, 2, ...) for a value of this label. Depends only on (label, n, shape of real)."""
     rng = random.Random(f"veil-{label}-{n}")
     if label in WORD_PREFIX:
         return f"{WORD_PREFIX[label]}_{n}"
+    if label not in ("EMAIL", "UPI_ID", "IP_ADDRESS") and sum(c.isalnum() for c in real) < SHAPE_MIN_LEN:
+        return f"{label}_{n}"                           # e.g. PAN_1: a 2-digit fake could match any number in a reply
     if label == "EMAIL":
         return f"email{n}@example.com"                  # example.com is reserved for examples: it belongs to no one
     if label == "UPI_ID":
@@ -174,6 +179,47 @@ def apply(text: str, spans: list[Span], mapping: Mapping, settings: MaskSettings
     return out
 
 
+def _is_word(ch: str) -> bool:
+    return ch.isalnum() or ch == "_"
+
+
+def whole_words(text: str, spans: list[Span], settings: MaskSettings) -> list[Span]:
+    """Stretch every span to whole words, and merge spans that then touch or overlap (D-026).
+
+    The model sometimes marks only part of a word. Replacing just that part would leak the rest and glue the
+    stand-in into the word ("AULAKH" -> "APerson_1KH"), where the restorer rightly refuses to touch it."""
+    out: list[Span] = []
+    wide = []
+    for s in spans:
+        if s.label not in settings.masked or s.end <= s.start:
+            continue
+        start, end = s.start, s.end
+        # Trim edges that are not part of a value: spaces always; punctuation too for number-like labels, except
+        # "+" and "(" in front or ")" behind. (A password may really end in "$", so names and secrets keep theirs.)
+        shape = s.label not in WORD_PREFIX
+        while start < end and (text[start].isspace() or shape and not _is_word(text[start]) and text[start] not in "+("):
+            start += 1
+        while end > start and (text[end - 1].isspace() or shape and not _is_word(text[end - 1]) and text[end - 1] != ")"):
+            end -= 1
+        if not any(ch.isalnum() for ch in text[start:end]):      # e.g. "=====": nothing to hide
+            continue
+        while start > 0 and _is_word(text[start - 1]):
+            start -= 1
+        while end < len(text) and _is_word(text[end]):
+            end += 1
+        wide.append((start, end, s.label, s.end - s.start))
+    size = 0
+    for start, end, label, n in sorted(wide):
+        if out and start <= out[-1].end:                # touching counts: two stand-ins must never run together
+            if n > size:                                # the longer original span names the merged one
+                out[-1].label, size = label, n
+            out[-1].end = max(out[-1].end, end)
+        else:
+            out.append(Span(start, end, label))
+            size = n
+    return out
+
+
 SWEEP_MIN_LEN = 4      # shorter values (PINs like "902") are not swept: they would hit amounts and other numbers
 
 
@@ -200,6 +246,7 @@ def add_repeats(texts: list[str], spans: list[list[Span]], settings: MaskSetting
 
 def mask_texts(texts: list[str], spans: list[list[Span]], settings: MaskSettings) -> tuple[list[str], Mapping]:
     """Mask several texts (the messages of one conversation, in order) with one shared mapping."""
+    spans = [whole_words(t, sp, settings) for t, sp in zip(texts, spans)]
     spans = add_repeats(texts, spans, settings)
     mapping = Mapping()
     # Number stand-ins by first appearance: go through the texts in order, spans left to right.
@@ -237,21 +284,30 @@ def _word_pattern(stand_in: str) -> str:
 
 
 def _number_pattern(stand_in: str, label: str) -> str:
-    """The fake's letters and digits in order, with any (or no) space, dash or dot between them."""
-    chars = [c for c in stand_in if c.isalnum()]
-    own = {c for c in stand_in if not c.isalnum() and c != "+"}        # e.g. "/" in VL/2021/44910
-    sep = "[" + re.escape("".join(sorted(own | {" ", "-", "."}))) + "]?"
-    if label == "PHONE":
-        m = re.match(r"\s*(\+\d{1,3}|00\d{1,3}|0)", stand_in)
-        if m:                                    # the reply may drop the country code: make it optional
-            cc = [c for c in m.group(1) if c.isalnum()]
-            rest = chars[len(cc):]
-            return "(?:" + re.escape(m.group(1)) + r"[ \-]?)?" + sep.join(re.escape(c) for c in rest)
-    return "(?i:" + sep.join(re.escape(c) for c in chars) + ")"
+    """The fake's letters and digits in order, with any (or no) separators between them: "(597) 671-5500"
+    also matches 5976715500. Brackets or signs around the fake belong to the value, so they are matched too."""
+    first = next(i for i, c in enumerate(stand_in) if c.isalnum())
+    last = max(i for i, c in enumerate(stand_in) if c.isalnum())
+    lead, core, tail = stand_in[:first], stand_in[first:last + 1], stand_in[last + 1:]
+    own = {c for c in core if not c.isalnum()}                         # e.g. "/" in VL/2021/44910
+    run = max((len(r) for r in re.findall(r"[^A-Za-z0-9]+", core)), default=1)    # ") " is two in a row
+    sep = "[" + re.escape("".join(sorted(own | {" ", "-", "."}))) + "]{0," + str(run) + "}"
+
+    def optional(s: str) -> str:
+        return "(?:" + re.escape(s) + ")?" if s else ""
+    chars = [c for c in core if c.isalnum()]
+    m = re.match(r"\s*(\+\d{1,3}|00\d{1,3}|0)", stand_in) if label == "PHONE" else None
+    n = sum(c.isalnum() for c in m.group(1)) if m else 0
+    # The reply may drop the country code, so it is optional, but only if a full phone number (7+) remains:
+    # otherwise the last digits of an odd value like 00301 would match any "01" in the reply.
+    if m and len(chars) - n >= 7:
+        return (optional(lead) + "(?:" + sep.join(map(re.escape, chars[:n])) + sep + ")?"
+                + sep.join(map(re.escape, chars[n:])) + optional(tail))
+    return optional(lead) + "(?i:" + sep.join(map(re.escape, chars)) + ")" + optional(tail)
 
 
 def _pattern_for(stand_in: str, label: str) -> str:
-    if label in WORD_PREFIX:
+    if label in WORD_PREFIX or re.fullmatch(re.escape(label) + r"_\d+", stand_in):
         return _word_pattern(stand_in)
     if label in ("EMAIL", "UPI_ID", "IP_ADDRESS"):
         return "(?i:" + re.escape(stand_in) + ")"
@@ -260,7 +316,7 @@ def _pattern_for(stand_in: str, label: str) -> str:
 
 # Anything that looks like a stand-in, to spot ones the LLM invented or mangled beyond recognition.
 _LOOKS_LIKE_STAND_IN = re.compile(
-    r"(?i)" + _EDGE_BEFORE + r"(?:" + "|".join(re.escape(p).replace("_", "[_ ]?") for p in WORD_PREFIX.values())
+    r"(?i)" + _EDGE_BEFORE + r"(?:" + "|".join(re.escape(p).replace("_", "[_ ]?") for p in sorted({*WORD_PREFIX.values(), *LABEL_NAMES} - {"EMAIL", "UPI_ID", "IP_ADDRESS"}, key=len, reverse=True))
     + r")\\?[_ ]?\d+" + _EDGE_AFTER + r"|\bemail\d+@example\.com\b|\bupi\d+@okexample\b")
 
 

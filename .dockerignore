@@ -1,0 +1,10 @@
+# Send Docker only what the image needs: everything is excluded, then the needed files are let back in.
+# So .env (the Gemini key), git history, training data and logs can never end up in an image.
+*
+!pyproject.toml
+!uv.lock
+!src
+!models/onnx/int8-all/model.ort
+!models/onnx/int8-all/tokenizer.json
+**/__pycache__
+**/*.pyc
