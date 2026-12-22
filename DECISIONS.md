@@ -469,3 +469,15 @@ add a new entry that says it replaces the old one.
 - **Consequences:**
   - The margin is thin: about 55 MB on this Mac. Whether it fits on the real server is **not proven yet**; the Docker step tests it on Linux/x86 with a hard 512 MB limit. If it does not fit, the tokenizer's vocabulary (about 150 MB) is the next thing to shrink.
   - Shrinking saved memory, not much time: int8 is about as fast as full-size ONNX here.
+
+## D-026: The Docker image, and two problems it uncovered
+- **Date:** 2026-12-22
+- **Status:** in progress (problem 2 is not solved yet, so the image must not be deployed)
+- **The image:** `python:3.12-slim`, built for x86, two stages, runs as an ordinary user, no access log. `.dockerignore` excludes everything and lets back in only the source, the shrunk model and the package list, so `.env`, git history, data and logs cannot get in. `datasets` and `pandas` moved to the training group. Size: 225 MB to download, 772 MB unpacked.
+- **Measured (x86 emulated on this Mac):** under a hard 512 MB limit with no swap, 41 requests peaked at **285 MB**, nothing was killed; callers without the access key get 401; the Gemini key is not in the final image.
+- **Problem 1, fixed: some replies were not restored.** 19 of 200 messages with *real* model output did not come back exactly. The model sometimes marks part of a word, so `AULAKH` became `APerson_1KH`: part of the name leaked and the stand-in could not be restored. The Day 3 round-trip tests missed it because they used perfect hand-made labels. Now:
+  - spans are stretched to whole words, stray edges trimmed and touching spans merged before masking;
+  - number-like values that are very short (under 6 characters) or odd (line breaks, unusual symbols) get a readable stand-in (`PAN_1`) instead of a same-shape fake, which could match unrelated text;
+  - numbers with brackets or double separators, such as `(587) 392-8755`, restore correctly.
+  - Evidence: 0 of 200 failures with real output, 0 of 5,400 with randomly placed and badly cut spans.
+- **Problem 2, open: int8 gives different answers on x86.** On 32 short validation documents the spans were identical in only 20; F1 against the correct labels was 0.90 on the Mac and 0.87 in the emulated x86. Likely cause, not yet confirmed: x86 chips without a special instruction set (VNNI) can overflow when multiplying 8-bit numbers. Next: rebuild the int8 model with `reduce_range` (7-bit weights, made for this case), check it on validation on both chips, then confirm once on the test set.

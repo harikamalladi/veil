@@ -83,6 +83,7 @@ def _digit_positions(s: str) -> list[int]:
     return [i for i, ch in enumerate(s) if ch.isdigit()]
 
 
+LOOKS_LIKE_A_NUMBER = re.compile(r"[A-Za-z0-9 ()+./_-]+")
 SHAPE_MIN_LEN = 6      # shorter number-like values get a readable stand-in instead of a same-shape fake (D-026)
 
 
@@ -91,8 +92,11 @@ def make_stand_in(label: str, n: int, real: str) -> str:
     rng = random.Random(f"veil-{label}-{n}")
     if label in WORD_PREFIX:
         return f"{WORD_PREFIX[label]}_{n}"
-    if label not in ("EMAIL", "UPI_ID", "IP_ADDRESS") and sum(c.isalnum() for c in real) < SHAPE_MIN_LEN:
-        return f"{label}_{n}"                           # e.g. PAN_1: a 2-digit fake could match any number in a reply
+    if label not in ("EMAIL", "UPI_ID", "IP_ADDRESS") and (
+            sum(c.isalnum() for c in real) < SHAPE_MIN_LEN or not LOOKS_LIKE_A_NUMBER.fullmatch(real)):
+        # e.g. PAN_1. A 2-digit fake could match any number in a reply, and a value that runs over a line break
+        # or holds odd symbols is not one number, so copying its shape makes no sense.
+        return f"{label}_{n}"
     if label == "EMAIL":
         return f"email{n}@example.com"                  # example.com is reserved for examples: it belongs to no one
     if label == "UPI_ID":
