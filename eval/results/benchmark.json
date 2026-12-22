@@ -1,0 +1,84 @@
+{
+  "machine": "macOS-26.5.2-arm64-arm-64bit",
+  "documents": 150,
+  "runs": [
+    {
+      "version": "pytorch",
+      "threads": "all",
+      "load_s": 3.8148204589961097,
+      "p50_ms": 34.25912500824779,
+      "p95_ms": 96.44587500952184,
+      "mb_gateway_only": 61.980672,
+      "mb_model_loaded": 555.958272,
+      "mb_after_docs": 1152.630784,
+      "mb_after_long_message": 1546.141696,
+      "median_chars": 743,
+      "long_message_chars": 19406
+    },
+    {
+      "version": "onnx-fp32",
+      "threads": "all",
+      "load_s": 0.6097742909914814,
+      "p50_ms": 22.797249985160306,
+      "p95_ms": 84.86350000021048,
+      "mb_gateway_only": 62.01344,
+      "mb_model_loaded": 1697.480704,
+      "mb_after_docs": 1727.987712,
+      "mb_after_long_message": 1731.854336,
+      "median_chars": 743,
+      "long_message_chars": 19406
+    },
+    {
+      "version": "onnx-int8",
+      "threads": "all",
+      "load_s": 0.5178279590036254,
+      "p50_ms": 21.670207992428914,
+      "p95_ms": 83.62550000310875,
+      "mb_gateway_only": 61.751296,
+      "mb_model_loaded": 578.19136,
+      "mb_after_docs": 614.858752,
+      "mb_after_long_message": 619.167744,
+      "median_chars": 743,
+      "long_message_chars": 19406
+    },
+    {
+      "version": "int8-mapped",
+      "threads": "all",
+      "load_s": 0.4964833749982063,
+      "p50_ms": 21.98866702383384,
+      "p95_ms": 81.84929200797342,
+      "mb_gateway_only": 61.882368,
+      "mb_model_loaded": 341.049344,
+      "mb_after_docs": 457.60512,
+      "mb_after_long_message": 461.111296,
+      "median_chars": 743,
+      "long_message_chars": 19406
+    },
+    {
+      "version": "pytorch",
+      "threads": 1,
+      "load_s": 3.843439624994062,
+      "p50_ms": 38.01358299097046,
+      "p95_ms": 127.18008400406688,
+      "mb_gateway_only": 61.898752,
+      "mb_model_loaded": 556.138496,
+      "mb_after_docs": 1152.2048,
+      "mb_after_long_message": 1545.797632,
+      "median_chars": 743,
+      "long_message_chars": 19406
+    },
+    {
+      "version": "int8-mapped",
+      "threads": 1,
+      "load_s": 0.465052374987863,
+      "p50_ms": 36.16254101507366,
+      "p95_ms": 138.3727079955861,
+      "mb_gateway_only": 61.997056,
+      "mb_model_loaded": 341.082112,
+      "mb_after_docs": 457.44128,
+      "mb_after_long_message": 467.43552,
+      "median_chars": 743,
+      "long_message_chars": 19406
+    }
+  ]
+}

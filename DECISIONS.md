@@ -449,3 +449,23 @@ add a new entry that says it replaces the old one.
 - **Windows run one at a time:** int8 rounding depends on the largest values in a batch, so batched messages could be detected differently as a conversation grows, which would shift stand-ins (D-018).
 - **A false alarm, for the record:** the first conversion check reported 217 different tags. The conversion was right; exporting had switched the original model back to training mode (dropout on), so the check compared against a noisy original. With that fixed, all 33,678 checked tokens agree.
 - **Still to check:** all of this was measured on this Mac (ARM). int8 maths can round differently on x86, which Render uses; checked in the Docker step.
+
+## D-025: Speed and memory, and loading the model straight from disk
+- **Date:** 2026-12-22
+- **Status:** accepted
+- **Context:** Day 5 step 2. The target server has 512 MB of memory. `scripts/benchmark.py` runs the gateway code plus detector in a fresh process per version and masks 150 validation documents (median 743 characters) one after another; results in `eval/results/benchmark.json`.
+- **Results (Apple M5, CPU only, on battery):**
+
+  | | cores | loads in | typical (p50) | slow end (p95) | peak memory |
+  |---|---|---|---|---|---|
+  | PyTorch | all | 3.8 s | 34 ms | 96 ms | 1,153 MB (1,546 with a 19,000-character message) |
+  | ONNX, full size | all | 0.6 s | 23 ms | 85 ms | 1,728 MB |
+  | ONNX int8, loaded normally | all | 0.5 s | 22 ms | 84 ms | 615 MB |
+  | **ONNX int8, mapped from disk** | all | 0.5 s | **22 ms** | **82 ms** | **458 MB** |
+  | PyTorch | 1 | 3.8 s | 38 ms | 127 ms | 1,152 MB |
+  | **ONNX int8, mapped from disk** | 1 | 0.5 s | **36 ms** | **138 ms** | **457 MB** |
+- **Options considered to get under 512 MB:** fewer graph optimizations, no prepacking, no memory arena (each saved under 15 MB or raised the peak, and some changed the rounding); **ONNX Runtime's own `.ort` format, memory-mapped** (chosen).
+- **Decision:** the server loads `models/onnx/int8-all/model.ort`, made by `quantize_onnx.py pack`, used straight from disk instead of being copied into memory. Results are identical: same spans on 600 of 600 validation documents, and the same predictions on the test set.
+- **Consequences:**
+  - The margin is thin: about 55 MB on this Mac. Whether it fits on the real server is **not proven yet**; the Docker step tests it on Linux/x86 with a hard 512 MB limit. If it does not fit, the tokenizer's vocabulary (about 150 MB) is the next thing to shrink.
+  - Shrinking saved memory, not much time: int8 is about as fast as full-size ONNX here.

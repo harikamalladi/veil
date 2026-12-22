@@ -13,7 +13,7 @@ Configuration (environment variables, or .env):
   GEMINI_API_KEY     required: the key Veil uses to call Gemini
   VEIL_ACCESS_KEY    optional: if set, callers must send it as their API key ("Bearer <key>")
   VEIL_DONT_MASK     optional: labels to leave unmasked, e.g. ORG,DOB (D-011)
-  VEIL_MODEL_DIR     optional: folder with model.onnx and tokenizer.json (default: models/onnx/int8-all)
+  VEIL_MODEL_DIR     optional: folder with model.ort and tokenizer.json (default: models/onnx/int8-all)
   VEIL_UPSTREAM      optional: the LLM's OpenAI-compatible base URL (default: Gemini)
   VEIL_LOG_MASKED    optional, for local debugging only: 1 logs the masked text sent to the LLM.
                      Off by default: anything the detector missed would appear in that log.

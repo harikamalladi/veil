@@ -20,18 +20,21 @@ MODEL_DIR = Path("models/onnx/int8-all")
 
 
 class OnnxModelDetector:
-    def __init__(self, model_dir: Path | None = None, threads: int = 0):
+    def __init__(self, model_dir: Path | None = None, threads: int = 0, file: str = "model.ort"):
         folder = Path(model_dir or os.environ.get("VEIL_MODEL_DIR") or MODEL_DIR)
-        for name in ("model.onnx", "tokenizer.json"):
+        for name in (file, "tokenizer.json"):
             if not (folder / name).exists():
                 raise FileNotFoundError(f"{folder / name} is missing: run scripts/export_onnx.py, then "
-                                        f"scripts/quantize_onnx.py build (or set VEIL_MODEL_DIR)")
+                                        f"scripts/quantize_onnx.py build and pack (or set VEIL_MODEL_DIR)")
         self.tok = Tokenizer.from_file(str(folder / "tokenizer.json"))
         self.tok.no_padding()
         self.tok.enable_truncation(MAX_LEN, stride=STRIDE)
         opts = ort.SessionOptions()
         opts.intra_op_num_threads = threads          # 0 = let ONNX Runtime decide
-        self.session = ort.InferenceSession(str(folder / "model.onnx"), opts, providers=["CPUExecutionProvider"])
+        if file.endswith(".ort"):                    # use the file straight from disk instead of copying it (D-025)
+            opts.add_session_config_entry("session.use_memory_mapped_ort_model", "1")
+            opts.add_session_config_entry("session.use_ort_model_bytes_for_initializers", "1")
+        self.session = ort.InferenceSession(str(folder / file), opts, providers=["CPUExecutionProvider"])
 
     def detect(self, text: str) -> list[Span]:
         first = self.tok.encode(text)

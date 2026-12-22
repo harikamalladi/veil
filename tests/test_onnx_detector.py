@@ -9,7 +9,7 @@ import pytest
 
 from veil.onnx_detector import MODEL_DIR, OnnxCombinedDetector, OnnxModelDetector
 
-needs_model = pytest.mark.skipif(not (MODEL_DIR / "model.onnx").exists(), reason="int8 model not built")
+needs_model = pytest.mark.skipif(not (MODEL_DIR / "model.ort").exists(), reason="int8 model not built")
 
 
 def test_missing_model_is_a_clear_error(tmp_path):

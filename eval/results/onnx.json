@@ -3,7 +3,7 @@
   "date": "2026-12-22",
   "testset_sha256": "1d6042536071f3d4de533f422b4d5bfb4d3c53ccd41f308380c66d6601171153",
   "documents": 150,
-  "seconds": 1.73,
+  "seconds": 2.55,
   "doc_leak": 0.26666666666666666,
   "over_mask": 0.014828886557600158,
   "per_label": {

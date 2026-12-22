@@ -2,6 +2,7 @@
 
 Usage:
   uv run --no-sync python scripts/quantize_onnx.py build           make every variant in models/onnx/
+  uv run --no-sync python scripts/quantize_onnx.py pack            turn the chosen variant into model.ort, the file the server loads
   uv run --no-sync python scripts/quantize_onnx.py score fp32      score one variant on validation (several can run at once)
 """
 
@@ -39,6 +40,18 @@ def build():
         shutil.copy(ROOT / "fp32/tokenizer.json", out / "tokenizer.json")
         print(f"{name}: {(out / 'model.onnx').stat().st_size / 1e6:.0f} MB")
     pre.unlink()
+
+
+def pack(name: str = "int8-all"):
+    """ONNX Runtime's own format, which can be memory-mapped (used straight from disk) instead of copied into memory:
+    peak memory 615 -> 430 MB with the same results (D-025). EXTENDED, not ALL: ALL adds steps tied to one processor type."""
+    opts = ort.SessionOptions()
+    opts.graph_optimization_level = ort.GraphOptimizationLevel.ORT_ENABLE_EXTENDED
+    out = ROOT / name / "model.ort"
+    opts.optimized_model_filepath = str(out)
+    opts.add_session_config_entry("session.save_model_format", "ORT")
+    ort.InferenceSession(str(ROOT / name / "model.onnx"), opts, providers=["CPUExecutionProvider"])
+    print(f"saved {out} ({out.stat().st_size / 1e6:.0f} MB)")
 
 
 def score(name: str, threads: int):
@@ -81,8 +94,11 @@ def score(name: str, threads: int):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("action", choices=["build", "score"])
+    ap.add_argument("action", choices=["build", "pack", "score"])
     ap.add_argument("variant", nargs="?", choices=["fp32", *VARIANTS])
     ap.add_argument("--threads", type=int, default=2)
     a = ap.parse_args()
-    build() if a.action == "build" else score(a.variant, a.threads)
+    if a.action == "score":
+        score(a.variant or ap.error("name a variant to score"), a.threads)
+    else:
+        {"build": build, "pack": pack}[a.action]()
