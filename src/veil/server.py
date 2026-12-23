@@ -164,7 +164,7 @@ def create_app(detector: Detector | None = None, config: Config | None = None,
 
         data, restored, unknown = restore_response(upstream.json(), mapping)
         if unknown:
-            log.warning("reply contained %d stand-in-like strings with no real value: %s", len(unknown), unknown)
+            log.warning("reply contained %d stand-in-like strings with no real value", len(unknown))   # the count only, never the text
         headers = {"x-veil-masked": str(sum(counts.values())), "x-veil-restored": str(restored)}
         return JSONResponse(content=data, headers=headers)
 
@@ -225,7 +225,7 @@ def create_app(detector: Detector | None = None, config: Config | None = None,
                 unknown = [u for sr in restorers.values() for u in sr.report().unknown]
                 log.info("stream finished: %d values restored", restored)
                 if unknown:
-                    log.warning("reply contained %d stand-in-like strings with no real value: %s", len(unknown), unknown)
+                    log.warning("reply contained %d stand-in-like strings with no real value", len(unknown))   # the count only, never the text
             except (httpx.HTTPError, json.JSONDecodeError) as e:
                 # The connection broke mid-reply: tell the caller in OpenAI's format instead of stopping silently.
                 log.warning("stream from the LLM broke: %s", e)

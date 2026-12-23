@@ -322,3 +322,16 @@ def test_round_trip_with_random_badly_cut_spans():
         assert restore(masked[0], m)[0] == d.text, d.id
         pieces = [masked[0][i:i + 7] for i in range(0, len(masked[0]), 7)]
         assert streamed(masked[0], m, pieces)[0] == d.text, d.id
+
+
+def test_report_never_contains_part_of_a_real_value():
+    """The word before a restored number used to make "Aadhaar 3588" look like a leftover stand-in, and it was logged."""
+    from veil.masking import Mapping
+    m = Mapping()
+    fake = m.stand_in_for("AADHAAR", "3588 1399 8697")
+    reply = f"Aadhaar {fake} is noted. Ask Person_9."
+    text, rep = restore(reply, m)
+    assert text == "Aadhaar 3588 1399 8697 is noted. Ask Person_9."
+    assert rep.unknown == ["Person_9"]
+    _, sr = streamed(reply, m, [reply[i:i + 4] for i in range(0, len(reply), 4)])
+    assert sr.report().unknown == ["Person_9"]

@@ -323,6 +323,8 @@ _LOOKS_LIKE_STAND_IN = re.compile(
     r"(?i)" + _EDGE_BEFORE + r"(?:" + "|".join(re.escape(p).replace("_", "[_ ]?") for p in sorted({*WORD_PREFIX.values(), *LABEL_NAMES} - {"EMAIL", "UPI_ID", "IP_ADDRESS"}, key=len, reverse=True))
     + r")\\?[_ ]?\d+" + _EDGE_AFTER + r"|\bemail\d+@example\.com\b|\bupi\d+@okexample\b")
 
+_BLANK = "\x00"      # stands where a value was restored, when looking for leftover stand-ins
+
 
 @dataclass
 class RestoreReport:
@@ -344,14 +346,17 @@ def restore(text: str, mapping: Mapping) -> tuple[str, RestoreReport]:
     Stand-in-like text that matches nothing (e.g. 'Person_7' when only 3 people exist) is left as it is
     and listed in the report, never silently guessed."""
     report = RestoreReport()
+    scan = text                                 # what the LLM itself wrote, with the restored places blanked out
     if mapping.to_real:
         pattern, keys = _restore_pattern(mapping)
 
         def put_back(m: re.Match) -> str:
             report.restored += 1
             return mapping.to_real[keys[int(m.lastgroup[1:])]]
+        scan = pattern.sub(_BLANK, text)
         text = pattern.sub(put_back, text)
-    report.unknown = [m.group(0) for m in _LOOKS_LIKE_STAND_IN.finditer(text)]
+    # Never look at restored text: "Aadhaar 3588 ..." would match, and part of a real value would be reported.
+    report.unknown = [m.group(0) for m in _LOOKS_LIKE_STAND_IN.finditer(scan)]
     return text, report
 
 
@@ -373,7 +378,7 @@ class StreamRestorer:
         self.mapping = mapping
         self.buf = ""                  # received but not yet sent
         self.ctx = ""                  # the last characters already sent (raw), for the edge checks
-        self.sent: list[str] = []
+        self.scan: list[str] = []      # sent text with restored values blanked out, for report()
         self.restored = 0
         if mapping.to_real:
             self.pattern, self.keys = _restore_pattern(mapping)
@@ -390,19 +395,19 @@ class StreamRestorer:
         return self._release(final=True)
 
     def report(self) -> RestoreReport:
-        text = "".join(self.sent)
+        text = "".join(self.scan)
         return RestoreReport(self.restored, [m.group(0) for m in _LOOKS_LIKE_STAND_IN.finditer(text)])
 
     def _release(self, final: bool) -> str:
         if self.pattern is None:
             out, self.buf = self.buf, ""
-            self.sent.append(out)
+            self.scan.append(out)
             return out
         cut = len(self.buf) if final else len(self.buf) - self.hold
         if cut <= 0:
             return ""
         text, base = self.ctx + self.buf, len(self.ctx)
-        out, pos = [], base
+        out, scan, pos = [], [], base
         for m in self.pattern.finditer(text, base):
             if m.start() >= base + cut:
                 break
@@ -411,12 +416,13 @@ class StreamRestorer:
                 break
             out.append(text[pos:m.start()])
             out.append(self.mapping.to_real[self.keys[int(m.lastgroup[1:])]])
+            scan += [text[pos:m.start()], _BLANK]
             self.restored += 1
             pos = m.end()
         out.append(text[pos:base + cut])
+        scan.append(text[pos:base + cut])
         released = text[base:base + cut]
         self.ctx = (self.ctx + released)[-self.CONTEXT:]
         self.buf = self.buf[cut:]
-        result = "".join(out)
-        self.sent.append(result)
-        return result
+        self.scan += scan
+        return "".join(out)
