@@ -433,7 +433,7 @@ add a new entry that says it replaces the old one.
 
 ## D-024: The shipped model: ONNX, shrunk to int8
 - **Date:** 2026-12-22
-- **Status:** accepted
+- **Status:** accepted, but the variant was replaced by D-027 (`int8-all` gave worse answers on x86)
 - **Context:** Day 5 step 1. The trained model is 539 MB and needs PyTorch; the target server has 512 MB of memory.
 - **Options considered (F1 on the validation set, 2,269 documents; `eval/results/quantization/`):**
 
@@ -452,7 +452,7 @@ add a new entry that says it replaces the old one.
 
 ## D-025: Speed and memory, and loading the model straight from disk
 - **Date:** 2026-12-22
-- **Status:** accepted
+- **Status:** accepted; the numbers below are for the first small model, D-027 has the shipped one's
 - **Context:** Day 5 step 2. The target server has 512 MB of memory. `scripts/benchmark.py` runs the gateway code plus detector in a fresh process per version and masks 150 validation documents (median 743 characters) one after another; results in `eval/results/benchmark.json`.
 - **Results (Apple M5, CPU only, on battery):**
 
@@ -472,7 +472,7 @@ add a new entry that says it replaces the old one.
 
 ## D-026: The Docker image, and two problems it uncovered
 - **Date:** 2026-12-22
-- **Status:** in progress (problem 2 is not solved yet, so the image must not be deployed)
+- **Status:** accepted (problem 2 is solved in D-027)
 - **The image:** `python:3.12-slim`, built for x86, two stages, runs as an ordinary user, no access log. `.dockerignore` excludes everything and lets back in only the source, the shrunk model and the package list, so `.env`, git history, data and logs cannot get in. `datasets` and `pandas` moved to the training group. Size: 225 MB to download, 772 MB unpacked.
 - **Measured (x86 emulated on this Mac):** under a hard 512 MB limit with no swap, 41 requests peaked at **285 MB**, nothing was killed; callers without the access key get 401; the Gemini key is not in the final image.
 - **Problem 1, fixed: some replies were not restored.** 19 of 200 messages with *real* model output did not come back exactly. The model sometimes marks part of a word, so `AULAKH` became `APerson_1KH`: part of the name leaked and the stand-in could not be restored. The Day 3 round-trip tests missed it because they used perfect hand-made labels. Now:
@@ -480,4 +480,23 @@ add a new entry that says it replaces the old one.
   - number-like values that are very short (under 6 characters) or odd (line breaks, unusual symbols) get a readable stand-in (`PAN_1`) instead of a same-shape fake, which could match unrelated text;
   - numbers with brackets or double separators, such as `(587) 392-8755`, restore correctly.
   - Evidence: 0 of 200 failures with real output, 0 of 5,400 with randomly placed and badly cut spans.
-- **Problem 2, open: int8 gives different answers on x86.** On 32 short validation documents the spans were identical in only 20; F1 against the correct labels was 0.90 on the Mac and 0.87 in the emulated x86. Likely cause, not yet confirmed: x86 chips without a special instruction set (VNNI) can overflow when multiplying 8-bit numbers. Next: rebuild the int8 model with `reduce_range` (7-bit weights, made for this case), check it on validation on both chips, then confirm once on the test set.
+- **Problem 2, solved in D-027: int8 gives different answers on x86.** On 32 short validation documents the spans were identical in only 20; F1 against the correct labels was 0.90 on the Mac and 0.87 in the emulated x86.
+
+## D-027: One scale per small block, so the small model works on x86 too
+- **Date:** 2026-12-23
+- **Status:** accepted; replaces the `int8-all` variant of D-024
+- **Context:** problem 2 of D-026. Render's servers are x86, so the Mac's score did not describe what users would get.
+- **First theory, half right:** 8-bit multiplication overflows on x86 chips without the VNNI instructions. True: tested alone on the emulated chip, 100% of the results were wrong with 8-bit weights and 0% with 7-bit weights. But a 7-bit model still differed on 12 of 32 documents, so this was not the main cause.
+- **Main cause:** `int8-all` also squeezes the numbers *flowing through* the model to 8 bits, with one scale per whole table. The likely mechanism is that a few very large values make the scale coarse for all the others. ONNX Runtime's optimized routine on Apple chips avoids most of this, so the Mac looked better than normal. Evidence, tags differing from the full-size model on 1,047 tokens (6 documents):
+
+  | | Mac | x86 (emulated) |
+  |---|---|---|
+  | full size | 0 | 0 |
+  | 7-bit, one scale per table | 15 (58 with optimizations off) | 52 |
+  | **8-bit, one scale per block of 32 (`blocks-int8`)** | **4** | **3** |
+  | same, multiplying in 32-bit decimals (`blocks-float`) | 1 | 1 |
+- **Decision:** `blocks-int8` (ONNX Runtime's `MatMulNBits`). Both block versions score 0.9587 on validation (full size 0.9590) and both fit in memory; `blocks-int8` is the faster one on x86. On the 32 documents x86 and the Mac now agree on 30, with F1 0.892 and 0.894.
+- **Frozen test set, run once after choosing:** F1 0.845 (full size 0.847, `int8-all` 0.836), items leaked 6.6%, documents leaking 0.260. The choice was made on validation and the x86 check, not on this score.
+- **Cost: speed.** On the Mac 50 ms per typical document on all cores against 38 for `int8-all`, and 96 against 40 on one core. On the emulated chip about 2.4 times slower than the 7-bit model (16 s against 6.5 s per document, one core). Emulated times say nothing about real ones; the real speed is measured after deploying.
+- **The image with this model:** 243 MB to download, 795 MB on disk. Under the 512 MB limit the whole container peaked at 260 MB (the process, counting model pages it maps from disk, at 378 MB); 12 of 12 messages were restored exactly; nothing was killed.
+- **Lesson:** measure on the kind of chip that will run it. A score on the development machine can hide a problem.

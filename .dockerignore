@@ -4,7 +4,7 @@
 !pyproject.toml
 !uv.lock
 !src
-!models/onnx/int8-all/model.ort
-!models/onnx/int8-all/tokenizer.json
+!models/onnx/blocks-int8/model.ort
+!models/onnx/blocks-int8/tokenizer.json
 **/__pycache__
 **/*.pyc

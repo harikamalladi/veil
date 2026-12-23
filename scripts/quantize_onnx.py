@@ -19,30 +19,52 @@ import numpy as np
 import onnxruntime as ort
 
 ROOT = Path("models/onnx")
-VARIANTS = {   # name: (operations to shrink, one scale per row?)
-    "int8-layers": (["MatMul"], False),
-    "int8-layers-pc": (["MatMul"], True),
-    "int8-all": (["MatMul", "Gather"], False),        # Gather = the word-piece table lookup
-    "int8-all-pc": (["MatMul", "Gather"], True),
+VARIANTS = {   # name: (operations to shrink, one scale per row?, 7-bit weights?)
+    "int8-layers": (["MatMul"], False, False),
+    "int8-layers-pc": (["MatMul"], True, False),
+    "int8-all": (["MatMul", "Gather"], False, False),        # Gather = the word-piece table lookup
+    "int8-all-pc": (["MatMul", "Gather"], True, False),
+    # 7-bit weights leave headroom, so sums can't overflow on x86 chips without the VNNI instructions (D-026)
+    "int7-all": (["MatMul", "Gather"], False, True),
 }
+# One scale per block of 32 numbers instead of one per table, for the weights and the numbers flowing through.
+# The only kind that gives the same answers on x86 as on the Mac (D-026). Value = how it multiplies.
+BLOCK_VARIANTS = {"blocks-int8": 4, "blocks-float": 1}      # 4 = in 8-bit, 1 = in ordinary 32-bit decimals
 
 
-def build():
+def build(only: str | None = None):
+    import onnx
     from onnxruntime.quantization import QuantType, quantize_dynamic
     from onnxruntime.quantization.shape_inference import quant_pre_process
     pre = ROOT / "prepared.onnx"
     quant_pre_process(str(ROOT / "fp32/model.onnx"), str(pre), skip_symbolic_shape=True)
-    for name, (ops, per_channel) in VARIANTS.items():
+    for name, (ops, per_channel, seven_bit) in VARIANTS.items():
+        if only and name != only:
+            continue
         out = ROOT / name
         out.mkdir(parents=True, exist_ok=True)
         quantize_dynamic(str(pre), str(out / "model.onnx"), weight_type=QuantType.QInt8,
-                         op_types_to_quantize=ops, per_channel=per_channel)
+                         op_types_to_quantize=ops, per_channel=per_channel, reduce_range=seven_bit)
+        shutil.copy(ROOT / "fp32/tokenizer.json", out / "tokenizer.json")
+        print(f"{name}: {(out / 'model.onnx').stat().st_size / 1e6:.0f} MB")
+    from onnxruntime.quantization.matmul_nbits_quantizer import MatMulNBitsQuantizer
+    for name, level in BLOCK_VARIANTS.items():
+        if only and name != only:
+            continue
+        out = ROOT / name
+        out.mkdir(parents=True, exist_ok=True)
+        small_table = ROOT / f"{name}-table.onnx"          # first the word-piece table, then the multiplications
+        quantize_dynamic(str(pre), str(small_table), weight_type=QuantType.QInt8, op_types_to_quantize=["Gather"])
+        q = MatMulNBitsQuantizer(onnx.load(str(small_table)), bits=8, block_size=32, is_symmetric=True, accuracy_level=level)
+        q.process()
+        q.model.save_model_to_file(str(out / "model.onnx"))
+        small_table.unlink()
         shutil.copy(ROOT / "fp32/tokenizer.json", out / "tokenizer.json")
         print(f"{name}: {(out / 'model.onnx').stat().st_size / 1e6:.0f} MB")
     pre.unlink()
 
 
-def pack(name: str = "int8-all"):
+def pack(name: str = "blocks-int8"):
     """ONNX Runtime's own format, which can be memory-mapped (used straight from disk) instead of copied into memory:
     peak memory 615 -> 430 MB with the same results (D-025). EXTENDED, not ALL: ALL adds steps tied to one processor type."""
     opts = ort.SessionOptions()
@@ -95,10 +117,10 @@ def score(name: str, threads: int):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("action", choices=["build", "pack", "score"])
-    ap.add_argument("variant", nargs="?", choices=["fp32", *VARIANTS])
+    ap.add_argument("variant", nargs="?", choices=["fp32", *VARIANTS, *BLOCK_VARIANTS])
     ap.add_argument("--threads", type=int, default=2)
     a = ap.parse_args()
     if a.action == "score":
         score(a.variant or ap.error("name a variant to score"), a.threads)
     else:
-        {"build": build, "pack": pack}[a.action]()
+        {"build": build, "pack": pack}[a.action](*([a.variant] if a.variant else []))

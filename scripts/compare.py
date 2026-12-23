@@ -96,7 +96,7 @@ def main():
     md.append(f"\nVeil's model on its own (without the rules): F1 {num(m['f1'])}, items leaked {pct(m['item_leak'])}, "
               f"documents leaking {num(r['model']['doc_leak'])}. The rules add checksum-confirmed labels (D-017).\n\n")
     s, sa = r["onnx"], r["onnx"]["per_label"]["ALL"]
-    md.append(f"**The version the server ships** is the same model shrunk to int8 (D-024), and it scores slightly lower: "
+    md.append(f"**The version the server ships** is the same model shrunk to int8 (D-024, D-027), and it scores slightly lower: "
               f"F1 {sa['f1']:.3f} (full-size: {ALL['combined']['f1']:.3f}), items leaked {pct(sa['item_leak'])}, "
               f"documents leaking {num(s['doc_leak'])}, normal text masked by mistake {pct(s['over_mask'])}, "
               f"about {1000 * s['seconds'] / s['documents']:.0f} ms per document on this Mac's CPU.\n\n")

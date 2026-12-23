@@ -18,7 +18,8 @@ from pathlib import Path
 
 N = 150              # documents per version: enough for a steady p95, and the whole benchmark takes about a minute
 OUT = Path("eval/results/benchmark.json")
-RUNS = [("pytorch", 0), ("onnx-fp32", 0), ("onnx-int8", 0), ("int8-mapped", 0), ("pytorch", 1), ("int8-mapped", 1)]   # threads: 0 = all
+RUNS = [("pytorch", 0), ("fp32", 0), ("int8-all", 0), ("blocks-int8", 0), ("blocks-float", 0),      # threads: 0 = all
+        ("pytorch", 1), ("int8-all", 1), ("blocks-int8", 1), ("blocks-float", 1)]                  # names = folders in models/onnx/
 
 
 def rss_mb() -> float:
@@ -39,9 +40,8 @@ def worker(version: str, threads: int) -> dict:
         det = CombinedDetector(ModelDetector(device="cpu"))
     else:
         from veil.onnx_detector import OnnxCombinedDetector, OnnxModelDetector
-        folder = Path("models/onnx") / ("fp32" if version == "onnx-fp32" else "int8-all")
-        det = OnnxCombinedDetector(OnnxModelDetector(folder, threads=threads,
-                                                     file="model.ort" if version == "int8-mapped" else "model.onnx"))
+        det = OnnxCombinedDetector(OnnxModelDetector(Path("models/onnx") / version, threads=threads,
+                                                     file="model.onnx" if version == "fp32" else "model.ort"))
     loaded, load_s = rss_mb(), time.perf_counter() - start
     texts = [json.loads(line)["text"] for line in Path("data/mix/val.jsonl").open()]
     docs = random.Random(5).sample(texts, N)
@@ -66,17 +66,17 @@ def main():
         print(json.dumps(worker(sys.argv[1], int(sys.argv[2]))))
         return
     rows = []
-    print(f"{'version':11s} {'cores':>5s} {'load s':>7s} {'p50 ms':>7s} {'p95 ms':>7s} {'peak MB':>8s} {'+long msg':>9s}")
+    print(f"{'version':12s} {'cores':>5s} {'load s':>7s} {'p50 ms':>7s} {'p95 ms':>7s} {'peak MB':>8s} {'+long msg':>9s}")
     for version, threads in RUNS:
         r = subprocess.run([sys.executable, __file__, version, str(threads)], capture_output=True, text=True)
         if r.returncode:
             sys.exit(f"{version} failed:\n{r.stderr[-1500:]}")
         d = json.loads(r.stdout.strip().splitlines()[-1])
         rows.append(d)
-        print(f"{version:11s} {d['threads']!s:>5s} {d['load_s']:7.1f} {d['p50_ms']:7.1f} {d['p95_ms']:7.1f} "
+        print(f"{version:12s} {d['threads']!s:>5s} {d['load_s']:7.1f} {d['p50_ms']:7.1f} {d['p95_ms']:7.1f} "
               f"{d['mb_after_docs']:8.0f} {d['mb_after_long_message']:9.0f}", flush=True)
     OUT.write_text(json.dumps({"machine": platform.platform(), "documents": N, "runs": rows}, indent=2) + "\n")
-    print(f"gateway code alone: {rows[2]['mb_gateway_only']:.0f} MB; median document {rows[0]['median_chars']} characters; "
+    print(f"gateway code alone: {rows[1]['mb_gateway_only']:.0f} MB; median document {rows[0]['median_chars']} characters; "
           f"long message {rows[0]['long_message_chars']} characters\nsaved {OUT}")
 
 

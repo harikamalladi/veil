@@ -16,7 +16,7 @@ from veil.combining import Combined, longest_wins
 from veil.data.bio import MAX_LEN, STRIDE, decode
 from veil.spans import Span
 
-MODEL_DIR = Path("models/onnx/int8-all")
+MODEL_DIR = Path("models/onnx/blocks-int8")
 
 
 class OnnxModelDetector:

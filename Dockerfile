@@ -19,7 +19,7 @@ WORKDIR /app
 # Run as an ordinary user, not as administrator, so a break-in could do less.
 RUN useradd --system --uid 10001 veil
 COPY --from=build /app/.venv ./.venv
-COPY models/onnx/int8-all ./models/onnx/int8-all
+COPY models/onnx/blocks-int8 ./models/onnx/blocks-int8
 COPY src ./src
 ENV PATH=/app/.venv/bin:$PATH PYTHONPATH=/app/src PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1 PORT=8000
 USER veil
