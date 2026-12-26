@@ -137,4 +137,4 @@ The code is under the [MIT licence](LICENSE): use it, change it and share it, al
 - Base model: [DeBERTa-v3-small](https://huggingface.co/microsoft/deberta-v3-small) by Microsoft, MIT
 - Fonts: Rozha One and Schibsted Grotesk, SIL Open Font License
 
-Built with [Claude Code](https://claude.com/claude-code).
+Made by [Harika Malladi](https://github.com/harikamalladi).
