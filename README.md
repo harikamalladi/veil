@@ -60,6 +60,7 @@ These are the scores of the version that runs live: 166 MB, no PyTorch. On the l
 - **Details it misses:** about 7 in 100 on our test. Company names, passwords and reference numbers are the hardest. Treat it as strong protection, not a guarantee.
 - **Whoever runs the server.** Veil has to see the real text to hide it, and a hosted copy can't prove which code it runs. For real data, run your own copy.
 - **What a message gives away by its meaning,** such as "the mayor of a small town", or health and religion, which are not masked.
+- **Anything that isn't message text.** Images, files and tool definitions are passed on as they are.
 - **The last four digits** of cards and bank accounts. They stay real so that "the card ending 4242" still makes sense.
 
 **What is stored:** nothing. The list of swaps lasts for one request. Veil's logs hold counts ("masked 3 values"), not your text. A hosting company may keep its own request logs.
@@ -100,7 +101,14 @@ Optional settings, in `.env`:
 | `VEIL_DONT_MASK` | kinds to leave alone, for example `ORG,DOB` |
 | `VEIL_DEMO_REPLIES` | live Gemini replies a day on the demo page (off by default) |
 
-There is also a [Dockerfile](Dockerfile), and [DEPLOY.md](DEPLOY.md) explains putting it on Vercel.
+**With Docker:** clone the project, fetch the model and fill in `.env` as above, then:
+
+```bash
+docker build -t veil .
+docker run --rm -p 127.0.0.1:8000:8000 --env-file .env veil
+```
+
+**Online:** [DEPLOY.md](DEPLOY.md) explains putting it on Vercel, step by step.
 
 ## How it was built
 
@@ -119,10 +127,14 @@ There is also a [Dockerfile](Dockerfile), and [DEPLOY.md](DEPLOY.md) explains pu
 
 All personal data in this project is made up, including the keys that look real.
 
+## Licence
+
+The code is under the [MIT licence](LICENSE): use it, change it and share it, also commercially, as long as you keep the copyright notice.
+
 ## Credits
 
-- Training data: [Nemotron-PII](https://huggingface.co/datasets/nvidia/Nemotron-PII) by NVIDIA, CC BY 4.0, relabelled for this project
-- Base model: [DeBERTa-v3-small](https://huggingface.co/microsoft/deberta-v3-small) by Microsoft
+- Training data: [Nemotron-PII](https://huggingface.co/datasets/nvidia/Nemotron-PII) by NVIDIA, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), relabelled for this project, plus made-up Indian documents written with Gemini ([Google's terms](https://ai.google.dev/gemini-api/terms) cover how those may be used)
+- Base model: [DeBERTa-v3-small](https://huggingface.co/microsoft/deberta-v3-small) by Microsoft, MIT
 - Fonts: Rozha One and Schibsted Grotesk, SIL Open Font License
 
 Built with [Claude Code](https://claude.com/claude-code).
