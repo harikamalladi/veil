@@ -319,7 +319,7 @@ add a new entry that says it replaces the old one.
 ## D-017: The combined detector (model + rules) and its first score on the frozen test set
 - **Date:** 2026-12-18
 - **Status:** accepted
-- **Context:** Day 2 step 5. The trained model (D-016) becomes a detector like the rules and Presidio, is combined with the rules as PLAN.md describes, and both are scored on the frozen test set (D-012).
+- **Context:** Day 2 step 5. The trained model (D-016) becomes a detector like the rules and Presidio, is combined with the rules as planned, and both are scored on the frozen test set (D-012).
 - **Decision:**
   - `ModelDetector` (`src/veil/detector.py`): text → 256-token windows (64 overlap) → most likely tag per token → character spans; spans from overlapping windows are merged, longest first.
   - `combine(model, rules)`:

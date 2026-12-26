@@ -36,7 +36,7 @@ def training_texts(source: str):
         return
     for path in NEMOTRON:
         if not path.exists():
-            raise SystemExit(f"missing {path}: download Nemotron-PII first (see PLAN.md)")
+            raise SystemExit(f"missing {path}: download Nemotron-PII first from https://huggingface.co/datasets/nvidia/Nemotron-PII")
         yield from pd.read_parquet(path, columns=["text"]).text
 
 

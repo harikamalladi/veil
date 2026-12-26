@@ -4,7 +4,7 @@ Gemini is given the same label definitions as everything else and asked to list 
 in each document, as JSON. LLMs are bad at counting character positions, so it returns the values
 themselves; we then find every occurrence of each value in the text to get spans.
 
-Free tier (CLAUDE.md): several documents per request, one request every 10 s at most, every reply cached
+Free tier: several documents per request, one request every 10 s at most, every reply cached
 to data/cache/gemini_detect/<model>/ keyed by the document's fingerprint, so a re-run costs nothing and a
 stopped run resumes. Values Gemini returns that do not occur in the text are counted, not silently dropped.
 """
