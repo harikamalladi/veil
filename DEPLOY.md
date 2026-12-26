@@ -22,6 +22,10 @@ Two free accounts are needed. You create them and type the keys yourself.
    | `GEMINI_API_KEY` | your Gemini key |
    | `VEIL_ACCESS_KEY` | a long random password; `openssl rand -hex 24` makes one |
    | `VEIL_DEMO_REPLIES` | `50` |
+   | `VERCEL_SUPPORT_LARGE_FUNCTIONS` | `1` |
+
+   The last one is needed because Veil is about 363 MB. Vercel's 500 MB limit for Python only applies when Vercel
+   chooses the install command itself; with ours the limit is 225 MB unless this option (a beta) is on.
 4. Press **Deploy**. The first build takes a few minutes.
 
 ## 3. Check
