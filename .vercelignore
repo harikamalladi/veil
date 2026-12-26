@@ -1,0 +1,13 @@
+# Send Vercel only what the server needs: everything is excluded, then the needed files are let back in.
+/*
+!/index.py
+!/pyproject.toml
+!/uv.lock
+!/vercel.json
+!/src
+!/models
+!/scripts
+/scripts/*
+!/scripts/fetch_model.py
+/models/*
+!/models/model.json

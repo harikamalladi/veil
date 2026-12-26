@@ -50,7 +50,8 @@ PAGE_HEADERS = {
 
 
 class DailyLimits:
-    """Counts for today, in memory only. A restart sets them back to zero; Google's own free-tier limit is behind them."""
+    """Counts for today, in memory only. A restart sets them back to zero, and a host that runs several copies
+    (Vercel) counts in each one separately. Google's own free-tier limit is the hard stop behind them."""
 
     def __init__(self, replies: int, today: Callable[[], date] = lambda: datetime.now(UTC).date()):
         self.replies, self.today = replies, today
@@ -76,8 +77,8 @@ class DailyLimits:
 
 
 def visitor_of(request: Request) -> str:
-    """The visitor's address. Behind Render's proxy it is the first one in x-forwarded-for. It can be faked, so the
-    per-visitor limit is only for fairness; the daily total is what protects the quota."""
+    """The visitor's address, from the host's proxy. Vercel sets x-forwarded-for itself; on other hosts it can be
+    faked, so the per-visitor limit is only for fairness."""
     forwarded = request.headers.get("x-forwarded-for", "").split(",")[0].strip()
     return forwarded or (request.client.host if request.client else "unknown")
 

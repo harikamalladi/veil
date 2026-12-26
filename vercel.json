@@ -1,0 +1,9 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "installCommand": "uv sync --active --frozen --no-default-groups --no-install-project",
+  "buildCommand": "python scripts/fetch_model.py",
+  "regions": ["bom1"],
+  "functions": {
+    "index.py": { "maxDuration": 60 }
+  }
+}

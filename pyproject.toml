@@ -50,6 +50,9 @@ train = [
     "transformers>=5.27.1",
 ]
 
+[tool.vercel]
+entrypoint = "index:app"
+
 [tool.uv]
-# Local commands include the baseline tools; the server image will leave them out (D-013).
+# Local commands include the baseline tools; the server leaves them out (D-013).
 default-groups = ["dev", "baselines", "datagen", "train"]

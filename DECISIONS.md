@@ -512,3 +512,22 @@ add a new entry that says it replaces the old one.
 - **The instruction tells Gemini to copy names, numbers and IDs exactly.** Without it, one test reply said "upi1 at okexample", which cannot be restored. The gateway (`/v1/chat/completions`) does **not** add this: it would change other people's prompts. Open question for later.
 - **Privacy:** fonts are served by Veil, not Google; a content security policy lets the page load and call only Veil; text is never inserted as HTML; answers are not cached; logs hold counts only.
 - **Found on the way:** the check for leftover stand-ins could log the first digits of a real number ("Aadhaar 3588"). Fixed in its own commit, with a test.
+
+## D-029: The public demo runs on Vercel, not Render
+- **Date:** 2026-12-26
+- **Status:** accepted (chosen by the user); not deployed yet
+- **Options considered (free plans, checked in each company's documentation on this date):**
+
+  | | Memory | Processor | When unused |
+  |---|---|---|---|
+  | Render | 512 MB | 0.1 of a core | sleeps after 15 minutes, about a minute to wake |
+  | **Vercel** | 2 GB | 1 core, 4 hours of computing a month | starts again on the next visit |
+  | Hugging Face Spaces | 16 GB | 2 cores | on paper the most generous; users report it was restricted in 2026 |
+- **Why:** Veil runs its own model on every message. On a tenth of a core that would take seconds per message.
+- **How:** `index.py` starts the server; `vercel.json` installs only the server's libraries (Vercel would otherwise install PyTorch, because our training tools are a default group); `.vercelignore` lets only the server's code through. Estimated size 375 MB of the 500 MB allowed.
+- **The model** is attached to a GitHub release. `scripts/fetch_model.py` downloads it during the build and stops if its SHA-256 fingerprint differs from `models/model.json`.
+- **Consequences:**
+  - Vercel may run several copies at once, and each has its own daily counter. Google's free-tier limit is the hard stop, so billing must stay off on the Gemini key.
+  - The public copy refuses to start without `VEIL_ACCESS_KEY`.
+  - The Docker image stays: it is how other people run their own private copy.
+- **Evidence:** a clean, read-only copy with only the uploaded files, installed with the same command, was ready in 4 s, used 379 MB and answered correctly (on the Mac, with a pretend Gemini). Not yet proven: the real build and speed on Vercel.
