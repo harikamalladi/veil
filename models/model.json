@@ -1,5 +1,5 @@
 {
-  "url": null,
+  "url": "https://github.com/harikamalladi/veil/releases/download/model-v1",
   "folder": "models/onnx/blocks-int8",
   "files": {
     "model.ort": "13612b498969bb1bd1df09006b003642bf6afa47ebd607fcbe374892004ae067",

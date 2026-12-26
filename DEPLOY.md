@@ -5,14 +5,12 @@ Two free accounts are needed. You create them and type the keys yourself.
 
 ## 1. GitHub
 1. Sign up at https://github.com.
-2. Settings > Emails: tick **Keep my email addresses private** and **Block command line pushes that expose my email**.
-   The page then shows a private address such as `12345678+name@users.noreply.github.com`.
-3. Before the first upload, replace the email in the project's history with that address.
-4. Create an empty **public** repository called `veil` (no README, no licence file), then upload the code.
-5. Releases > Create a new release, tag `model-v1`. Attach these two files from `models/onnx/blocks-int8/`:
+2. Create an empty **public** repository called `veil` (no README, no licence file), then upload the code:
+   `git remote add origin https://github.com/YOUR-NAME/veil.git` and `git push -u origin main`.
+   Commits show the email they were made with. To hide it, use the private address from Settings > Emails first.
+3. Releases > Create a new release, tag `model-v1`. Attach these two files from `models/onnx/blocks-int8/`:
    `model.ort` and `tokenizer.json`. Publish.
-6. Put the release's address in `models/model.json`, in `url`:
-   `https://github.com/YOUR-NAME/veil/releases/download/model-v1`. Commit and upload.
+4. `models/model.json` holds the release's address, in `url`. In your own copy, put your own name in it.
 
 ## 2. Vercel
 1. Sign up at https://vercel.com with **Continue with GitHub**, on the free Hobby plan.
