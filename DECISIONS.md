@@ -500,3 +500,15 @@ add a new entry that says it replaces the old one.
 - **Cost: speed.** On the Mac 50 ms per typical document on all cores against 38 for `int8-all`, and 96 against 40 on one core. On the emulated chip about 2.4 times slower than the 7-bit model (16 s against 6.5 s per document, one core). Emulated times say nothing about real ones; the real speed is measured after deploying.
 - **The image with this model:** 243 MB to download, 795 MB on disk. Under the 512 MB limit the whole container peaked at 260 MB (the process, counting model pages it maps from disk, at 378 MB); 12 of 12 messages were restored exactly; nothing was killed.
 - **Lesson:** measure on the kind of chip that will run it. A score on the development machine can hide a problem.
+
+## D-028: The demo page
+- **Date:** 2026-12-26
+- **Status:** accepted; design approved by the user after four sketches
+- **What:** one page served by the gateway itself (`src/veil/web/`), plus one endpoint, `POST /demo/message` (`src/veil/demo.py`).
+- **Look:** burgundy, blush and a little chartreuse. A curtain hangs over the message: real details beside it, stand-ins on it. Both versions share the same boxes, so words never move.
+- **Plain HTML, CSS and JavaScript, no framework** (React and others were the alternative): one page does not need one, there is no build step, and there is less to learn.
+- **The three examples are real** Veil + Gemini 3.5 Flash-Lite runs, saved in `examples.js` and labelled as saved, so they are instant and use no quota. The first draft of one message had a reference number with dashes that the detector missed; it was replaced by one it finds. The page states the miss rate (about 7 in 100).
+- **The page needs no access key, so the endpoint guards the Gemini key itself:** 1,000 characters at most, a fixed model and instruction, a daily total of replies for everyone (`VEIL_DEMO_REPLIES`, **off by default**), 15 messages a day per visitor, and a short queue. When replies run out, masking still works and the page says why. Counts live in memory, so a restart resets them; Google's own free-tier limit is behind them. A visitor's address can be faked, so only the daily total really protects the quota.
+- **The instruction tells Gemini to copy names, numbers and IDs exactly.** Without it, one test reply said "upi1 at okexample", which cannot be restored. The gateway (`/v1/chat/completions`) does **not** add this: it would change other people's prompts. Open question for later.
+- **Privacy:** fonts are served by Veil, not Google; a content security policy lets the page load and call only Veil; text is never inserted as HTML; answers are not cached; logs hold counts only.
+- **Found on the way:** the check for leftover stand-ins could log the first digits of a real number ("Aadhaar 3588"). Fixed in its own commit, with a test.

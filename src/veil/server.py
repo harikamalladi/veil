@@ -8,6 +8,8 @@ For every request:
 
 Nothing is stored between requests. Real values are never logged; only counts and stand-in names.
 
+The same server also shows the demo page at / (demo.py, D-028).
+
 Run:  uv run --no-sync uvicorn veil.server:app --port 8000
 Configuration (environment variables, or .env):
   GEMINI_API_KEY     required: the key Veil uses to call Gemini
@@ -15,6 +17,8 @@ Configuration (environment variables, or .env):
   VEIL_DONT_MASK     optional: labels to leave unmasked, e.g. ORG,DOB (D-011)
   VEIL_MODEL_DIR     optional: folder with model.ort and tokenizer.json (default: models/onnx/blocks-int8)
   VEIL_UPSTREAM      optional: the LLM's OpenAI-compatible base URL (default: Gemini)
+  VEIL_DEMO_REPLIES  optional: how many live Gemini replies a day the demo page may use, for all visitors together.
+                     Off (0) by default, because the demo page needs no access key. Masking works either way.
   VEIL_LOG_MASKED    optional, for local debugging only: 1 logs the masked text sent to the LLM.
                      Off by default: anything the detector missed would appear in that log.
 """
@@ -49,6 +53,7 @@ class Config:
     upstream_key: str
     access_key: str | None
     settings: MaskSettings
+    demo_replies: int = 0
 
     @classmethod
     def from_env(cls) -> "Config":
@@ -56,9 +61,12 @@ class Config:
         key = os.environ.get("GEMINI_API_KEY", "")
         if not key:
             raise RuntimeError("GEMINI_API_KEY is not set: put it in .env (see .env.example)")
+        replies = os.environ.get("VEIL_DEMO_REPLIES") or "0"
+        if not replies.isdigit():
+            raise ValueError(f"VEIL_DEMO_REPLIES must be a whole number such as 100, not {replies!r}")
         return cls(upstream_url=os.environ.get("VEIL_UPSTREAM", GEMINI_OPENAI_URL).rstrip("/"),
                    upstream_key=key, access_key=os.environ.get("VEIL_ACCESS_KEY") or None,
-                   settings=MaskSettings.from_env())
+                   settings=MaskSettings.from_env(), demo_replies=int(replies))
 
 
 def error(status: int, message: str, kind: str = "veil_error") -> JSONResponse:
@@ -127,6 +135,9 @@ def create_app(detector: Detector | None = None, config: Config | None = None,
         log.warning("NOT masking these labels (VEIL_DONT_MASK): %s", ", ".join(config.settings.unmasked))
     if not config.access_key:
         log.warning("VEIL_ACCESS_KEY is not set: anyone who can reach this server can use your Gemini key")
+
+    from veil.demo import add_demo
+    add_demo(app, detector, client, config)
 
     @app.get("/health")
     def health() -> dict:

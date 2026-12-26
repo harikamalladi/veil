@@ -360,6 +360,23 @@ def restore(text: str, mapping: Mapping) -> tuple[str, RestoreReport]:
     return text, report
 
 
+def split_stand_ins(text: str, mapping: Mapping) -> list[str | list[str]]:
+    """The text as parts, for showing both versions side by side: plain text, or [stand-in as written, real value].
+    Finds exactly what restore() puts back (tested)."""
+    if not mapping.to_real:
+        return [text] if text else []
+    pattern, keys = _restore_pattern(mapping)
+    parts, pos = [], 0
+    for m in pattern.finditer(text):
+        if m.start() > pos:
+            parts.append(text[pos:m.start()])
+        parts.append([m.group(0), mapping.to_real[keys[int(m.lastgroup[1:])]]])
+        pos = m.end()
+    if pos < len(text):
+        parts.append(text[pos:])
+    return parts
+
+
 # ---------- restoring a streamed reply (Day 3 step 4, D-022) ----------
 
 class StreamRestorer:

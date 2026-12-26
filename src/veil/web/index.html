@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Veil</title>
+<meta name="description" content="Veil hides your private details before a message reaches the AI, then puts them back in the answer.">
+<link rel="preload" href="/static/fonts/rozha-one-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/static/style.css">
+<script type="module" src="/static/main.js"></script>
+</head>
+<body>
+<div class="page"><canvas id="cloth" aria-hidden="true"></canvas><div class="in">
+<nav><b>Veil</b><a href="#how">How it works</a></nav>
+<h1>Tell AI everything,<br>except <span class="swap"><i>who you are</i><i aria-hidden="true">Person_1</i></span></h1>
+<p class="sub">Veil hides your private details before a message reaches the AI, then puts them back in the answer.</p>
+<div class="pick" role="group" aria-label="Example"></div>
+<div class="stage"><div class="sheet base"></div><div class="sheet veil" aria-hidden="true"><canvas id="folds"></canvas><div class="txt"></div></div><div class="rail"></div>
+<div class="grip" role="slider" tabindex="0" aria-label="Veil position" aria-valuemin="0" aria-valuemax="100"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 5l-5 5 5 5M13 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+<div class="ends"><span>What you see</span><span>What Gemini sees</span></div>
+<p class="source" aria-live="polite"></p>
+<p class="home">Your real details go straight back into Gemini’s answer.</p><div class="row"><button class="go" type="button">Write your own message</button><span class="warn">Don’t paste real personal data here. To use Veil for real, run your own copy.</span></div>
+</div></div>
+<section class="how" id="how" aria-label="How it works"><div class="pin"></div></section>
+
+<section class="pickl" id="choose"><div class="in"><h2>You decide what counts as private</h2>
+<p class="lead">Veil knows sixteen kinds of detail, and each has its own switch. Turn one off and Gemini sees it exactly as you typed it. The switches also apply to a message you write yourself, above.</p>
+<div class="bar"><span id="count" aria-live="polite"></span><button type="button" id="all">Turn everything off</button></div><div class="rows"></div></div></section>
+
+<section class="know" id="know"><div class="in"><h2>What happens to your words</h2>
+<p class="lead">The short version: they pass through, your private details are swapped out, and Veil saves nothing.</p>
+<dl><div><dt>Veil keeps nothing you write</dt><dd>The list of what was swapped lasts for one request, then it’s gone. The logs record how many details were hidden, not what they were. Gemini receives only the version with stand-ins, and Google’s own rules apply to that.</dd></div>
+<div><dt>The searching happens inside Veil</dt><dd>A small AI model we trained finds the details, right there on Veil’s own server. Your text isn’t sent to another service to be checked.</dd></div>
+<div><dt>You stay the same person all chat long</dt><dd>If you’re Person_1 in the first message, you’re Person_1 in the tenth, so Gemini can still follow the conversation.</dd></div>
+<div><dt>Card and account endings are real</dt><dd>Stand-ins keep the last four digits, so “the card ending 4242” still makes sense. Gemini does see those four.</dd></div>
+<div><dt>Your app barely changes</dt><dd>Veil speaks the same language as OpenAI’s API. If your app does too, point it at Veil’s address instead.</dd></div>
+<div><dt>It can miss things</dt><dd>In our test of 150 documents, about 7 in 100 private details got through. Company names, passwords and reference numbers are the hardest. It’s strong protection, not a guarantee.</dd></div></dl></div></section>
+</body>
+</html>
