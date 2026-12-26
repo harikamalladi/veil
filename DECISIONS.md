@@ -515,7 +515,7 @@ add a new entry that says it replaces the old one.
 
 ## D-029: The public demo runs on Vercel, not Render
 - **Date:** 2026-12-26
-- **Status:** accepted (chosen by the user); not deployed yet
+- **Status:** accepted (chosen by the user); live since 2026-12-26 at https://veil-pyre.vercel.app
 - **Options considered (free plans, checked in each company's documentation on this date):**
 
   | | Memory | Processor | When unused |
@@ -530,4 +530,6 @@ add a new entry that says it replaces the old one.
   - Vercel may run several copies at once, and each has its own daily counter. Google's free-tier limit is the hard stop, so billing must stay off on the Gemini key.
   - The public copy refuses to start without `VEIL_ACCESS_KEY`.
   - The Docker image stays: it is how other people run their own private copy.
-- **Evidence:** a clean, read-only copy with only the uploaded files, installed with the same command, was ready in 4 s, used 379 MB and answered correctly (on the Mac, with a pretend Gemini). Not yet proven: the real build and speed on Vercel.
+- **Evidence:** a clean, read-only copy with only the uploaded files, installed with the same command, was ready in 4 s, used 379 MB and answered correctly (on the Mac, with a pretend Gemini).
+- **Size:** the first build was refused. Vercel's 500 MB for Python only holds when Vercel chooses the install command; with ours the limit is 225 MB and Veil is 363 MB. `vercel.json` switches on Vercel's large functions option (a beta, up to 5 GB).
+- **Measured on the live site:** 8 made-up messages, all hidden exactly as on the Mac (so the x86 fix of D-027 holds on a real x86 server) and all restored. Details hidden after 0.28 s typically (0.18 to 0.66), Gemini's whole answer after 1.4 s. The gateway refuses callers without the key. Not measured yet: the first visit after a long quiet time.
